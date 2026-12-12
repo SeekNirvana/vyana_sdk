@@ -101,23 +101,6 @@ public class YcProductPluginRealData {
                             Integer sbp = (Integer) hashMap.get("bloodSBP");
                             Integer dbp = (Integer) hashMap.get("bloodDBP");
 
-                            Integer hrv = (Integer) hashMap.get("hrv");
-                            if(hrv!=0x0F&&hrv>0){
-                                HashMap hrvMap = new HashMap();
-                                hrvMap.put(
-                                    YcProductPluginFlutterType.NativeEventType.deviceRealHRV,
-                                    hrv
-                            );
-
-                            handler.post(new Runnable() {
-                                @Override
-                                public void run() {
-                                    eventSink.success(hrvMap);
-                                }
-                            });
-                            return;
-                            }
-
                             HashMap bpInfo = new HashMap();
                             bpInfo.put("systolicBloodPressure", sbp);
                             bpInfo.put("diastolicBloodPressure", dbp);
@@ -127,6 +110,16 @@ public class YcProductPluginRealData {
                                     YcProductPluginFlutterType.NativeEventType.deviceRealBloodPressure,
                                     bpInfo
                             );
+
+                            // Blood pressure and HRV in one event: returning after HRV used to
+                            // drop the blood pressure (Vyana item 144). 0x0F means "no HRV".
+                            Integer hrv = (Integer) hashMap.get("hrv");
+                            if (hrv != null && hrv != 0x0F && hrv > 0) {
+                                bloodPressureMap.put(
+                                        YcProductPluginFlutterType.NativeEventType.deviceRealHRV,
+                                        hrv
+                                );
+                            }
 
                             handler.post(new Runnable() {
                                 @Override
