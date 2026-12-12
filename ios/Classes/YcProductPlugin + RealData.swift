@@ -58,30 +58,24 @@ extension YcProductPlugin {
                 bloodPressureInfo.systolicBloodPressure >=
                     bloodPressureInfo.diastolicBloodPressure {
             
-            var info = [
+            let info = [
                 "heartRate": bloodPressureInfo.heartRate,
                 "systolicBloodPressure": bloodPressureInfo.systolicBloodPressure,
                 "diastolicBloodPressure":
                     bloodPressureInfo.diastolicBloodPressure,
             ]
             
-            // 有 HRV 就传 HRV
+            var event: [String: Any] = [
+                NativeEventType.deviceRealBloodPressure: info
+            ]
+            // Blood pressure and HRV in one event: returning after HRV used to
+            // drop the blood pressure (Vyana item 144).
             if bloodPressureInfo.hrv > 0,
                bloodPressureInfo.hrv <= 150 {
-                info["hrv"] = bloodPressureInfo.hrv
-                eventSink?(
-                    [
-                        NativeEventType.deviceRealHRV: "\(bloodPressureInfo.hrv)"
-                    ]
-                )
-                return
+                event[NativeEventType.deviceRealHRV] = "\(bloodPressureInfo.hrv)"
             }
             
-            eventSink?(
-                [
-                    NativeEventType.deviceRealBloodPressure: info
-                ]
-            )
+            eventSink?(event)
         }
         
         
