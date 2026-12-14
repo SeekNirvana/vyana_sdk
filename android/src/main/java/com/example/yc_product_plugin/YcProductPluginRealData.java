@@ -101,23 +101,6 @@ public class YcProductPluginRealData {
                             Integer sbp = (Integer) hashMap.get("bloodSBP");
                             Integer dbp = (Integer) hashMap.get("bloodDBP");
 
-                            Integer hrv = (Integer) hashMap.get("hrv");
-                            if(hrv!=0x0F&&hrv>0){
-                                HashMap hrvMap = new HashMap();
-                                hrvMap.put(
-                                    YcProductPluginFlutterType.NativeEventType.deviceRealHRV,
-                                    hrv
-                            );
-
-                            handler.post(new Runnable() {
-                                @Override
-                                public void run() {
-                                    eventSink.success(hrvMap);
-                                }
-                            });
-                            return;
-                            }
-
                             HashMap bpInfo = new HashMap();
                             bpInfo.put("systolicBloodPressure", sbp);
                             bpInfo.put("diastolicBloodPressure", dbp);
@@ -127,6 +110,16 @@ public class YcProductPluginRealData {
                                     YcProductPluginFlutterType.NativeEventType.deviceRealBloodPressure,
                                     bpInfo
                             );
+
+                            // Blood pressure and HRV in one event: returning after HRV used to
+                            // drop the blood pressure (Vyana item 144). 0x0F means "no HRV".
+                            Integer hrv = (Integer) hashMap.get("hrv");
+                            if (hrv != null && hrv != 0x0F && hrv > 0) {
+                                bloodPressureMap.put(
+                                        YcProductPluginFlutterType.NativeEventType.deviceRealHRV,
+                                        hrv
+                                );
+                            }
 
                             handler.post(new Runnable() {
                                 @Override
@@ -144,22 +137,22 @@ public class YcProductPluginRealData {
                             Integer tempInteger = (Integer) hashMap.get("tempInteger");
 
                             Integer bloodSugar = (Integer) hashMap.get("bloodSugar");
-                            String bloodGlucose = bloodSugar/10 + "";
 
-                            if(bloodSugar != 0x0F && bloodSugar != 0){
+                            // bloodSugar is mmol/L x10 (56 = 5.6), as in history; the packet can also carry temperature.
+                            if (bloodSugar != null && bloodSugar != 0x0F && bloodSugar != 0) {
+                                String bloodGlucose = (bloodSugar / 10) + "." + (bloodSugar % 10);
                                 HashMap bloodGlucoseMap = new HashMap();
                                 bloodGlucoseMap.put(YcProductPluginFlutterType.NativeEventType.deviceRealBloodGlucose, bloodGlucose);
-    
+
                                 handler.post(new Runnable() {
                                     @Override
                                     public void run() {
                                         eventSink.success(bloodGlucoseMap);
                                     }
                                 });
-                                return;
                             }
 
-                            if (tempFloat == 0x0F) {
+                            if (tempFloat == null || tempInteger == null || tempFloat == 0x0F) {
                                 return;
                             }
 
