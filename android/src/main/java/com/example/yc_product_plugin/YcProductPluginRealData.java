@@ -137,22 +137,22 @@ public class YcProductPluginRealData {
                             Integer tempInteger = (Integer) hashMap.get("tempInteger");
 
                             Integer bloodSugar = (Integer) hashMap.get("bloodSugar");
-                            String bloodGlucose = bloodSugar/10 + "";
 
-                            if(bloodSugar != 0x0F && bloodSugar != 0){
+                            // bloodSugar is mmol/L x10 (56 = 5.6), as in history; the packet can also carry temperature.
+                            if (bloodSugar != null && bloodSugar != 0x0F && bloodSugar != 0) {
+                                String bloodGlucose = (bloodSugar / 10) + "." + (bloodSugar % 10);
                                 HashMap bloodGlucoseMap = new HashMap();
                                 bloodGlucoseMap.put(YcProductPluginFlutterType.NativeEventType.deviceRealBloodGlucose, bloodGlucose);
-    
+
                                 handler.post(new Runnable() {
                                     @Override
                                     public void run() {
                                         eventSink.success(bloodGlucoseMap);
                                     }
                                 });
-                                return;
                             }
 
-                            if (tempFloat == 0x0F) {
+                            if (tempFloat == null || tempInteger == null || tempFloat == 0x0F) {
                                 return;
                             }
 
