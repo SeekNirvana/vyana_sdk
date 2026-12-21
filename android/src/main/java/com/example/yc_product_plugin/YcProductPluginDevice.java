@@ -1,6 +1,7 @@
 package com.example.yc_product_plugin;
 
 import android.Manifest;
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.Application;
 import android.bluetooth.BluetoothAdapter;
@@ -179,7 +180,7 @@ public class YcProductPluginDevice {
 
         list.clear();
         deviceList.clear();
-        startNamelessRingScan();
+        final ScanCallback thisNamelessScan = startNamelessRingScan();
 
 //        YCBTClient.startScanBle(new BleScanResponse() {
 //            @Override
@@ -303,7 +304,8 @@ public class YcProductPluginDevice {
         new Handler().postDelayed(new Runnable() {
             @Override
             public void run() {
-                stopNamelessRingScan();
+                // A newer scanDevice may have started its own scan; leave that one running.
+                if (namelessRingScan == thisNamelessScan) stopNamelessRingScan();
                 result.success(list);
             }
         }, time * 1000);
@@ -328,12 +330,15 @@ public class YcProductPluginDevice {
                 || advertHex.contains("C5FE");
     }
 
-    private static void startNamelessRingScan() {
+    // The app declares the Bluetooth permissions and scanDevice checks them (hasPermission);
+    // a revoked one is caught in these three methods.
+    @SuppressLint("MissingPermission")
+    private static ScanCallback startNamelessRingScan() {
         stopNamelessRingScan();
         BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
-        if (adapter == null || !adapter.isEnabled()) return;
+        if (adapter == null || !adapter.isEnabled()) return null;
         BluetoothLeScanner scanner = adapter.getBluetoothLeScanner();
-        if (scanner == null) return;
+        if (scanner == null) return null;
         ScanCallback callback = new ScanCallback() {
             @Override
             public void onScanResult(int callbackType, ScanResult scanResult) {
@@ -354,11 +359,13 @@ public class YcProductPluginDevice {
             scanner.startScan(null, new ScanSettings.Builder()
                     .setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY).build(), callback);
             namelessRingScan = callback;
-        } catch (RuntimeException e) { // SecurityException, or the adapter turned off
+        } catch (SecurityException | IllegalStateException e) { // no permission, or Bluetooth turned off
             Log.d("LHY", "nameless ring scan not started: " + e);
         }
+        return namelessRingScan;
     }
 
+    @SuppressLint("MissingPermission")
     private static void stopNamelessRingScan() {
         ScanCallback callback = namelessRingScan;
         namelessRingScan = null;
@@ -368,12 +375,13 @@ public class YcProductPluginDevice {
         if (scanner == null) return;
         try {
             scanner.stopScan(callback);
-        } catch (RuntimeException e) {
+        } catch (SecurityException | IllegalStateException e) {
             Log.d("LHY", "nameless ring scan not stopped: " + e);
         }
     }
 
     // Runs on the main thread (scan callbacks are posted there), like the SDK's.
+    @SuppressLint("MissingPermission")
     private static void addNamelessRing(ScanResult scanResult) {
         BluetoothDevice device = scanResult.getDevice();
         ScanRecord record = scanResult.getScanRecord();
