@@ -1,9 +1,16 @@
 package com.example.yc_product_plugin;
 
 import android.Manifest;
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.Application;
+import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
+import android.bluetooth.le.BluetoothLeScanner;
+import android.bluetooth.le.ScanCallback;
+import android.bluetooth.le.ScanRecord;
+import android.bluetooth.le.ScanResult;
+import android.bluetooth.le.ScanSettings;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
@@ -37,6 +44,7 @@ import com.yucheng.ycbtsdk.response.BleConnectResponse;
 import com.yucheng.ycbtsdk.response.BleDataResponse;
 import com.yucheng.ycbtsdk.response.BleScanListResponse;
 import com.yucheng.ycbtsdk.response.BleScanResponse;
+import com.yucheng.ycbtsdk.utils.ByteUtil;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -91,6 +99,7 @@ public class YcProductPluginDevice {
     public static void connectDevice(Object arguments, @NonNull MethodChannel.Result result) {
 
         Log.d("MARK-", "发起设备连接 Android connectDevice : ");
+        stopNamelessRingScan();
         isNeedReplay = true;
         String macAddress = (String) arguments;
         BluetoothDevice device = null;
@@ -149,6 +158,7 @@ public class YcProductPluginDevice {
     public static void stopScanDevice(@NonNull MethodChannel.Result result) {
 
         YCBTClient.stopScanBle();
+        stopNamelessRingScan();
         result.success(null);
     }
 
@@ -161,6 +171,8 @@ public class YcProductPluginDevice {
 
 
         if (!hasPermission(context)) {
+            // Answer instead of leaving the Dart future waiting forever.
+            result.success(new ArrayList<Map<String, Object>>());
             return;
         }
         YCBTClient.stopScanBle();
@@ -168,6 +180,7 @@ public class YcProductPluginDevice {
 
         list.clear();
         deviceList.clear();
+        final ScanCallback thisNamelessScan = startNamelessRingScan();
 
 //        YCBTClient.startScanBle(new BleScanResponse() {
 //            @Override
@@ -291,9 +304,110 @@ public class YcProductPluginDevice {
         new Handler().postDelayed(new Runnable() {
             @Override
             public void run() {
+                // A newer scanDevice may have started its own scan; leave that one running.
+                if (namelessRingScan == thisNamelessScan) stopNamelessRingScan();
                 result.success(list);
             }
         }, time * 1000);
+    }
+
+    // The ring SDK's scanner drops any device whose name the phone has not
+    // cached yet (BluetoothDevice.getName() empty). Some Android phones never
+    // cache a ring's name before the first connection, so the ring is never
+    // listed. This second scan keeps those rings, with the SDK's own
+    // advertisement check and the name the ring advertises.
+    // shortcut: two scan starts per scanDevice; Android throttles an app past
+    // 5 starts in 30 s, so a third rescan inside 30 s can come back empty.
+    // Once a ring confirms this scan, drop the SDK's and keep only this one.
+    private static ScanCallback namelessRingScan;
+
+    // Same product codes the SDK's BleHelper.filterDevice looks for in the
+    // advertisement, as its upper-case hex string (ByteUtil.byteToString).
+    static boolean isRingAdvert(String advertHex) {
+        if (advertHex == null) return false;
+        return advertHex.contains("1078") || advertHex.contains("1178")
+                || advertHex.contains("1278") || advertHex.contains("1378")
+                || advertHex.contains("C5FE");
+    }
+
+    // The app declares the Bluetooth permissions and scanDevice checks them (hasPermission);
+    // a revoked one is caught in these three methods.
+    @SuppressLint("MissingPermission")
+    private static ScanCallback startNamelessRingScan() {
+        stopNamelessRingScan();
+        BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
+        if (adapter == null || !adapter.isEnabled()) return null;
+        BluetoothLeScanner scanner = adapter.getBluetoothLeScanner();
+        if (scanner == null) return null;
+        ScanCallback callback = new ScanCallback() {
+            @Override
+            public void onScanResult(int callbackType, ScanResult scanResult) {
+                addNamelessRing(scanResult);
+            }
+
+            @Override
+            public void onBatchScanResults(List<ScanResult> results) {
+                for (ScanResult scanResult : results) addNamelessRing(scanResult);
+            }
+
+            @Override
+            public void onScanFailed(int errorCode) {
+                Log.d("LHY", "nameless ring scan failed: " + errorCode);
+            }
+        };
+        try {
+            scanner.startScan(null, new ScanSettings.Builder()
+                    .setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY).build(), callback);
+            namelessRingScan = callback;
+        } catch (SecurityException | IllegalStateException e) { // no permission, or Bluetooth turned off
+            Log.d("LHY", "nameless ring scan not started: " + e);
+        }
+        return namelessRingScan;
+    }
+
+    @SuppressLint("MissingPermission")
+    private static void stopNamelessRingScan() {
+        ScanCallback callback = namelessRingScan;
+        namelessRingScan = null;
+        if (callback == null) return;
+        BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
+        BluetoothLeScanner scanner = adapter == null ? null : adapter.getBluetoothLeScanner();
+        if (scanner == null) return;
+        try {
+            scanner.stopScan(callback);
+        } catch (SecurityException | IllegalStateException e) {
+            Log.d("LHY", "nameless ring scan not stopped: " + e);
+        }
+    }
+
+    // Runs on the main thread (scan callbacks are posted there), like the SDK's.
+    @SuppressLint("MissingPermission")
+    private static void addNamelessRing(ScanResult scanResult) {
+        BluetoothDevice device = scanResult.getDevice();
+        ScanRecord record = scanResult.getScanRecord();
+        if (device == null || record == null) return;
+        String mac = device.getAddress();
+        for (Map<String, Object> known : list) {
+            if (mac.equals(known.get("macAddress"))) return; // the SDK (or we) already listed it
+        }
+        if (!isRingAdvert(ByteUtil.byteToString(record.getBytes()))) return;
+
+        String name = record.getDeviceName();
+        if (TextUtils.isEmpty(name)) {
+            try {
+                name = device.getName();
+            } catch (SecurityException ignored) {
+            }
+        }
+        Log.d("LHY", "nameless ring scan kept: " + mac + " name " + name);
+
+        Map<String, Object> deviceInfo = new HashMap<String, Object>();
+        deviceInfo.put("name", TextUtils.isEmpty(name) ? mac : name);
+        deviceInfo.put("macAddress", mac);
+        deviceInfo.put("deviceIdentifier", mac);
+        deviceInfo.put("rssiValue", scanResult.getRssi());
+        list.add(deviceInfo);
+        deviceList.add(Collections.singletonMap(mac, device));
     }
 
 

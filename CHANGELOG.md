@@ -1,3 +1,14 @@
+## 0.2.9
+
+- Android: PRANA rings are found on phones that have not cached the ring's
+  name. The ring SDK's scanner drops any device whose
+  `BluetoothDevice.getName()` is empty, which some phones (a Huawei Mate 9,
+  confirmed 19 Nov) report for a ring they have never connected to. A second
+  scan, run beside the SDK's for the same seconds, lists those rings using the
+  SDK's own advertisement check and the name the ring advertises.
+- Android: `scanDevice` answers with an empty list when Bluetooth permission is
+  missing, instead of never answering.
+
 ## 0.2.8
 
 - Android: a live glucose test now arrives with its decimal (5.6, not 5). The
