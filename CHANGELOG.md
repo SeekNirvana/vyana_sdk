@@ -1,3 +1,11 @@
+## 0.2.8
+
+- Android: a live glucose test now arrives with its decimal (5.6, not 5). The
+  ring sends mmol/L x10 and the plugin was integer-dividing it. The temperature
+  in the same packet is no longer dropped.
+- Blood pressure and HRV from one ring packet are sent together; blood pressure
+  used to be dropped when HRV was present.
+
 ## 0.2.6
 
 - Fixed a compile error in v0.2.5: getECGResult returned PluginResponse(statusCode, null) but PluginResponse.data is non-nullable. It now returns null when the AI diagnosis is not yet a Map, so callers retry cleanly.
