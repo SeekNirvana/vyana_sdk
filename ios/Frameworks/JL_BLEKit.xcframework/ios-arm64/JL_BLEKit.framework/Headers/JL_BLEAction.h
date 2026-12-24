@@ -11,10 +11,10 @@
 NS_ASSUME_NONNULL_BEGIN
 
 /**
- *  BLE数据通知
+ *  BLE data notification
  */
-extern NSString *kJL_RCSP_RECEIVE;      //Rcsp数据【接收】
-extern NSString *kJL_RCSP_SEND;         //Rcsp数据【发送】
+extern NSString *kJL_RCSP_RECEIVE;      // Rcsp data [receive]
+extern NSString *kJL_RCSP_SEND;         // Rcsp data [send]
 
 
 typedef void(^ATC_Block)(BOOL ret);
@@ -30,33 +30,33 @@ typedef void(^ATC_Block)(BOOL ret);
 +(id)sharedMe;
 
 /**
- 过滤其余蓝牙设备
- @param key 过滤码
- @param advertData 蓝牙广播字典
- @return NSDictionary 广播包含信息字典
+ Filter out other Bluetooth devices
+ @param key filter code
+ @param advertData Bluetooth advertising dictionary
+ @return NSDictionary dictionary of information contained in the advertising packet
  */
 +(NSDictionary*)bluetoothKey_1:(NSData*)key Filter:(NSDictionary*)advertData;
 
 /**
- 蓝牙设备配对
- @param pKey 配对码
- @param bk   配对回调YES：成功 NO：失败
+ Bluetooth device pairing
+ @param pKey pairing code
+ @param bk   pairing callback YES: success NO: failure
  */
 -(void)bluetoothPairingKey:(NSData *__nullable)pKey Result:(ATC_Block)bk;
 -(void)inputPairData:(NSData*)rData;
 
-#pragma mark - 蓝牙根据广播包回连
+#pragma mark - Bluetooth reconnect based on the advertising packet
 
 /**
- *  获取广播包kCBAdvDataManufacturerData里面 'JLOTA' 标识的蓝牙地址
- *  @param kCBAdvDataManufacturerData 广播包
+ *  Get the Bluetooth address tagged 'JLOTA' in kCBAdvDataManufacturerData of the advertising packet
+ *  @param kCBAdvDataManufacturerData Advertising packet
  */
 + (NSString * _Nullable)otaBleMacAddressFromCBAdvDataManufacturerData:(NSData *)kCBAdvDataManufacturerData;
 
 /**
- *  判断当前蓝牙地址是否等于广播包kCBAdvDataManufacturerData里面的蓝牙地址
- *  @param otaBleMacAddress ota升级中设备的蓝牙地址
- *  @param kCBAdvDataManufacturerData 广播包
+ *  Check whether the current Bluetooth address equals the Bluetooth address in kCBAdvDataManufacturerData of the advertising packet
+ *  @param otaBleMacAddress Bluetooth address of the device being upgraded over ota
+ *  @param kCBAdvDataManufacturerData Advertising packet
  */
 + (Boolean)otaBleMacAddress:(NSString *)otaBleMacAddress isEqualToCBAdvDataManufacturerData:(NSData *)kCBAdvDataManufacturerData;
 

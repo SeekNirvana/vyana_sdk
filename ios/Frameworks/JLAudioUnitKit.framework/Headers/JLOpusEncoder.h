@@ -12,49 +12,49 @@
 NS_ASSUME_NONNULL_BEGIN
 @class JLOpusEncoder;
 
-/// Opus 编码代理
+/// Opus encoding delegate
 @protocol JLOpusEncoderDelegate <NSObject>
 
-/// PCM 数据编码
+/// PCM data encoding
 /// - Parameters:
-///   - encoder: 解码器
-///   - data: opus 数据
-///   - error: 错误信息
+///   - encoder: the encoder
+///   - data: opus data
+///   - error: error information
 -(void)opusEncoder:(JLOpusEncoder *)encoder Data:(NSData* _Nullable)data error:(NSError* _Nullable)error;
 
 @end
 
 typedef void(^JLOpusEncoderConvertBlock)(NSString *_Nullable pcmPath,NSError *_Nullable error);
 
-/// Opus 编码
+/// Opus encoding
 @interface JLOpusEncoder : NSObject
 
-/// 音频格式
+/// Audio format
 @property (nonatomic, strong) JLOpusFormat *opusFormat;
 
-/// 代理
+/// Delegate
 @property (nonatomic, weak) id<JLOpusEncoderDelegate> delegate;
 
 -(instancetype)init NS_UNAVAILABLE;
 
-/// 初始化
+/// Initialize
 /// - Parameters:
-///   - format: 音频格式
-///   - delegate: 代理
+///   - format: audio format
+///   - delegate: the delegate
 -(instancetype)initFormat:(JLOpusFormat *)format delegate:(id<JLOpusEncoderDelegate>)delegate;
 
-/// PCM 数据
-/// - Parameter data: PCM 数据
+/// PCM data
+/// - Parameter data: PCM data
 -(void)opusEncodeData:(NSData *)data;
 
-/// PCM 文件转换成 Opus 文件
+/// Convert a PCM file into an Opus file
 /// - Parameters:
-///   - pcmPath: PCM 文件存放路径
-///   - outPut: 文件输出路径
-///   - result: 结果回调
+///   - pcmPath: path where the PCM file is stored
+///   - outPut: file output path
+///   - result: result callback
 -(void)opusEncodeFile:(NSString *)pcmPath outPut:(NSString *_Nullable)outPut Resoult:(JLOpusEncoderConvertBlock _Nullable)result;
 
-/// 释放
+/// Release
 -(void)opusOnRelease;
 
 @end

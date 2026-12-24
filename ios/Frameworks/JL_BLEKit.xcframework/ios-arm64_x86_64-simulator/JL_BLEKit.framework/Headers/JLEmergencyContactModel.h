@@ -10,10 +10,10 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-/// 紧急联系人设置
+/// Emergency contact settings
 @interface JLEmergencyContactModel : JLwSettingModel
 
-/// 联系电话
+/// Contact phone number
 @property(nonatomic,strong)NSString *phoneNumber;
 
 -(instancetype)initWithData:(NSData *)data;

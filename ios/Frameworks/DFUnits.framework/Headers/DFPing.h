@@ -3,7 +3,7 @@
 //  MusicTest
 //
 //  Created by DFung on 2018/3/30.
-//  Copyright © 2018年 DFung. All rights reserved.
+//  Copyright © 2018 DFung. All rights reserved.
 //
 
 #import <Foundation/Foundation.h>

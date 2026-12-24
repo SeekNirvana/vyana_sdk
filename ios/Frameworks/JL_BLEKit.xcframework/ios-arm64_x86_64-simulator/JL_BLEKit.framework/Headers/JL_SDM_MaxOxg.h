@@ -14,13 +14,13 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(nonatomic,assign)int max;
 
-///最大摄氧量
-/// 处理回复数据内容
-/// @param value 数据内容
-/// @param submask 功能标记位
+/// VO2 max
+/// Process reply data content
+/// @param value data content
+/// @param submask function flag bits
 +(JL_SDM_MaxOxg*)responseData:(NSData *)value subMask:(NSData *)submask;
 
-/// 请求内容
+/// Request content
 +(JL_SDM_MaxOxg*)require;
 
 

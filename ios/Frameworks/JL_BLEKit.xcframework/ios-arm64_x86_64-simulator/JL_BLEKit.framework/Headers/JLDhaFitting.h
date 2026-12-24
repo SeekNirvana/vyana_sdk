@@ -15,32 +15,32 @@ NS_ASSUME_NONNULL_BEGIN
 
 @class JL_ManagerM;
 
-/// 左右声道类型
+/// Left/right channel type
 typedef NS_ENUM(UInt8, DhaChannel) {
-    ///左声道
+    /// Left channel
     DhaChannel_left = 0x00,
-    ///右声道
+    /// Right channel
     DhaChannel_right = 0x01
 };
 
-/// 左右耳验配类型
+/// Left/right ear fitting type
 typedef NS_ENUM(UInt8, DhaFittingType) {
-    ///验配左耳
+    /// Fit the left ear
     DhaFittingType_left = 0x00,
-    ///验配右耳
+    /// Fit the right ear
     DhaFittingType_right = 0x00,
-    ///验配左右耳
+    /// Fit both ears
     DhaFittingType_All = 0x00,
 };
 
 
-/// 辅听耳机的信息
+/// Information of the hearing-assist earphone
 @interface DhaFittingInfo : NSObject
-/// /*版本号：DHA_FITTING_VERSION*/
+/// /* Version number: DHA_FITTING_VERSION*/
 @property(nonatomic,assign)uint8_t version;
-/// /*通道数：DHA_FITTING_CHANNEL_MAX*/
+/// /* Number of channels: DHA_FITTING_CHANNEL_MAX*/
 @property(nonatomic,assign)uint8_t ch_num;
-/// /*通道频率组：获取通道对应的freq*/
+/// /* Channel frequency group: get the freq corresponding to the channel*/
 @property(nonatomic,strong)NSArray *ch_freq;
 
 - (instancetype)initWithData:(NSData *)basicData;
@@ -56,21 +56,21 @@ typedef NS_ENUM(UInt8, DhaFittingType) {
 @end
 
 
-/// 辅听验配对象
+/// Hearing-assist fitting object
 @interface DhaFittingData : NSObject<NSCopying>
-/// 左右声道
+/// Left/right channel
 @property(nonatomic,assign)DhaChannel channel;
 
-/// 左开关
+/// Left switch
 @property(nonatomic,assign)BOOL leftOn;
-/// 右开关
+/// Right switch
 @property(nonatomic,assign)BOOL rightOn;
 
-/// 保留位
+/// Reserved
 @property(nonatomic,assign)uint8_t reserved;
-/// 通道频率
+/// Channel frequency
 @property(nonatomic,assign)uint16_t freq;
-/// 通道增益
+/// Channel gain
 @property(nonatomic,assign)float gain;
 
 -(NSData*)beData;
@@ -83,27 +83,27 @@ typedef void(^DhaInfoBlock)(DhaFittingInfo *info,NSArray <NSNumber *>*gains);
 
 @interface JLDhaFitting : NSObject
 
-/// 获取设备当前辅听的基础信息
-/// @param result 辅听耳机信息
+/// Get the basic hearing-assist information of the current device
+/// @param result Hearing-assist earphone information
 /// @param manager manager
 +(void)auxiGetInfo:(DhaInfoBlock)result Manager:(JL_ManagerM*)manager;
 
-/// 进行辅听验配
-/// @param dhaFit 辅听设置对象
+/// Perform hearing-assist fitting
+/// @param dhaFit Hearing-assist settings object
 /// @param manager manager
-/// @param result 设备工作状态回调
+/// @param result Device working status callback
 -(void)auxiCheckByStep:(DhaFittingData *)dhaFit Manager:(JL_ManagerM*)manager Result:(JL_CMD_RESPOND __nullable)result;
 
-/// 退出辅听验配
-/// @param manager 命令对象
-/// @param result 设备工作状态回调
+/// Exit hearing-assist fitting
+/// @param manager Command object
+/// @param result Device working status callback
 -(void)auxiCloseManager:(JL_ManagerM*)manager Result:(JL_CMD_RESPOND __nullable)result;
 
-/// 保存验配设置
-/// @param gains 验配的增益数组
+/// Save the fitting settings
+/// @param gains Array of fitting gains
 /// @param manager manager
-/// @param type 左右耳类型
-/// @param result 回调结果
+/// @param type Left/right ear type
+/// @param result Callback result
 -(void)auxiSaveGainsList:(NSArray <DhaFittingData *>*) gains Manager:(JL_ManagerM*)manager  Type:(DhaFittingType)type Result:(JL_CMD_RESPOND __nullable)result;
 
 @end

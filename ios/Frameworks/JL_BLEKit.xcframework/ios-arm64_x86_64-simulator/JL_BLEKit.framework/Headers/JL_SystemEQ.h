@@ -2,7 +2,7 @@
 //  JL_SystemEQ.h
 //  JL_BLEKit
 //
-//  Created by 李放 on 2021/12/20.
+//  Created by Li Fang on 2021/12/20.
 //  Modify by EzioChan on 2023/09/22
 //  Copyright © 2021 www.zh-jieli.com. All rights reserved.
 //
@@ -19,33 +19,33 @@ typedef void(^JLSystemEQResult)(JL_CMDStatus status,JL_SystemEQ * _Nullable mode
 
 @interface JL_SystemEQ : JL_FunctionBaseManager
 
-///  当前EQ模式
+///  Current EQ mode
 @property (assign,nonatomic) JL_EQMode eqMode;
 
-/// EQ段数类型
+/// EQ band count type
 @property (assign,nonatomic) JL_EQType eqType;
 
-/// EQ参数值
-/// （只适用于EQ Mode == CUSTOM情况）
+/// EQ parameter value
+/// (applies only when EQ Mode == CUSTOM)
 @property (strong,  nonatomic) NSArray *eqArray;
 
-/// 自定义 EQ数组
+/// Custom EQ array
 @property (strong,  nonatomic) NSArray *eqCustomArray;
 
-/// EQ频率
+/// EQ frequencies
 @property (strong,  nonatomic) NSArray *eqFrequencyArray;
 
-/// EQ的预设值数组
+/// Array of EQ preset values
 @property (strong,nonatomic) NSArray <JLModel_EQ*> *eqDefaultArray;
 
 
-/// 设置系统EQ
+/// Set the system EQ
 /// - Parameters:
-///   - eqMode: EQ模式
-///   - params: EQ参数
+///   - eqMode: EQ mode
+///   - params: EQ parameters
 -(void)cmdSetSystemEQ:(JL_EQMode)eqMode Params:(NSArray* __nullable)params;
 
-/// 查询系统EQ内容
+/// Query the system EQ content
 -(void)cmdGetSystemEQ:(JLSystemEQResult)result;
 
 

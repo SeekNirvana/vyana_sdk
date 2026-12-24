@@ -3,121 +3,121 @@
 //  DVRunning
 //
 //  Created by Mac on 15/11/13.
-//  Copyright (c) 2015年 DevinVon. All rights reserved.
+//  Copyright (c) 2015 DevinVon. All rights reserved.
 //
 
 #import <Foundation/Foundation.h>
 
 @interface DFFile : NSObject
 /**
- *  用途：在存在的路径上，创建一个文件。
- *  @param path  你喜欢的路径
+ *  Purpose: create a file at an existing path.
+ *  @param path  The path you like
  */
 +(BOOL)createPath:(NSString*)path;
 
 /**
- *  用途:【创建】一个文件，在你想要的路径下。
- *  @param   sPath     系统路径
- *  @param   mPath     中途路径    -->> @"test1/test2/test3" <<--
- *  @param   file      文件名
+ *  Purpose: [create] a file under the path you want.
+ *  @param   sPath     System path
+ *  @param   mPath     Intermediate path    -->> @"test1/test2/test3" <<--
+ *  @param   file      File name
  */
 +(NSString*)createOn:(NSSearchPathDirectory)sPath
           MiddlePath:(NSString*)mPath
                 File:(NSString*)file;
 /**
- *  用途:生成一个文件路径字符串。
- *  @param   sPath     系统路径
- *  @param   mPath     中途路径    -->> @"test1/test2/test3" <<--
- *  @param   file      文件名
+ *  Purpose: generate a file path string.
+ *  @param   sPath     System path
+ *  @param   mPath     Intermediate path    -->> @"test1/test2/test3" <<--
+ *  @param   file      File name
  */
 +(NSString*)listPath:(NSSearchPathDirectory)sPath
           MiddlePath:(NSString*)mPath
                 File:(NSString*)file;
 /**
- *  用途:【查找】一个文件，在你想要的路径下。
- *  @param   sPath     系统路径
- *  @param   mPath     中途路径    -->> @"test1/test2/test3" <<--
- *  @param   file      文件名
+ *  Purpose: [find] a file under the path you want.
+ *  @param   sPath     System path
+ *  @param   mPath     Intermediate path    -->> @"test1/test2/test3" <<--
+ *  @param   file      File name
  */
 +(NSString*)findPath:(NSSearchPathDirectory)sPath
           MiddlePath:(NSString*)mPath
                 File:(NSString*)file;
 /**
- *  用途:Byte单位转换成KB,MB,GB
- *  @param   byte   多少bytes？
+ *  Purpose: convert bytes to KB,MB,GB
+ *  @param   byte   How many bytes?
  */
 +(NSString*)fileByte:(long long)byte;
 
 /**
- *  用途:重命名。
- *  @param   oldName     旧的文件(路径)    -->> @"test1/test2/test3" <<--
- *  @param   NewName     新的文件(路径)    -->> @"test1/test2/test3" <<--
+ *  Purpose: rename.
+ *  @param   oldName     Old file (path)    -->> @"test1/test2/test3" <<--
+ *  @param   NewName     New file (path)    -->> @"test1/test2/test3" <<--
  */
 +(BOOL)renameOldName:(NSString*)oldName
              NewName:(NSString*)newName;
 /**
- *  用途:删除文件。
- *  @param   path      文件路径
+ *  Purpose: delete a file.
+ *  @param   path      File path
  */
 +(BOOL)removePath:(NSString*)path;
 
 /**
- *  用途:把数据写进文件(覆盖)。
- *  @param   data      数据字节
- *  @param   path      文件路径
+ *  Purpose: write data to a file (overwrite).
+ *  @param   data      Data bytes
+ *  @param   path      File path
  */
 +(BOOL)writeData:(NSData*)data fillFile:(NSString*)path;
 
 /**
- *  用途:把数据写进文件(文件末尾)。
- *  @param   data      数据字节
- *  @param   path      文件路径
+ *  Purpose: write data to a file (at the end of the file).
+ *  @param   data      Data bytes
+ *  @param   path      File path
  */
 +(void)writeData:(NSData*)data endFile:(NSString*)path;
 
 /**
- *  用途:从bundle里寻找文件。
+ *  Purpose: find a file in the bundle.
  *  @param   bundle    @"*.bundle"
- *  @param   file      文件名
+ *  @param   file      File name
  */
 +(NSString*)find:(NSString*)bundle File:(NSString*)file;
 
 /**
- *  用途:从Project资源里寻找文件。
- * （先把资源文件添加至工程内的Copy Bundle Resources内。）
- *  @param   file      文件名
- *  @return 该文件的路径。
+ *  Purpose: find a file in the Project resources.
+ * (First add the resource file to Copy Bundle Resources in the project.)
+ *  @param   file      File name
+ *  @return The path of the file.
  */
 +(NSString*)find:(NSString *)file;
 
 /**
- *  用途:解析JSON文件。
- *  @param   path      文件路径
+ *  Purpose: parse a JSON file.
+ *  @param   path      File path
  */
 +(id)JsonPath:(NSString*)path;
 
 /**
- *  用途:解析JSON数据。
+ *  Purpose: parse JSON data.
  *  @param   data      jsonData
  */
 +(id)JsonData:(NSData*)data;
 
 /**
- *  用途:读取文件字符串。
- *  @param   path      文件路径
+ *  Purpose: read a string from a file.
+ *  @param   path      File path
  */
 +(NSString*)stringPath:(NSString*)path;
 
 /**
- *  用途:文件夹内文件元素。
- *  @param   path      文件夹路径
+ *  Purpose: file items in a folder.
+ *  @param   path      Folder path
  */
 +(NSArray*)subPaths:(NSString*)path;
 
 /**
- *  用途:文件大小。
- *  @param   path      文件夹路径
- *  @return  该文件的大小。
+ *  Purpose: file size.
+ *  @param   path      Folder path
+ *  @return  The size of the file.
  */
 +(long long)sizeOfFile:(NSString*)path;
 

@@ -42,7 +42,7 @@ typedef NS_ENUM(NSUInteger, RTKPackageCommunicationStatus) {
 @class RTKPackageCommunication;
 
 /**
- * 一组方法来接收Communication处理的状态变化和接收数据
+ * A set of methods to receive state changes and received data handled by Communication
  */
 @protocol RTKPackageCommunicationClient <NSObject>
 
@@ -53,8 +53,8 @@ typedef NS_ENUM(NSUInteger, RTKPackageCommunicationStatus) {
 
 
 /**
- * 通信的交互处理
- * @discussion 抽象类，实际的通信处理通过创建子类来完成
+ * Communication interaction handling
+ * @discussion Abstract class, the actual communication handling is done by creating subclasses
  */
 DEPRECATED_MSG_ATTRIBUTE("This class is only used for legacy compatibility. Use RTKPacketTransport class instead")
 @interface RTKPackageCommunication : NSObject <RTKPackageCommunicationClient>
@@ -66,7 +66,7 @@ DEPRECATED_MSG_ATTRIBUTE("This class is only used for legacy compatibility. Use 
 - (instancetype)initWithUnderlyingCommunication:(RTKPackageCommunication *)communication;
 
 /**
- * 管理Communication对象的上层客户
+ * Upper-level client that manages the Communication object
  */
 @property (readonly) NSArray <RTKPackageCommunicationClient> *upperCommunications;
 - (void)addUpperCommunication:(id<RTKPackageCommunicationClient>)communication;
@@ -74,8 +74,8 @@ DEPRECATED_MSG_ATTRIBUTE("This class is only used for legacy compatibility. Use 
 
 
 /**
- * 打开Communication
- * @discussion 获取系统相关资源
+ * Open Communication
+ * @discussion Acquire system-related resources
  */
 - (void)open;
 
@@ -85,8 +85,8 @@ DEPRECATED_MSG_ATTRIBUTE("This class is only used for legacy compatibility. Use 
 - (void)openWithCompletionHandler:(nullable RTKLECompletionBlock)handler;
 
 /**
- * 关闭Communication
- * @discussion 释放系统相关资源
+ * Close Communication
+ * @discussion Release system-related resources
  */
 - (void)close;
 
@@ -99,9 +99,9 @@ DEPRECATED_MSG_ATTRIBUTE("This class is only used for legacy compatibility. Use 
 @property (readonly) NSUInteger MTUSize;
 
 /**
- * 发送数据
- * @param handler 发送完成时的回调Block
- * @discussion 数据发送后，在handler中得到发送结果。成功发送到对端时，handler第一个参数为YES; 无法发送或未能确认超时失败，则handler第一个参数为NO. 发送结果的确定跟具体实现有关，handler不一定被调用。
+ * Send data
+ * @param handler Callback Block when sending completes
+ * @discussion After data is sent, the send result is obtained in handler. When successfully sent to the peer, the first parameter of handler is YES; if it cannot be sent or fails by timing out without confirmation, the first parameter of handler is NO. How the send result is determined depends on the implementation, and handler is not necessarily called.
  */
 - (void)send:(NSData *)data completionHandler:(nullable RTKCommunicationSendResult)handler;
 
@@ -113,7 +113,7 @@ DEPRECATED_MSG_ATTRIBUTE("This class is only used for legacy compatibility. Use 
 
 
 /**
- * 表示带ACK确认的通信机制
+ * Represents a communication mechanism with ACK confirmation
  */
 @interface RTKPackageACKCommunication : RTKPackageCommunication
 @property (readonly) NSMutableArray <RTKAttemptAction*> *pendingSends;
@@ -127,7 +127,7 @@ DEPRECATED_MSG_ATTRIBUTE("This class is only used for legacy compatibility. Use 
 
 
 /**
- * Request形式的通信
+ * Request-style communication
  */
 @interface RTKRequestCommunication : RTKPackageCommunication
 

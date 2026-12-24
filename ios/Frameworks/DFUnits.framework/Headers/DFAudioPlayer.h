@@ -3,7 +3,7 @@
 //  AiRuiSheng
 //
 //  Created by DFung on 2017/2/22.
-//  Copyright © 2017年 DFung. All rights reserved.
+//  Copyright © 2017 DFung. All rights reserved.
 //
 
 #import <Foundation/Foundation.h>
@@ -11,7 +11,7 @@
 #import "MusicOfPhoneMode.h"
 #import "DFNetPlayer.h"
 
-#pragma mark --> 【状态】回调
+#pragma mark --> [State] callback
 #define kDFAudioPlayer_PLAY             @"DF_PLAY"
 #define kDFAudioPlayer_CONTINUE         @"DF_CONTINUE"
 #define kDFAudioPlayer_PAUSE            @"DF_PAUSE"
@@ -23,24 +23,24 @@
  */
 #define kDFAudioPlayer_NOTE             @"DF_AU_NOTE"
 
-#pragma mark --> 【音量】回调
+#pragma mark --> [Volume] callback
 #define kDFAudioPlayer_VOLUME_CHANGE    @"DF_AU_VOLUME_CHANGE"
 
-#pragma mark --> 【进度】回调
+#pragma mark --> [Progress] callback
 /**
- *  note object @param NSDictionary --> @{@"TIME_NOW":当前时间,
- *                                        @"TIME_END":结束时间,
- *                                        @"PROGRESS":播放进度}
+ *  note object @param NSDictionary --> @{@"TIME_NOW":current time,
+ *                                        @"TIME_END":end time,
+ *                                        @"PROGRESS":playback progress}
  */
 #define kDFAudioPlayer_PROGRESS         @"DF_AU_PROGRESS"
 
-#pragma mark --> 【网络加载速度】回调
+#pragma mark --> [Network loading speed] callback
 #define kDFAudioPlayer_NET_SPEED        @"DF_AU_NET_SPEED"
 
-#pragma mark --> 【网络加载时间差】回调
+#pragma mark --> [Network loading time difference] callback
 #define kDFAudioPlayer_NET_TIMEGAP      @"DF_AU_NET_TIMEGAP"
 
-#pragma mark --> 【音乐被系统打断】回调
+#pragma mark --> [Music interrupted by the system] callback
 #define kDFAudioPlayer_PLAYER_INTERRUPTION          @"DFAudioPlayer_PLAYER_INTERRUPTION"
 #define kDFAudioPlayer_PLAYER_INTERRUPTION_END      @"DFAudioPlayer_PLAYER_INTERRUPTION_END"
 #define kDFAudioPlayer_PLAYER_INTERRUPTION_END_FLAG @"DFAudioPlayer_PLAYER_INTERRUPTION_END_FLAG"
@@ -78,172 +78,172 @@ typedef enum : NSUInteger {
 @property(nonatomic,assign) NSInteger            play_index;
 
 
-#pragma mark - 当前播放器的类型
+#pragma mark - Type of the current player
 /**
- *  @used 当前播放器的类型。
+ *  @used Type of the current player.
  */
 +(DFAudioPlayer_TYPE)currentType;
 
-#pragma mark - 当前使用的播放器
+#pragma mark - Player currently in use
 /**
- *  @used 当前播放器的类型。
+ *  @used Type of the current player.
  */
 +(DFAudioPlayer*)currentPlayer;
 
-#pragma mark - 恢复歌曲信息状态
+#pragma mark - Restore song information state
 +(void)recoveryMusicInfo;
 
-#pragma mark - ipod（实例_0）
+#pragma mark - ipod (instance_0)
 /**
- *  @used iPod音乐播放器。
+ *  @used iPod music player.
  */
 +(id)sharedMe;
 
 /**
- *  @used 重新读取iPod歌曲。
+ *  @used Reload iPod songs.
  */
 -(void)reloadPhoneMusic;
 
 /**
- *  @used 筛选ipod歌曲。
+ *  @used Filter ipod songs.
  */
 +(NSArray*)filterMusic:(NSString*)name;
 
-#pragma mark - 音乐文件（实例_1）
+#pragma mark - Music file (instance_1)
 /**
- *  @used 文件音乐播放器。
+ *  @used File music player.
  */
 +(id)sharedMe_1;
 
 /**
- *  @used 文件音乐播放器并传入歌曲路径。
+ *  @used File music player, passing in the song path.
  */
 +(id)sharedMeByPaths:(NSArray*)paths;
 
 /**
- *  @used 重新设置传入的歌曲路径。
+ *  @used Reset the passed-in song path.
  */
 -(void)resetPaths:(NSArray*)paths;
 
 
-#pragma mark - 网络音频（实例_2）
+#pragma mark - Network audio (instance_2)
 /**
- *  @used 网络音乐播放器。
+ *  @used Network music player.
  */
 +(id)sharedMe_2;
 
 /**
- *  @used 导入网络url的mode。
+ *  @used Mode for importing a network url.
  */
 -(void)setNetPaths:(NSArray*)paths;
 
-#pragma mark - 操作方法
+#pragma mark - Operation methods
 /**
- *  @used 设置手机音量。
- *  @param  volume（音量）
+ *  @used Set the phone volume.
+ *  @param  volume (volume)
  */
 -(void)setPhoneVolume:(float)volume;
 
 /**
- *  @used 获取手机音量。
- *  @param  volume（音量）
+ *  @used Get the phone volume.
+ *  @param  volume (volume)
  */
 +(float)getPhoneVolume;
 
 /**
- *  @used 获取播放器音量。
- *  @param  volume（音量）
+ *  @used Get the player volume.
+ *  @param  volume (volume)
  */
 +(float)getPlayerVolume;
 
 /**
- *  1、找到APPDelegate中的以下两个方法：
+ *  1. Find the following two methods in APPDelegate:
  *  @see - application:didFinishLaunchingWithOptions:
- *       键入代码：[application beginReceivingRemoteControlEvents];
+ *       Enter the code: [application beginReceivingRemoteControlEvents];
  *
  *  @see - applicationWillTerminate:
- *       键入代码：[application endReceivingRemoteControlEvents];
+ *       Enter the code: [application endReceivingRemoteControlEvents];
  *  
- *  2、并在APPDelegate实现以下方法：
+ *  2. And implement the following method in APPDelegate:
  *       -(void)remoteControlReceivedWithEvent:(UIEvent*)event{
  *          if (event) {
  *              [DFAudioPlayer receiveRemoteEvent:event];
  *          }
  *       }
  *
- *  @used 响应远程事件，用于锁频切歌等功能。
- *  @param  event（事件类）
+ *  @used Responds to remote events, for functions such as changing songs from the lock screen.
+ *  @param  event (event class)
  */
 +(void)receiveRemoteEvent:(UIEvent*)event;
 
 
 /**
- 获取当前播放音乐的时间
+ Get the time of the currently playing music
 
- @param path 音乐存放路径
- @return 时间
+ @param path Music file path
+ @return Time
  */
 -(uint32_t)songTimePath:(NSString*)path;
 
 /**
- *  @used 获取当前播放音乐的旋律。
- *  @return 旋律数据
+ *  @used Get the melody of the currently playing music.
+ *  @return Melody data
  */
 -(NSData*)didRhythmData;
 
 /**
- *  @used 选择播放对应序号的音乐。
- *  @param  index（序号 0...N）
+ *  @used Play the music with the given index.
+ *  @param  index (index 0...N)
  */
 -(void)didPlay:(NSInteger)index;
 
 /**
- *  @used 继续播放音乐。
+ *  @used Resume music playback.
  */
 -(void)didContinue;
 
 /**
- *  @used 继续播放上一个播放器的音乐。
+ *  @used Resume the previous player's music.
  */
 +(void)didContinueLast;
 
 /**
- *  @used 暂停音乐。
+ *  @used Pause music.
  */
 -(void)didPause;
 
 /**
- *  @used 暂停所有音乐。
+ *  @used Pause all music.
  */
 +(void)didAllPause;
 
 /**
- *  @used 暂停播放上一个播放器的音乐。
+ *  @used Pause playback of the previous player's music.
  */
 +(void)didPauseLast;
 
 /**
- *  @used 播放器之前的状态。
+ *  @used The player's previous state.
  */
 +(DFAudioPlayer_STATE)didLastState;
 
 /**
- *  @used 停止音乐。
+ *  @used Stop music.
  */
 -(void)didStop;
 
 /**
- *  @used 下一首音乐。
+ *  @used Next track.
  */
 -(void)didNext;
 
 /**
- *  @used 上一首音乐。
+ *  @used Previous track.
  */
 -(void)didBefore;
 
 /**
- *  @used 重来一次。
+ *  @used Start over.
  */
 -(void)didRepeat;
 

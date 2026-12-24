@@ -3,7 +3,7 @@
 //  SecurityiOS
 //
 //  Created by cocoa on 16/12/15.
-//  Copyright © 2016年 dev.keke@gmail.com. All rights reserved.
+//  Copyright © 2016 dev.keke@gmail.com. All rights reserved.
 //
 
 #import <Foundation/Foundation.h>

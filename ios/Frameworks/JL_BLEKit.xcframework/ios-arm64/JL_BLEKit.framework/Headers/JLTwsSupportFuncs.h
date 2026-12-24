@@ -12,31 +12,31 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface JLTwsSupportFuncs : NSObject
 
-/// 是否支持ANC功能
+/// Whether the ANC function is supported
 @property(nonatomic,assign)BOOL isSupportAnc;
 
-/// 是否支持游戏模式
+/// Whether game mode is supported
 @property(nonatomic,assign)BOOL isSupportGameMode;
 
-/// 是否支持自适应ANC
+/// Whether adaptive ANC is supported
 @property(nonatomic,assign)BOOL isSupportAutoAnc;
 
-/// 是否支持智能免摘
+/// Whether smart hands-free is supported
 @property(nonatomic,assign)BOOL isSupportSmartPickFree;
 
-/// 是否支持场景降噪
+/// Whether scene noise reduction is supported
 /// scene noise reduction
 @property(nonatomic,assign)BOOL isSupportSceneNoiseReduction;
 
-/// 是否支持风噪检测
+/// Whether wind noise detection is supported
 /// Noise detection
 @property(nonatomic,assign)BOOL isSupportNoiseDetection;
 
-/// 是否支持人声增强模式
+/// Whether vocal boost mode is supported
 /// Vocal Boost Mode
 @property(nonatomic,assign)BOOL isSupportVocalBoostMode;
 
-/// 固件是否支持“一拖二”开 关功能
+/// Whether the firmware supports the on/off function for connecting two devices at once
 /// Does the firmware support the "one drag two" switch function
 @property(nonatomic,assign)BOOL isSupportDragWithMore;
 

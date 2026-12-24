@@ -11,50 +11,50 @@
 NS_ASSUME_NONNULL_BEGIN
 @class JL_OTAManager;
 
-/// 自定义命令对象
+/// Custom command object
 @interface JLOtaCustomData : NSObject
 
-/// 是否需要回复
+/// Whether a reply is required
 @property (nonatomic, assign) BOOL needResponse;
 
-/// 数据
+/// Data
 @property (nonatomic, strong) NSData *data;
 
-/// 回复数据 SN
+/// Reply data SN
 @property (nonatomic, assign) uint8_t sn;
 
 @end
 
 
-/// 自定义命令回调
+/// Custom command callback
 @protocol JLOtaCustomDelegate <NSObject>
 
-/// 自定义命令回调
-/// - Parameter data: 自定义命令对象
+/// Custom command callback
+/// - Parameter data: Custom command object
 -(void)otaCustomReceiveData:(JLOtaCustomData *)data;
 
 @end
 
-/// 自定义命令
+/// Custom command
 @interface JLOtaCustom : NSObject
 
-/// 自定义命令
+/// Custom command
 /// - Parameters:
-///   - delegate: 代理回调
-///   - manager: 升级对象
+///   - delegate: Delegate callback
+///   - manager: Upgrade object
 -(instancetype)initWithDelegate:(id<JLOtaCustomDelegate>)delegate OtaManager:(JL_OTAManager *)manager;
 
-/// 发送自定义命令
+/// Send custom command
 /// - Parameters:
-///   - data: 下发的数据
-///   - need: 是否需要回复内容
-///   - result: 命令回复结果
+///   - data: Data to send
+///   - need: Whether reply content is required
+///   - result: Command reply result
 - (void)cmdSendCommandData:(NSData *)data needResponse:(BOOL)need Result:(void(^)(NSData * __nullable response, NSError * __nullable error)) result;
 
-/// 回复自定义命令
+/// Reply to custom command
 /// - Parameters:
-///   - data: 回复的数据
-///   - sn: 回复的SN
+///   - data: Reply data
+///   - sn: Reply SN
 - (void)cmdResponseData:(NSData *)data sn:(uint8_t)sn;
 
 @end

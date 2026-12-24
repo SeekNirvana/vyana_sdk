@@ -12,38 +12,38 @@
 NS_ASSUME_NONNULL_BEGIN
 @class JLTranslateSetMode;
 
-/// 翻译设置结果
+/// Translation setting result
 typedef NS_ENUM(NSUInteger, JLTranslateSetResultType) {
-    /// 成功
+    /// Success
     JLTranslateSetResultTypeSuccess = 0x00,
-    /// 模式相同
+    /// Same mode
     JLTranslateSetResultTypeSameMode = 0x01,
-    /// 参数错误
+    /// Parameter error
     JLTranslateSetResultTypeParamErr = 0x02,
-    /// 通话中
+    /// In a call
     JLTranslateSetResultTypeCall = 0x03,
-    /// 音频播放中
+    /// Audio is playing
     JLTranslateSetResultTypeAudioPlaying = 0x04,
-    /// 系统繁忙
+    /// System busy
     JLTranslateSetResultTypeBusy = 0x05,
-    /// 操作失败
+    /// Operation failed
     JLTranslateSetResultTypeFail = 0x06
 };
 
 @protocol JLTranslateSetDelegate <NSObject>
 
-/// 翻译模式通知
-/// - Parameter mode: 翻译模式
+/// Translation mode notification
+/// - Parameter mode: translation mode
 -(void)translateNotifyMode:(JLTranslateSetMode *)mode;
 
-/// 翻译音频通知
-/// - Parameter mode: 翻译音频
+/// Translation audio notification
+/// - Parameter mode: translation audio
 -(void)translateReceiveAudioMode:(JLTranslateAudio *)mode;
 
-/// 翻译缓存
+/// Translation buffer
 /// - Parameters:
-///   - sourceType: 来源类型
-///   - cacheSize: 剩余缓存大小
+///   - sourceType: source type
+///   - cacheSize: remaining buffer size
 -(void)translateNoteCacheInfo:(JLTranslateAudioSourceType)sourceType cacheSize:(uint32_t)cacheSize;
 
 @end
@@ -56,46 +56,46 @@ typedef void(^JLTranslateSetModeBlock)(JLTranslateSetResultType type,JL_CMDStatu
 
 typedef void(^JLTranslateGetCacheInfoBlock)(JL_CMDStatus status,JLTranslateAudioSourceType sourceType,uint32_t cacheSize);
 
-/// 翻译交互 API
+/// Translation interaction API
 @interface JLTranslateSet : ECOneToMorePtl
 
 @property(nonatomic, assign)NSTimeInterval cmdMaxTime;
 
-/// 获取翻译模式
+/// Get the translation mode
 /// - Parameters:
-///   - manager: 设备对象
-///   - result: 结果回调
+///   - manager: device object
+///   - result: result callback
 -(void)cmdGetModeInfo:(JL_ManagerM *)manager
                Result:(JLTranslateGetModeInfoBlock)result;
 
-/// 设置翻译模式
+/// Set the translation mode
 /// - Parameters:
-///   - mode: 模式
-///   - manager: 设备
-///   - result: 结果
+///   - mode: mode
+///   - manager: device
+///   - result: result
 -(void)cmdSetMode:(JLTranslateSetMode *)mode
           Manager:(JL_ManagerM *)manager
            Result:(JLTranslateSetModeBlock)result;
 
 
-/// 获取设备可用缓存
+/// Get the available buffer of the device
 /// - Parameters:
-///   - manager: 设备
-///   - type: 来源类型
-///   - result: 结果
+///   - manager: device
+///   - type: source type
+///   - result: result
 -(void)cmdCheckCache:(JL_ManagerM *)manager SourceType:(JLTranslateAudioSourceType) type Result:(JLTranslateGetCacheInfoBlock)result;
 
-/// 通知翻译模式
+/// Notify the translation mode
 /// - Parameters:
-///   - mode: 模式
-///   - manager: 设备
+///   - mode: mode
+///   - manager: device
 -(void)cmdNoteMode:(JLTranslateSetMode *)mode
            Manager:(JL_ManagerM *)manager;
 
-/// 推送翻译音频
+/// Push translation audio
 /// - Parameters:
-///   - audio: 音频
-///   - manager: 设备
+///   - audio: audio
+///   - manager: device
 -(void)cmdPushAudioMode:(JLTranslateAudio *)audio
                 Manager:(JL_ManagerM *)manager;
 

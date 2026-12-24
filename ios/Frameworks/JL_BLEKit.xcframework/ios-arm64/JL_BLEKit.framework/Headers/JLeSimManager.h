@@ -14,26 +14,26 @@ NS_ASSUME_NONNULL_BEGIN
 
 @protocol JLEsimFinishDelegate <NSObject>
 
-/// 设备推送esim 信息内容
+/// Device pushes esim information content
 /// - Parameters:
-///   - version: 版本
-///   - data: 内容
+///   - version: Version
+///   - data: Content
 -(void)jlEsimDidGetData:(uint8_t)version ESimData:(NSData *)data;
 
 @end
 
 typedef void(^JLESimFinishBlock)(NSError * _Nullable err);
 
-/// esim 信息交互类
+/// esim information interaction class
 @interface JLeSimManager : NSObject
 
 @property(nonatomic,assign)id<JLEsimFinishDelegate> delegate;
 
-/// 下发 esim 信息到设备
+/// Send esim information to the device
 /// - Parameters:
-///   - mgr: 设备
-///   - data: esim 信息
-///   - block: 完成回调
+///   - mgr: device
+///   - data: esim information
+///   - block: Completion callback
 -(void)sendToDev:(JL_ManagerM *)mgr Data:(NSData *)data Result:(JLESimFinishBlock)block;
 
 @end

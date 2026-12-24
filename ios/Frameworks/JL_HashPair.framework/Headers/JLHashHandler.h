@@ -14,36 +14,36 @@ typedef void(^JLHashBlock)(BOOL ret);
 
 @protocol JLHashHandlerDelegate <NSObject>
 
-/// 需要发送到设备校验认证的数据
-/// - Parameter data: 数据
+/// Data to send to the device for verification and authentication
+/// - Parameter data: data
 -(void)hashOnPairOutputData:(NSData*)data;
 
 @end
 
 
-/// 设备认证
+/// Device authentication
 @interface JLHashHandler : NSObject
 
 @property(nonatomic,weak)id<JLHashHandlerDelegate> delegate;
 
 
-/// APP端发起设备认证
+/// APP side initiates device authentication
 /// - Parameters:
-///   - pKey: 加密Key（默认为空）
-///   - bk: 配对认证回调结果
+///   - pKey: Encryption Key (empty by default)
+///   - bk: Pairing authentication callback result
 -(void)bluetoothPairingKey:(NSData *__nullable)pKey Result:(JLHashBlock)bk;
 
 
-/// 重置设备认证过程
+/// Reset the device authentication process
 -(void)hashResetPair;
 
 
-/// 填入设备回复数据
-/// - Parameter rData: 数据
+/// Fill in the device reply data
+/// - Parameter rData: Data
 -(void)inputPairData:(NSData*)rData;
 
 
-/// 打印当前SDK的版本
+/// Print the version of the current SDK
 +(void)sdkVersion;
 
 @end

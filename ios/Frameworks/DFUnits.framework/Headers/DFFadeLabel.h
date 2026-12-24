@@ -3,14 +3,14 @@
 //  DFUnits
 //
 //  Created by DFung on 2017/6/15.
-//  Copyright © 2017年 DFung. All rights reserved.
+//  Copyright © 2017 DFung. All rights reserved.
 //
 
 #import <UIKit/UIKit.h>
 
 /**
  DFFadeLabel is a UIView subclass adds a UILabel effect when the text of a label instance outgrows the available width. Instances of `DFLabel` can be configured
- for label fading or unFading toward Right、Left、Up、Down.
+ for label fading or unFading toward Right, Left, Up, Down.
  */
 
 typedef enum : NSUInteger {

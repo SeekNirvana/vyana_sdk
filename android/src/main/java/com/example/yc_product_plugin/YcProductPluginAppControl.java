@@ -15,7 +15,7 @@ import io.flutter.plugin.common.MethodChannel;
 public class YcProductPluginAppControl {
 
     /**
-     * 发送手机唯一识别码给设备
+     * Send the phone's unique identifier to the device
      * @param arguments
      * @param result
      */
@@ -36,7 +36,7 @@ public class YcProductPluginAppControl {
     }
 
         /**
-         * 发送生理周期
+         * Send the menstrual cycle
          * @param arguments
          * @param result
          */
@@ -206,7 +206,7 @@ public class YcProductPluginAppControl {
     }
 
 /**
-     * 今日天气
+     * Today's weather
      * @param arguments
      * @param result
      */
@@ -238,7 +238,7 @@ public class YcProductPluginAppControl {
         });
     }
     /**
-     * 今日天气
+     * Today's weather
      * @param arguments
      * @param result
      */
@@ -273,7 +273,7 @@ public class YcProductPluginAppControl {
     }
 
     /**
-     * 明日天气
+     * Tomorrow's weather
      * @param arguments
      * @param result
      */
@@ -307,7 +307,7 @@ public class YcProductPluginAppControl {
     }
 
     /**
-     * 尿酸标定
+     * Uric acid calibration
      * @param arguments
      * @param result
      */
@@ -328,7 +328,7 @@ public class YcProductPluginAppControl {
     }
 
     /**
-     * 血脂标定
+     * Blood lipid calibration
      * @param arguments
      * @param result
      */
@@ -352,7 +352,7 @@ public class YcProductPluginAppControl {
     }
 
     /**
-     * 消息推送
+     * Message push
      * @param arguments
      * @param result
      */
@@ -386,7 +386,7 @@ public class YcProductPluginAppControl {
 
 
     /**
-     * 查询名片
+     * Query a business card
      * @param arguments
      * @param result
      */
@@ -414,7 +414,7 @@ public class YcProductPluginAppControl {
     }
 
     /**
-     * 设置名片
+     * Set a business card
      * @param arguments
      * @param result
      */

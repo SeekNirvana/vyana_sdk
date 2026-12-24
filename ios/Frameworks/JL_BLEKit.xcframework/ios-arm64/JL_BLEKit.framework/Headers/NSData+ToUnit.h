@@ -35,9 +35,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 -(NSDate *)toDate;
 
-/// 裁剪Data
-/// @param from 开始
-/// @param to 长度
+/// Crop Data
+/// @param from Start
+/// @param to Length
 -(NSData *)subf:(NSInteger)from t:(NSInteger)to;
 
 -(uint16_t)crc:(uint16_t)baseCrc;

@@ -16,46 +16,46 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface YCECGAlgorithmManager : NSObject
  
-/// 获得HRV的值
+/// Get the HRV value
 @property (copy, nonatomic) void(^calculateHrvCallBack)(NSInteger hrvValue);
 
-/// 获得RR间隔与心率
+/// Get the RR interval and heart rate
 @property (copy, nonatomic) void(^rriCache)(float rri, int heartRate);
 
-/// 算法初始化
-/// @param isEncryption 是否加密
+/// Algorithm initialization
+/// @param isEncryption Whether encrypted
 - (void)initECGAlgorithmLibrary:(BOOL)isEncryption;
 
-/// 接收中间的ECG数据
+/// Receive the intermediate ECG data
 - (CGFloat)receiveECGData:(CGFloat)data;
 
 
-/// 获取最后的测量结果
+/// Get the final measurement result
 - (void)getMeasurementResult:(short *)heartRate
                      qrsType:(int *)qrsType
                       afflag:(int *)afflag;
 
 
 
-/// 获取身体状态 返回0表示正常，其它值错误 (过时)
-/// @param rriDatas RR间期数据
-/// @param heavyLoad 负荷指数
-/// @param pressure 压力指数
-/// @param hrvNorm HRV指数
-/// @param body 身体指数
+/// Get the body state, returns 0 for normal, other values are errors (deprecated)
+/// @param rriDatas RR interval data
+/// @param heavyLoad Load index
+/// @param pressure Stress index
+/// @param hrvNorm HRV index
+/// @param body Body index
 - (int)getBody:(NSArray *)rriDatas
       heavyLoad:(float *)heavyLoad
        pressure:(float *)pressure
         hrvNorm:(float *)hrvNorm
            body:(float *)body;
 
-/// 获取ECG身体相关的参数
-/// @param heavyLoad 负荷指数 0 ~ 100 五级
-/// @param pressure 压力指数 0 ~ 100 四级
-/// @param hrvNorm HRV指数 0 ~ 100 三级
-/// @param body 身指指数 0 ~ 100  三级
-/// @param sympatheticParasympathetic 交感神经和副交感神经活跃指数 三级
-/// @param respiratoryRate 吸吸率
+/// Get the ECG body-related parameters
+/// @param heavyLoad Load index 0 ~ 100, five levels
+/// @param pressure Stress index 0 ~ 100, four levels
+/// @param hrvNorm HRV index 0 ~ 100, three levels
+/// @param body Body index 0 ~ 100, three levels
+/// @param sympatheticParasympathetic Sympathetic and parasympathetic nerve activity index, three levels
+/// @param respiratoryRate Respiratory rate
 - (void)getBody:(float *)heavyLoad
        pressure:(float *)pressure
         hrvNorm:(float *)hrvNorm
@@ -64,23 +64,23 @@ sympatheticParasympathetic:(float *)sympatheticParasympathetic
 respiratoryRate:(uint8_t *)respiratoryRate;
 
 
-/// 转换ECG数据
-/// @param sourceData 原始ECG数据
-/// @param isOriginalData 是否为原始标记
-/// @param gridSize 每个格子的大小
-/// @param limitCount 上下每一侧的格子数
+/// Convert ECG data
+/// @param sourceData Raw ECG data
+/// @param isOriginalData Whether it is marked as raw
+/// @param gridSize Size of each grid cell
+/// @param limitCount Number of grid cells on each of the upper and lower sides
 + (NSMutableArray *)converDrawData:(NSArray *)sourceData isOriginalData:(BOOL *)isOriginalData
               gridSize:(CGFloat) gridSize
             limitCount:(NSInteger)limitCount;
 
-/// 将原始数据转换为康源需要的数据
-/// @param sourceData 原始ECG数据
+/// Convert the raw data to the data required by Kangyuan
+/// @param sourceData Raw ECG data
 + (NSMutableArray *)converKanYanData:(NSArray *)sourceData;
 
-/// 转换绘图数据
+/// Convert the plotting data
 /// @param sroceData <#sroceData description#>
-/// @param gridSize 每个格子的大小
-/// @param limitCount 上下两端限制值的倍数
+/// @param gridSize Size of each grid cell
+/// @param limitCount Multiple of the upper and lower limit values
 + (NSMutableArray *)converECGDrawLineData:(NSArray *)sroceData gridSize:(CGFloat)gridSize limitCount:(NSInteger)limitCount ecgModel:(int)ecgModel ;
 
 @end

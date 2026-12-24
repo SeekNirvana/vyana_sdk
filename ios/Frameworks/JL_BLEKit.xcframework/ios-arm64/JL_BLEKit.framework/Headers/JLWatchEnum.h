@@ -22,65 +22,65 @@ extern NSString *_Nonnull const  JL_Watch_WatchLog;
 NS_ASSUME_NONNULL_BEGIN
 
 typedef NS_ENUM(UInt8, JL_WATCH_LOG_MASK) {
-    /// 加速度
+    /// Acceleration
     JL_WATCH_LOG_MASK_Acceleration = 0x80000000 >> 31,
-    /// 心率和血氧
+    /// Heart rate and blood oxygen
     JL_WATCH_LOG_MASK_HeartRate_BloodOxy = 0x80000000 >> 30,
 };
 
 typedef NS_ENUM(UInt8, JL_WATCH_LOG_TYPE) {
-    ///设备回的加速度
+    /// Acceleration returned by the device
     JL_WATCH_LOG_TYPE_Res_Acceleration = 0x00,
-    /// 设备回的心率血氧
+    /// Heart rate and blood oxygen returned by the device
     JL_WATCH_LOG_TYPE_Res_HeartRate_BloodOxy = 0x01,
 };
 
-/// 运动记录标记包类型
+/// Sport record marker packet types
 typedef NS_ENUM(UInt8, JL_SRMDataType) {
-    ///开始包
+    /// Start packet
     JL_SRM_Start = 0x00,
-    ///基础包
+    /// Basic packet
     JL_SRM_Basic = 0x01,
-    ///暂停包
+    /// Pause packet
     JL_SRM_Pause = 0x02,
-    ///每公里配速包
+    /// Per-kilometer pace packet
     JL_SRM_Pace = 0x03,
-    ///结束包
+    /// End packet
     JL_SRM_End = 0xff,
 };
 
-// 实时健康数据类型
+// Real-time health data types
 typedef NS_ENUM(UInt8, JL_SportDataType) {
-    ///心率
+    /// Heart rate
     JL_SportDataTypeHeartRate           = 0,
-    ///空气压强
+    /// Air pressure
     JL_SportDataTypeAirPressure         = 1,
-    ///海拔高度
+    /// Altitude
     JL_SportDataTypeAltitude            = 2,
-    ///运动步数
+    /// Sport step count
     JL_SportDataTypeMovementSteps       = 3,
-    ///压力
+    /// Stress
     JL_SportDataTypeStress              = 4,
-    ///血氧饱和度
+    /// Blood oxygen saturation
     JL_SportDataTypeOxygenSaturation    = 5,
-    ///训练负荷
+    /// Training load
     JL_SportDataTypeTrainingLoad        = 6,
-    ///最大摄氧量
+    /// VO2 max
     JL_SportDataTypeMaxOxygenUptake     = 7,
-    ///运动恢复时间
+    /// Sport recovery time
     JL_SportDataTypeRecoveryTime        = 8,
-    ///运动信息
+    /// Sport information
     JL_SportDataTypeSportMessage        = 9,
 };
 
-// 运动模式
+// Sport mode
 typedef NS_ENUM(UInt8, JL_SportPattern) {
-    JL_SportPatternRun          = 0,    ///跑步
-    JL_SportPatternClimb        = 1,    ///爬山
-    JL_SportPatternSwim         = 2,    ///游泳
+    JL_SportPatternRun          = 0,    /// Running
+    JL_SportPatternClimb        = 1,    /// Mountain climbing
+    JL_SportPatternSwim         = 2,    /// Swimming
 };
 
-// 运动数据格式
+// Sport data format
 typedef NS_ENUM(UInt8, JL_SportDataFormat) {
     JL_SportDataFormatBeUint8                 = 1,
     JL_SportDataFormatBeBigendUint16          = 2,
@@ -88,128 +88,128 @@ typedef NS_ENUM(UInt8, JL_SportDataFormat) {
 };
 
 typedef NS_ENUM(UInt8, JL_WATCH_SETTING_MASK) {
-    JL_WATCH_SETTING_MASK_READ_INFO         = 0x00,///App读取设备信息
-    JL_WATCH_SETTING_MASK_SET_INFO          = 0x01,///向设备写入设置信 息
-    JL_WATCH_SETTING_MASK_RECIVE_INFO       = 0x02,///收到设备推送设置信息
+    JL_WATCH_SETTING_MASK_READ_INFO         = 0x00,/// App reads device information
+    JL_WATCH_SETTING_MASK_SET_INFO          = 0x01,/// Write setting information to the device
+    JL_WATCH_SETTING_MASK_RECIVE_INFO       = 0x02,/// Received setting information pushed by the device
 };
 
-/// 查询读取设备信息
-///使用示例：
-/// 如查询：传感器、连续测量心率、跌到监察
-/// 则对应的uint32_t 为：0x0000008A
-/// 即对应的Bit位指示为：0000 0000 0000 0000 0000 0000 1000 1010
-/// Bit0：保留（考虑是否用于做功能支持位）------ 0
-/// Bit1：传感器功能
-/// Bit2：久坐提醒
-/// Bit3：连续测量心率
-/// Bit4：运动心率提醒
-/// Bit5：压力自动检测
-/// Bit6：睡眠检测
-/// Bit7：跌到监察
-/// Bit8：抬腕监察
-/// Bit9：个人信息
-/// Bit10：蓝牙断开提醒
-/// Bit11：血氧测量提醒
-/// Bit12：紧急联系人
+/// Query and read device information
+/// Usage example:
+/// To query: sensors, continuous heart rate measurement, fall monitoring
+/// the corresponding uint32_t is: 0x0000008A
+/// That is, the corresponding Bit positions are: 0000 0000 0000 0000 0000 0000 1000 1010
+/// Bit0: reserved (considering whether to use it as a function support bit) ------ 0
+/// Bit1: sensor functions
+/// Bit2: sedentary reminder
+/// Bit3: continuous heart rate measurement
+/// Bit4: sport heart rate reminder
+/// Bit5: automatic stress detection
+/// Bit6: sleep detection
+/// Bit7: fall monitoring
+/// Bit8: wrist raise monitoring
+/// Bit9: personal information
+/// Bit10: Bluetooth disconnection reminder
+/// Bit11: blood oxygen measurement reminder
+/// Bit12: emergency contacts
 typedef NS_ENUM(uint32_t, JL_WATCH_SETTING) {
-    JL_WATCH_SETTING_SENSOR_FUNC                        = 0x0002,     // Bit1：传感器功能
-    JL_WATCH_SETTING_SEDENTARY_REMIND                   = 0x0004,     // Bit2：久坐提醒
-    JL_WATCH_SETTING_CONTINUOUS_HEARTRATE_MEASUREMENT   = 0x0008,     // Bit3：连续测量心率
-    JL_WATCH_SETTING_EXERCISE_HEARTRATE_REMINDER        = 0x0010,     // Bit4：运动心率提醒
-    JL_WATCH_SETTING_AUTOMATIC_PRESSURE_DETECTION       = 0x0020,     // Bit5：压力自动检测
-    JL_WATCH_SETTING_SLEEP_DETECTION                    = 0x0040,     // Bit6：睡眠检测
-    JL_WATCH_SETTING_FALL_DETECTION                     = 0x0080,     // Bit7：跌到监察
-    JL_WATCH_SETTING_LIFTWRIST_DETECTION                = 0x0100,     // Bit8：抬腕监察
-    JL_WATCH_SETTING_PERSONAL_INFO                      = 0x0200,     // Bit9：个人信息
-    JL_WATCH_SETTING_BLUETOOTH_DISCONECTED_REMINDER     = 0x0400,     // Bit10：蓝牙断开提醒
-    JL_WATCH_SETTING_OXIMETRY                           = 0x0800,     //Bit11:血氧测量提醒
-    JL_WATCH_SETTING_EMERGENCY_CONTACT                  = 0x1000,      //Bit12:紧急联系人
+    JL_WATCH_SETTING_SENSOR_FUNC                        = 0x0002,     // Bit1: sensor functions
+    JL_WATCH_SETTING_SEDENTARY_REMIND                   = 0x0004,     // Bit2: sedentary reminder
+    JL_WATCH_SETTING_CONTINUOUS_HEARTRATE_MEASUREMENT   = 0x0008,     // Bit3: continuous heart rate measurement
+    JL_WATCH_SETTING_EXERCISE_HEARTRATE_REMINDER        = 0x0010,     // Bit4: sport heart rate reminder
+    JL_WATCH_SETTING_AUTOMATIC_PRESSURE_DETECTION       = 0x0020,     // Bit5: automatic stress detection
+    JL_WATCH_SETTING_SLEEP_DETECTION                    = 0x0040,     // Bit6: sleep detection
+    JL_WATCH_SETTING_FALL_DETECTION                     = 0x0080,     // Bit7: fall monitoring
+    JL_WATCH_SETTING_LIFTWRIST_DETECTION                = 0x0100,     // Bit8: wrist raise monitoring
+    JL_WATCH_SETTING_PERSONAL_INFO                      = 0x0200,     // Bit9: personal information
+    JL_WATCH_SETTING_BLUETOOTH_DISCONECTED_REMINDER     = 0x0400,     // Bit10: Bluetooth disconnection reminder
+    JL_WATCH_SETTING_OXIMETRY                           = 0x0800,     // Bit11: blood oxygen measurement reminder
+    JL_WATCH_SETTING_EMERGENCY_CONTACT                  = 0x1000,      // Bit12: emergency contacts
 };
 
-/// 传感器功能开关
-/// ///使用示例：
-/// 如设置打开：计步器、计步器记录、血氧、血氧记录、海拔
-/// 则对应的uint16_t 为：0x73
-/// 即对应的Bit位指示为： 0111 0011
-/// Bit0：计步器开关
-/// Bit1：计步器记录开关
-/// Bit2：心率传感器开关
-/// Bit3：心率传感器记录开关
-/// Bit4：血氧传感器开关
-/// Bit5：血氧传感器记录开关
-/// Bit6：海拔气压传感器开关
-/// Bit7：海拔气压传感器记录开关
+/// Sensor function switches
+/// /// Usage example:
+/// To turn on: pedometer, pedometer recording, blood oxygen, blood oxygen recording, altitude
+/// the corresponding uint16_t is: 0x73
+/// That is, the corresponding Bit positions are: 0111 0011
+/// Bit0: pedometer switch
+/// Bit1: pedometer recording switch
+/// Bit2: heart rate sensor switch
+/// Bit3: heart rate sensor recording switch
+/// Bit4: blood oxygen sensor switch
+/// Bit5: blood oxygen sensor recording switch
+/// Bit6: altitude and air pressure sensor switch
+/// Bit7: altitude and air pressure sensor recording switch
 typedef NS_ENUM(uint16_t, JL_SENSOR_FUNC_SWITCH) {
-    JL_SENSOR_FUNC_SWITCH_PEDOMETER                     = 0x01,     // Bit0：计步器开关
-    JL_SENSOR_FUNC_SWITCH_PEDOMETER_RECORD              = 0x02,     // Bit1：计步器记录开关
-    JL_SENSOR_FUNC_SWITCH_HEARTRATE                     = 0x04,     // Bit2：心率传感器开关
-    JL_SENSOR_FUNC_SWITCH_HEARTRATE_RECORD              = 0x08,     // Bit3：心率传感器记录开关
-    JL_SENSOR_FUNC_SWITCH_BLOODOXYGEN                   = 0x10,     // Bit4：血氧传感器开关
-    JL_SENSOR_FUNC_SWITCH_BLOODOXYGEN_RECORD            = 0x20,     // Bit5：血氧传感器记录开关
-    JL_SENSOR_FUNC_SWITCH_ALTITUDE_AIRPRESSURE          = 0x40,     // Bit6：海拔气压传感器开关
-    JL_SENSOR_FUNC_SWITCH_ALTITUDE_AIRPRESSURE_RECORD   = 0x80,     // Bit7：海拔气压传感器记录开关
+    JL_SENSOR_FUNC_SWITCH_PEDOMETER                     = 0x01,     // Bit0: pedometer switch
+    JL_SENSOR_FUNC_SWITCH_PEDOMETER_RECORD              = 0x02,     // Bit1: pedometer recording switch
+    JL_SENSOR_FUNC_SWITCH_HEARTRATE                     = 0x04,     // Bit2: heart rate sensor switch
+    JL_SENSOR_FUNC_SWITCH_HEARTRATE_RECORD              = 0x08,     // Bit3: heart rate sensor recording switch
+    JL_SENSOR_FUNC_SWITCH_BLOODOXYGEN                   = 0x10,     // Bit4: blood oxygen sensor switch
+    JL_SENSOR_FUNC_SWITCH_BLOODOXYGEN_RECORD            = 0x20,     // Bit5: blood oxygen sensor recording switch
+    JL_SENSOR_FUNC_SWITCH_ALTITUDE_AIRPRESSURE          = 0x40,     // Bit6: altitude and air pressure sensor switch
+    JL_SENSOR_FUNC_SWITCH_ALTITUDE_AIRPRESSURE_RECORD   = 0x80,     // Bit7: altitude and air pressure sensor recording switch
 };
 
-///运动状态同步相关命令
+/// Sport status synchronization commands
 typedef NS_ENUM(UInt8, JL_WearSyncStatus) {
-    /// 读取运动信息
+    /// Read sport information
     JL_WearSyncStatus_ReadInfo              = 0x00,
-    /// 开始运动
+    /// Start sport
     JL_WearSyncStatus_Start                 = 0x01,
-    /// APP结束运动
+    /// APP ends sport
     JL_WearSyncStatus_EndByApp              = 0x02,
-    /// 固件结束运动
+    /// Firmware ends sport
     JL_WearSyncStatus_EndByDevice           = 0x03,
-    /// 暂停运动
+    /// Pause sport
     JL_WearSyncStatus_Pause                 = 0x04,
-    /// 继续运动
+    /// Resume sport
     JL_WearSyncStatus_Continue              = 0x05,
-    /// 请求运动实时数据
+    /// Request real-time sport data
     JL_WearSyncStatus_RealTimeInfoRequire   = 0x06,
 };
 
 
-///运动状态
+/// Sport status
 typedef NS_ENUM(UInt8, WatchSportStatus) {
-    /// 暂停
+    /// Pause
     WatchSportStatus_Pause  = 0x00,
-    /// 运动中
+    /// Exercising
     WatchSportStatus_Motion = 0x01
 };
 
-///心率模式
+/// Heart rate mode
 typedef NS_ENUM(UInt8, WatchHeartRateType) {
-    ///最大心率模式
+    /// Maximum heart rate mode
     WatchHeartRate_Max  = 0x00,
-    ///存储心率模式
+    /// Reserve heart rate mode
     WatchHeartRate_Save = 0x01
 };
-/// 运动强度类型
+/// Exercise intensity type
 typedef NS_ENUM(UInt8, WatchExerciseIntensityType) {
-    ///非运动模式
+    /// Non-sport mode
     WatchExercise_Not    = 0x00,
-    ///最大心率模式:热身           储备心率模式：有氧基础
+    /// Max heart rate mode: warm-up           Reserve heart rate mode: aerobic base
     WatchExercise_Level1 = 0x01,
-    ///最大心率模式:燃脂           储备心率模式：有氧进阶
+    /// Max heart rate mode: fat burning       Reserve heart rate mode: aerobic advanced
     WatchExercise_Level2 = 0x02,
-    ///最大心率模式:有氧耐力    储备心率模式：乳酸阈值
+    /// Max heart rate mode: aerobic endurance    Reserve heart rate mode: lactate threshold
     WatchExercise_Level3 = 0x03,
-    ///最大心率模式:无氧耐力    储备心率模式：无氧基础
+    /// Max heart rate mode: anaerobic endurance    Reserve heart rate mode: anaerobic base
     WatchExercise_Level4 = 0x04,
-    ///最大心率模式:极限           储备心率模式：无氧进阶
+    /// Max heart rate mode: limit           Reserve heart rate mode: anaerobic advanced
     WatchExercise_Level5 = 0x05
 };
-///睡眠类型
+/// Sleep type
 typedef NS_ENUM(UInt8, WatchSleepType) {
-    ///清醒
+    /// Awake
     WatchSleep_WideAwake         = 0xFF,
-    /// 浅睡
+    /// Light sleep
     WatchSleep_Light             = 0x01,
-    /// 深睡
+    /// Deep sleep
     WatchSleep_Deep              = 0x02,
-    /// 快速眼动
+    /// REM
     WatchSleep_RapidEyeMovement  = 0x03,
-    /// 零星小睡
+    /// Scattered naps
     WatchSleep_SporadicNaps      = 0x04
 };
 
@@ -217,9 +217,9 @@ typedef NS_ENUM(UInt8, WatchSleepType) {
 @interface JLWatchEnum : NSObject
 
 /**
- *  运动数据类型转换为运动数据格式
- *  @param sportDataType 运动数据类型
- *  @return JL_SportDataFormat 运动数据格式
+ *  Convert the sport data type to the sport data format
+ *  @param sportDataType sport data type
+ *  @return JL_SportDataFormat sport data format
  */
 + (JL_SportDataFormat)sportDataFormatFromSportDataType:(JL_SportDataType)sportDataType;
 

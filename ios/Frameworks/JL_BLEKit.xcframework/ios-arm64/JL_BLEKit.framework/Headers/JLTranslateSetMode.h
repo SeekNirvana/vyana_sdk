@@ -11,47 +11,47 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-/// 翻译模式
+/// Translation mode
 typedef NS_ENUM(NSUInteger, JLTranslateSetModeType) {
-    /// 空闲
+    /// Idle
     JLTranslateSetModeTypeIdle = 0x00,
-    /// 仅录音
+    /// Recording only
     JLTranslateSetModeTypeOnlyRecord = 0x01,
-    /// 录音翻译
+    /// Recording translation
     JLTranslateSetModeTypeRecordTranslate = 0x02,
-    /// 通话翻译
+    /// Call translation
     JLTranslateSetModeTypeCallTranslate = 0x03,
-    /// 音频翻译
+    /// Audio translation
     JLTranslateSetModeTypeAudioTranslate = 0x04,
-    /// 面对面翻译
+    /// Face-to-face translation
     JLTranslateSetModeTypeFaceToFaceTranslate = 0x05
 };
 
-/// 录音策略
+/// Recording strategy
 typedef NS_ENUM(NSInteger, JLTranslateRecordType) {
-    /// 手机端录音
+    /// Record on the phone
     JLTranslateRecordByPhone = 0x00,
-    /// 设备录音
+    /// Record on the device
     JLTranslateRecordByDevice = 0x01
 };
 
-/// 翻译模式
+/// Translation mode
 @interface JLTranslateSetMode : NSObject
 
-/// 翻译模式
+/// Translation mode
 /// default is JLTranslateSetModeTypeIdle
 @property (nonatomic, assign) JLTranslateSetModeType modeType;
 
-/// 音频数据类型
+/// Audio data type
 /// default is JL_SpeakDataTypeOPUS
 @property (nonatomic, assign) JL_SpeakDataType dataType;
 
-/// 声道
-/// 默认是1
+/// Audio channel
+/// Default is 1
 @property (nonatomic, assign) NSInteger channel;
 
-/// 采样率
-/// 默认是16000
+/// Sample rate
+/// Default is 16000
 @property (nonatomic, assign) NSInteger sampleRate;
 
 +(JLTranslateSetMode *)beObjc:(NSData *)data;

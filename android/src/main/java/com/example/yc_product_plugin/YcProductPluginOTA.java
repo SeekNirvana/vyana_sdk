@@ -19,7 +19,7 @@ public class YcProductPluginOTA {
 
 
     /**
-     * 固件升级
+     * Firmware upgrade
      *
      * @param context
      * @param arguments
@@ -137,7 +137,7 @@ Log.d("startBleStateProgress","startBleStateProgress:"+i);
 
                    @Override
                    public void error(String s) {
-                       Log.d("失败","失败原因:"+s);
+                       Log.d("Failed","Reason: "+s);
                        YCBTClient.setOta(false);
                        info.clear();
 
@@ -162,9 +162,9 @@ Log.d("startBleStateProgress","startBleStateProgress:"+i);
                });
 
                // YCBTClient.resetQueue();
-               Log.d("开始升级","开始升级:"+macAddress+","+"deviceName"+deviceName+",filePath"+filePath);
+               Log.d("Upgrade","Starting the upgrade: "+macAddress+","+"deviceName"+deviceName+",filePath"+filePath);
 
-               // 开始升级
+               // Start the upgrade
                YCBTClient.upgradeFirmware(context, macAddress, deviceName, filePath, dfuCallBack
                );
 

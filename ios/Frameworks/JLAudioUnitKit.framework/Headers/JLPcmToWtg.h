@@ -12,10 +12,10 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface JLPcm2WtgModel : NSObject <NSCopying>
 
-/// 音频文件
+/// Audio file
 @property (nonatomic, copy) NSString *pcmPath;
 
-/// 输出文件
+/// Output file
 @property (nonatomic, copy) NSString *wtgPath;
 
 @end
@@ -24,26 +24,26 @@ NS_ASSUME_NONNULL_BEGIN
 /// JLPcmToWtgProtocol
 @protocol JLPcmToWtgDelegate <NSObject>
 
-/// 音频转码完成
-/// - Parameter model: 音频转码模型
+/// Audio transcoding complete
+/// - Parameter model: audio transcoding model
 - (void)convertPcmToWtgDone:(JLPcm2WtgModel *)model;
 
 @end
 
-/// 音频转码
-/// PCM 转 WTG
+/// Audio transcoding
+/// PCM to WTG
 @interface JLPcmToWtg : NSObject
 
 - (instancetype)init NS_UNAVAILABLE;
 
-/// 音频转码初始化
-/// - Parameter delegate: 音频转码代理
+/// Initialize audio transcoding
+/// - Parameter delegate: audio transcoding delegate
 - (instancetype)initWithDelegate:(id<JLPcmToWtgDelegate>)delegate;
 
-/// 音频转码
-/// 当前接口模型只限制 PCM 文件格式为：8k 16bit
-/// 输入的pcm文件（16bit,小端，8k采样率），wtg_filename：输出的wtg文件
-/// - Parameter model: 音频转码模型
+/// Audio transcoding
+/// The current interface model only limits the PCM file format to: 8k 16bit
+/// Input pcm file (16bit, little-endian, 8k sample rate), wtg_filename: output wtg file
+/// - Parameter model: audio transcoding model
 -(void)convertPcmToWtg:(JLPcm2WtgModel *)model;
 
 @end

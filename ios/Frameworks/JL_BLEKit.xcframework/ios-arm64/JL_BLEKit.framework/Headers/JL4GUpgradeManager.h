@@ -10,71 +10,71 @@
 #import "JLPublicSettingBlocks.h"
 
 NS_ASSUME_NONNULL_BEGIN
-/// 4G 升级状态枚举
+/// 4G upgrade status enumeration
 typedef NS_ENUM(uint8_t, JL4GUpgradeStatus) {
-    /// 完成
+    /// Complete
     JL4GUpgradeStatusFinish = 0x00,
-    /// 开始
+    /// Start
     JL4GUpgradeStatusStart = 0x01,
-    /// 传输中
+    /// Transferring
     JL4GUpgradeStatusTransporting = 0x02,
-    /// 设备处理中
+    /// Device processing
     JL4GUpgradeStatusDeviceProcessing = 0xff
 };
 
 @class JL4GUpgradeManager;
 
-/// 4G 升级代理回调
+/// 4G upgrade delegate callback
 @protocol JL4GUpgradeDelegate  <NSObject>
 
-/// 升级结果
+/// Upgrade result
 /// - Parameters:
-///   - mgr:4G升级管理对象
-///   - status: 升级状态
-///   - progress: 升级进度
-///   - code: 结果码
-///     0x00 升级成功
-///     0x01 升级失败
-///     0x02 升级超时
-///   - error: 错误信息
+///   - mgr: 4G upgrade management object
+///   - status: upgrade status
+///   - progress: upgrade progress
+///   - code: result code
+///     0x00 upgrade succeeded
+///     0x01 upgrade failed
+///     0x02 upgrade timed out
+///   - error: error information
 -(void)jl4GUpgradeResult:(JL4GUpgradeManager *)mgr Status:(JL4GUpgradeStatus) status Progress:(float)progress Code:(uint8_t)code error:(NSError * _Nullable)error;
 
-/// 设备 4G 信息更新
-/// - Parameter g4Model: 4G信息
+/// Device 4G information update
+/// - Parameter g4Model: 4G information
 -(void)jl4GGetDeviceInfo:(JLPublic4GModel *)g4Model;
 
 @end
 
 @class JL_ManagerM;
 
-/// 4G模块升级管理对象
+/// 4G module upgrade management object
 @interface JL4GUpgradeManager : NSObject
 
-/// 单例
+/// Singleton
 +(instancetype)share;
 
-/// 4G 升级信息
-/// ⚠️需要先执行获取模块信息后获得值
+/// 4G upgrade information
+/// ⚠️The value is obtained only after first getting the module information
 @property(nonatomic,strong)JLPublic4GModel *g4Model;
 
-/// 4G升级代理回调
+/// 4G upgrade delegate callback
 @property(nonatomic,weak) id<JL4GUpgradeDelegate> delegate;
 
-/// 获取4G模块信息
+/// Get the 4G module information
 /// - Parameters:
-///   - manager: 设备
-///   - result: 回调结果
+///   - manager: device
+///   - result: callback result
 -(void)cmdGetDevice4GInfo:(JL_ManagerM *)manager result:(JLPSSource4GCbk)result;
 
 
-/// 开始4G升级
+/// Start the 4G upgrade
 /// - Parameters:
-///   - manager: 设备
-///   - data: 升级数据
+///   - manager: device
+///   - data: upgrade data
 -(void)cmdStartUpgrade4G:(JL_ManagerM *)manager Data:(NSData *)data;
 
-/// 取消4G升级
-/// - Parameter manager: 设备
+/// Cancel the 4G upgrade
+/// - Parameter manager: device
 -(void)cmdCancel4GUpgrade:(JL_ManagerM *)manager;
 
 @end

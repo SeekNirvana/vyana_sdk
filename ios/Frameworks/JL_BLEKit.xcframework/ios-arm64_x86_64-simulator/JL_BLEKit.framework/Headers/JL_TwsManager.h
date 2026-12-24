@@ -2,7 +2,7 @@
 //  JL_TwsManager.h
 //  JL_BLEKit
 //
-//  Created by 凌煊峰 on 2021/12/17.
+//  Created by Ling Xuanfeng on 2021/12/17.
 //  Modify by EzioChan on 2023/08/18
 //  Copyright © 2021 www.zh-jieli.com. All rights reserved.
 //
@@ -15,191 +15,191 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-//MARK: - 耳机电量
-/// 耳机电量
+// MARK: - Earbud battery
+/// Earbud battery level
 /// TWS earphones Electricity
 @interface TwsElectricity:NSObject
-/// 左耳充电中
+/// Left earbud charging
 @property(nonatomic,assign) BOOL isChargingLeft;
 
-/// 右耳充电中
+/// Right earbud charging
 @property(nonatomic,assign) BOOL isChargingRight;
 
-/// 充电仓正在充电中
+/// Charging case is charging
 @property(nonatomic,assign) BOOL isChargingCenter;
 
-/// 左耳电量
+/// Left earbud battery level
 @property(nonatomic,assign) int powerLeft;
 
-/// 右耳电量
+/// Right earbud battery level
 @property(nonatomic,assign) int powerRight;
 
-/// 充电舱电量
+/// Charging case battery level
 @property(nonatomic,assign) int powerCenter;
 
 @end
 
 
 
-//MARK: - TWS 控制类
-/// TWS 管理者
+// MARK: - TWS control class
+/// TWS manager
 @interface JL_TwsManager : JL_FunctionBaseManager
 
-/// 扩展功能支持
+/// Extended feature support
 @property(nonatomic,strong,readonly)JLTwsSupportFuncs *supports;
 
-///耳机电量
+/// Earbud battery level
 ///TWS earphones Electricity
 @property (nonatomic,strong)TwsElectricity *electricity;
 
-/// 设备名称
+/// Device name
 @property (nonatomic,strong)NSString *edrName;
 
-/// 按键功能设置
+/// Button function settings
 @property (nonatomic,strong)NSArray *keySettings;
 
-/// 灯光场景类型
+/// Light scene type
 @property (nonatomic,assign)int ledScen;
 
-/// 灯光效果类型
+/// Light effect type
 @property (nonatomic,assign)int ledEffect;
 
-/// 设备麦克风channel
-/// 若为空或者0则视为此功能不支持
-/// 1：自动切换
-/// 2：始终左耳
-/// 3：始终右耳
+/// Device microphone channel
+/// If empty or 0, this feature is considered unsupported
+/// 1: Switch automatically
+/// 2: Always left earbud
+/// 3: Always right earbud
 @property (nonatomic,assign)int micMode;
 
-/// 工作模式
-/// 若为空或者0则视为此功能不支持
-/// 1：普通模式
-/// 2：游戏模式
+/// Work mode
+/// If empty or 0, this feature is considered unsupported
+/// 1: Normal mode
+/// 2: Game mode
 @property (nonatomic,assign)int workMode;
 
-/// 供应商ID
+/// Vendor ID
 @property (nonatomic,assign)uint16_t vid;
 
-/// 厂商ID
+/// Vendor ID
 @property (nonatomic,assign)uint16_t uid;
 
-/// 产品ID
+/// Product ID
 @property (nonatomic,assign)uint16_t pid;
 
-/// 连接时长
+/// Connection duration
 @property (nonatomic,assign)uint32_t linkTime;
 
-/// 入耳检测
-/// 0 -- 不支持此功能
-/// 1 -- 关闭
-/// 2 -- 打开
+/// In-ear detection
+/// 0 -- This feature is not supported
+/// 1 -- Off
+/// 2 -- On
 @property (nonatomic,assign)uint8_t earEntryDection;
 
-/// 设备语言类型
-/// zh -- 中文
-/// en -- 英文
+/// Device language type
+/// zh -- Chinese
+/// en -- English
 @property (nonatomic,strong)NSString *deviceLanguage;
 
-///ANC的模式数组
+/// ANC mode array
 @property (nonatomic,strong)NSArray *ancModels;
 
 /// HeadSetInfoDict
-/// 耳机信息字典
-/// 当app端收到设备返回的信息时会更新此值
-/// 此值变化较大不适合作为唯一判断依据，容易发生部分值获取失败的问题
+/// Earbud information dictionary
+/// This value is updated when the app receives information returned by the device
+/// This value changes often and is not suitable as the only basis for decisions; some values may easily fail to be obtained
 @property (nonatomic,strong)NSDictionary *_Nullable headSetInfoDict;
 
 
-/// 一拖二开关状态
+/// Dual-device connection switch state
 @property(nonatomic,readonly,assign)BOOL dragWithMore;
 
 
 
-/// 设置设备名称
-/// - Parameter name: 设置对耳设备的EDR名字
+/// Set device name
+/// - Parameter name: Set the EDR name of the TWS device
 -(void)cmdHeadsetEdrName:(NSData*)name;
 
-#pragma mark ---> 按键设置(对耳)
+#pragma mark ---> Button settings (TWS)
 typedef NS_ENUM(UInt8, JL_HeadsetButtonSettingKey) {
-    JL_HeadsetButtonSettingKeyOnlyLeftEar      = 0x01,     //左耳
-    JL_HeadsetButtonSettingKeyOnlyRightEar     = 0x02,     //右耳
+    JL_HeadsetButtonSettingKeyOnlyLeftEar      = 0x01,     // Left earbud
+    JL_HeadsetButtonSettingKeyOnlyRightEar     = 0x02,     // Right earbud
 };
 typedef NS_ENUM(UInt8, JL_HeadsetButtonSettingAction) {
-    JL_HeadsetButtonSettingActionClick            = 0x01,     //单击
-    JL_HeadsetButtonSettingActionDoubleClick      = 0x02,     //双击
+    JL_HeadsetButtonSettingActionClick            = 0x01,     // Single tap
+    JL_HeadsetButtonSettingActionDoubleClick      = 0x02,     // Double tap
 };
 typedef NS_ENUM(UInt8, JL_HeadsetButtonSettingFunction) {
-    JL_HeadsetButtonSettingFunctionNone            = 0x00,     //无作用
-    JL_HeadsetButtonSettingFunctionBoot            = 0x01,     //开机
-    JL_HeadsetButtonSettingFunctionTurnOff         = 0x02,     //关机
-    JL_HeadsetButtonSettingFunctionPlayPrevious    = 0x03,     //上一曲
-    JL_HeadsetButtonSettingFunctionPlayNext        = 0x04,     //下一曲
-    JL_HeadsetButtonSettingFunctionPlayOrPause     = 0x05,     //播放/暂停
-    JL_HeadsetButtonSettingFunctionAnswerOrHangup  = 0x06,     //接听/挂断
-    JL_HeadsetButtonSettingFunctionReject          = 0x07,     //拒听
-    JL_HeadsetButtonSettingFunctionTakePhoto       = 0x08,     //拍照
+    JL_HeadsetButtonSettingFunctionNone            = 0x00,     // No action
+    JL_HeadsetButtonSettingFunctionBoot            = 0x01,     // Power on
+    JL_HeadsetButtonSettingFunctionTurnOff         = 0x02,     // Power off
+    JL_HeadsetButtonSettingFunctionPlayPrevious    = 0x03,     // Previous track
+    JL_HeadsetButtonSettingFunctionPlayNext        = 0x04,     // Next track
+    JL_HeadsetButtonSettingFunctionPlayOrPause     = 0x05,     // Play/pause
+    JL_HeadsetButtonSettingFunctionAnswerOrHangup  = 0x06,     // Answer/hang up
+    JL_HeadsetButtonSettingFunctionReject          = 0x07,     // Reject call
+    JL_HeadsetButtonSettingFunctionTakePhoto       = 0x08,     // Take photo
 };
 /**
- @param key 左耳0x01 右耳0x02
- @param act 单击0x01 双击0x02
- @param fuc 0x00    无作用
-            0x01    开机
-            0x02    关机
-            0x03    上一曲
-            0x04    下一曲
-            0x05    播放/暂停
-            0x06    接听/挂断
-            0x07    拒听
-            0x08    拍照
+ @param key Left earbud 0x01 Right earbud 0x02
+ @param act Single tap 0x01 Double tap 0x02
+ @param fuc 0x00    No action
+            0x01    Power on
+            0x02    Power off
+            0x03    Previous track
+            0x04    Next track
+            0x05    Play/pause
+            0x06    Answer/hang up
+            0x07    Reject call
+            0x08    Take photo
  */
 -(void)cmdHeadsetKeySettingKey:(uint8_t)key
                         Action:(uint8_t)act
                       Function:(uint8_t)fuc;
 
-#pragma mark ---> LED设置(对耳)
+#pragma mark ---> LED settings (TWS)
 
 typedef NS_ENUM(UInt8, JL_HeadsetScene) {
-    JL_HeadsetSceneNotPaired                  = 0x01,     //未配对
-    JL_HeadsetSceneDisConnected               = 0x02,     //未连接
-    JL_HeadsetSceneConnected                  = 0x03,     //已连接
-    JL_HeadsetScenePlayDeviceMusic            = 0x04,     //播放设备音乐
-    JL_HeadsetScenePauseDeviceMusic           = 0x05,     //暂停设备音乐
-    JL_HeadsetScenePlayExternalAudioSource    = 0x06,     //外部音源播放
-    JL_HeadsetScenePauseExternalAudioSource   = 0x07,     //外部音源暂停
+    JL_HeadsetSceneNotPaired                  = 0x01,     // Not paired
+    JL_HeadsetSceneDisConnected               = 0x02,     // Not connected
+    JL_HeadsetSceneConnected                  = 0x03,     // Connected
+    JL_HeadsetScenePlayDeviceMusic            = 0x04,     // Playing device music
+    JL_HeadsetScenePauseDeviceMusic           = 0x05,     // Device music paused
+    JL_HeadsetScenePlayExternalAudioSource    = 0x06,     // External audio source playing
+    JL_HeadsetScenePauseExternalAudioSource   = 0x07,     // External audio source paused
 };
 typedef NS_ENUM(UInt8, JL_HeadsetLedEffect) {
-    JL_HeadsetLedEffectAllClose                  = 0x00,     //全灭
-    JL_HeadsetLedEffectRedLightOn                = 0x01,     //红灯常亮
-    JL_HeadsetLedEffectBlueLightOn               = 0x02,     //蓝灯常亮
-    JL_HeadsetLedEffectRedLightBreathing         = 0x03,     //红灯呼吸
-    JL_HeadsetLedEffectBlueLightBreathing        = 0x04,     //蓝灯呼吸
-    JL_HeadsetLedEffectRedBlueLightQuickFlash    = 0x05,     //红蓝交替快闪
-    JL_HeadsetLedEffectRedBlueLightSlowFlash     = 0x06,     //红蓝交替慢闪
+    JL_HeadsetLedEffectAllClose                  = 0x00,     // All off
+    JL_HeadsetLedEffectRedLightOn                = 0x01,     // Red light steady on
+    JL_HeadsetLedEffectBlueLightOn               = 0x02,     // Blue light steady on
+    JL_HeadsetLedEffectRedLightBreathing         = 0x03,     // Red light breathing
+    JL_HeadsetLedEffectBlueLightBreathing        = 0x04,     // Blue light breathing
+    JL_HeadsetLedEffectRedBlueLightQuickFlash    = 0x05,     // Red and blue alternate fast flashing
+    JL_HeadsetLedEffectRedBlueLightSlowFlash     = 0x06,     // Red and blue alternate slow flashing
 };
 /**
- @param scene  0x01   未配对
-              0x02    未连接
-              0x03    连接
-              0x04:   播放设备音乐
-              0x05：暂停设备音乐
-              0x06：外部音源播放
-              0x07：外部音源暂停
- @param effect  0x00    全灭
-               0x01    红灯常亮
-               0x02    蓝灯常亮
-               0x03    红灯呼吸
-               0x04    蓝灯呼吸
-               0x05    红蓝交替快闪
-               0x06    红蓝交替慢闪
+ @param scene  0x01   Not paired
+              0x02    Not connected
+              0x03    Connected
+              0x04:   Playing device music
+              0x05: Device music paused
+              0x06: External audio source playing
+              0x07: External audio source paused
+ @param effect  0x00    All off
+               0x01    Red light steady on
+               0x02    Blue light steady on
+               0x03    Red light breathing
+               0x04    Blue light breathing
+               0x05    Red and blue alternate fast flashing
+               0x06    Red and blue alternate slow flashing
  */
 -(void)cmdHeadsetLedSettingScene:(uint8_t)scene
                           Effect:(uint8_t)effect;
 
-#pragma mark ---> MIC设置(耳机)
+#pragma mark ---> MIC settings (earbuds)
 typedef NS_ENUM(UInt8, JL_HeadsetMicSettingMode) {
-    JL_HeadsetMicSettingModeOnlyLeftEar      = 0x00,     //仅左耳
-    JL_HeadsetMicSettingModeOnlyRightEar     = 0x01,     //仅右耳
-    JL_HeadsetMicSettingModeAutomatic        = 0x02,     //自动选择
+    JL_HeadsetMicSettingModeOnlyLeftEar      = 0x00,     // Left earbud only
+    JL_HeadsetMicSettingModeOnlyRightEar     = 0x01,     // Right earbud only
+    JL_HeadsetMicSettingModeAutomatic        = 0x02,     // Select automatically
 };
 /**
  @param mode JL_HeadsetMicSettingMode
@@ -207,50 +207,50 @@ typedef NS_ENUM(UInt8, JL_HeadsetMicSettingMode) {
 -(void)cmdHeadsetMicSettingMode:(JL_HeadsetMicSettingMode)mode
                          Result:(JL_CMD_RESPOND __nullable)result;
 
-#pragma mark ---> 工作模式(耳机)
+#pragma mark ---> Work mode (earbuds)
 typedef NS_ENUM(UInt8, JL_HeadsetWorkingMode) {
-    JL_HeadsetWorkingModeNormal      = 0x01,     //普通模式
-    JL_HeadsetWorkingModeGame        = 0x02,     //游戏模式
+    JL_HeadsetWorkingModeNormal      = 0x01,     // Normal mode
+    JL_HeadsetWorkingModeGame        = 0x02,     // Game mode
 };
 /**
- @param mode 1： 普通模式
-        2： 游戏模式
+ @param mode 1: Normal mode
+        2: Game mode
  */
 -(void)cmdHeadsetWorkSettingMode:(uint8_t)mode;
 
-#pragma mark ---> 同步时间戳(耳机)
+#pragma mark ---> Sync timestamp (earbuds)
 /**
- @param date  当前系统时间
+ @param date  Current system time
 */
 -(void)cmdHeadsetTimeSetting:(NSDate*)date;
 
-#pragma mark ---> 获取设备信息(耳机)
+#pragma mark ---> Get device information (earbuds)
 typedef void(^JL_HEADSET_BK)(NSDictionary* __nullable dict);
 typedef NS_ENUM(uint32_t, JL_HeadsetAdviceFlag) {
-    JL_HeadsetAdviceFlagGetElectricity              = 1,            //小机电量获取
-    JL_HeadsetAdviceFlagEdrName                     = 1 << 1,       //Edr名称
-    JL_HeadsetAdviceFlagButtonFunction              = 1 << 2,       //按键功能
-    JL_HeadsetAdviceFlagLedStatus                   = 1 << 3,       //LED显示状态
-    JL_HeadsetAdviceFlagMicMode                     = 1 << 4,       //MIC模式
-    JL_HeadsetAdviceFlagWorkMode                    = 1 << 5,       //工作模式
-    JL_HeadsetAdviceFlagProductInfo                 = 1 << 6,       //产品信息
-    JL_HeadsetAdviceFlagConnectingTime              = 1 << 7,       //连接时间
-    JL_HeadsetAdviceFlagEarDetection                = 1 << 8,       //入耳检测
-    JL_HeadsetAdviceFlagLanguage                    = 1 << 9,       //语言类型
-    JL_HeadsetAdviceFlagAll                         = 0xFFFFFFFF    //全部
+    JL_HeadsetAdviceFlagGetElectricity              = 1,            // Get earbud battery level
+    JL_HeadsetAdviceFlagEdrName                     = 1 << 1,       // Edr name
+    JL_HeadsetAdviceFlagButtonFunction              = 1 << 2,       // Button functions
+    JL_HeadsetAdviceFlagLedStatus                   = 1 << 3,       // LED display state
+    JL_HeadsetAdviceFlagMicMode                     = 1 << 4,       // MIC mode
+    JL_HeadsetAdviceFlagWorkMode                    = 1 << 5,       // Work mode
+    JL_HeadsetAdviceFlagProductInfo                 = 1 << 6,       // Product information
+    JL_HeadsetAdviceFlagConnectingTime              = 1 << 7,       // Connection time
+    JL_HeadsetAdviceFlagEarDetection                = 1 << 8,       // In-ear detection
+    JL_HeadsetAdviceFlagLanguage                    = 1 << 9,       // Language type
+    JL_HeadsetAdviceFlagAll                         = 0xFFFFFFFF    // All
 };
 /**
- @param flag  BIT0    小机电量获取 格式为3个字节 参考广播包格式
-             BIT1    Edr 名称
-             BIT2    按键功能
-             BIT3    LED 显示状态
-             BIT4    MIC 模式
-             BIT5    工作模式
-             BIT6    产品信息
-             BIT7    连接时间
-             BIT8    入耳检测
-             BIT9    语言类型
- @param result 返回字典：
+ @param flag  BIT0    Get earbud battery level, 3-byte format, see the advertising packet format
+             BIT1    Edr name
+             BIT2    Button functions
+             BIT3    LED display state
+             BIT4    MIC mode
+             BIT5    Work mode
+             BIT6    Product information
+             BIT7    Connection time
+             BIT8    In-ear detection
+             BIT9    Language type
+ @param result Returned dictionary:
                 @"ISCHARGING_L"
                 @"ISCHARGING_R"
                 @"ISCHARGING_C"
@@ -271,14 +271,14 @@ typedef NS_ENUM(uint32_t, JL_HeadsetAdviceFlag) {
                 @"LINK_TIME"
                 @""IN_EAR_TEST"
                 @"DEVICE_LANGUAGE"
-                @"KEY_ANC_MODE"    ANC的模式数组
+                @"KEY_ANC_MODE"    ANC mode array
  */
 -(void)cmdHeadsetGetAdvFlag:(JL_HeadsetAdviceFlag)flag
                      Result:(JL_HEADSET_BK __nullable)result;
 
-#pragma mark ---> 设备广播通知(耳机)
+#pragma mark ---> Device advertising notification (earbuds)
 /**
-    @{@"JLID": 杰理ID,
+    @{@"JLID": JieLi ID,
     @"UID": ,
     @"PID":  ,
     @"EDR": ,
@@ -295,71 +295,71 @@ typedef NS_ENUM(uint32_t, JL_HeadsetAdviceFlag) {
  */
 extern NSString *kJL_MANAGER_HEADSET_ADV;
 
-#pragma mark ---> 设置命令成功/错误回复(耳机)
+#pragma mark ---> Set command success/error reply (earbuds)
 /**
-    0x00：成功
-    0x01：游戏模式导致设置失效
-    0x02：蓝牙名字长度超出限制
-    0x03：非蓝牙模式设置闪灯失败
+    0x00: Success
+    0x01: Setting failed because of game mode
+    0x02: Bluetooth name length exceeds the limit
+    0x03: Failed to set the flashing light in non-Bluetooth mode
  */
 extern NSString *kJL_MANAGER_HEADSET_SET_ERR;
 
-#pragma mark ---> 关闭或开启设备广播(耳机)
+#pragma mark ---> Turn device advertising off or on (earbuds)
 /**
- @param enable 使能位
+ @param enable Enable bit
  */
 -(void)cmdHeadsetAdvEnable:(BOOL)enable;
 
-#pragma mark ---> 用于ADV设置同步后需要主机操作的行为。
+#pragma mark ---> Actions the host must take after ADV settings are synced.
 /**
-  1：更新配置信息，需要重启生效。
-  2：同步时间戳
-  3：请求手机回连BLE
-  4：同步设备信息
+  1: Update configuration information, restart required to take effect.
+  2: Sync timestamp
+  3: Request the phone to reconnect BLE
+  4: Sync device information
  */
 extern NSString *kJL_MANAGER_HEADSET_TIPS;
 
-#pragma mark ---> 发射频点
+#pragma mark ---> Transmit frequency
 /**
-@param fmtx  频点
+@param fmtx  Frequency
 */
 -(void)cmdSetFMTX:(uint16_t)fmtx;
 
-#pragma mark ---> 设置耳机ANC模式列表
+#pragma mark ---> Set the earbud ANC mode list
 /**
- *  设置耳机ANC模式列表
- *  @param array  频点 JL_AncMode的NSNumber对象数组 @[@(JL_AncMode_Normal), @(JL_AncMode_NoiseReduction)]
+ *  Set the earbud ANC mode list
+ *  @param array  Frequency, array of JL_AncMode NSNumber objects @[@(JL_AncMode_Normal), @(JL_AncMode_NoiseReduction)]
  */
 -(void)cmdHeadsetAncArray:(NSArray*)array;
 
-#pragma mark ---> 耳机主动降噪ANC设置
+#pragma mark ---> Earbud active noise cancelling ANC settings
 -(void)cmdSetANC:(JLModel_ANC*)model;
 
 
 
-//MARK: - 一拖二相关命令
+// MARK: - Dual-device connection commands
 
 typedef void(^JL_MulitLinksInfo_BK)(JL_CMDStatus status,NSArray <JLTWSAddrNameInfo *>* __nullable phoneInfos);
 
-/// 设备上传一拖二设备信息列表
+/// Device uploads the dual-device connection information list
 extern NSString* kJL_MULIT_NAME_LIST;
 
-/// 获取设备已连接手机名
-/// 通知设备上传一拖二设备信息列表
-/// @param result 设备所连接的手机名字列表
+/// Get the names of phones connected to the device
+/// Notify the device to upload the dual-device connection information list
+/// @param result List of names of phones connected to the device
 -(void)cmdGetDeviceInfoListResult:(JL_MulitLinksInfo_BK)result;
 
-/// 通知设备一连上手机地址和绑定信息
+/// Notify the device of the connected phone's address and binding information
 /// - Parameters:
-///   - addr: 手机EDR地址
-///   - name: 手机蓝牙名称
-///   - result: 结果
+///   - addr: Phone EDR address
+///   - name: Phone Bluetooth name
+///   - result: result
 -(void)cmdBindDeviceInfo:(NSData *)addr phone:(NSString *)name result:(JL_MulitLinksInfo_BK)result;
 
-/// 一拖二开关
-/// @param dragWithMore 开关状态
-/// @param addr 手机的经典蓝牙地址（通过cmdGetDeviceInfoList 获取）
-/// @param result   结果回调
+/// Dual-device connection switch
+/// @param dragWithMore Switch state
+/// @param addr Phone's classic Bluetooth address (obtained via cmdGetDeviceInfoList)
+/// @param result   Result callback
 -(void)setDragWithMore:(BOOL)dragWithMore phoneBleAddr:(NSData *) addr result:(JL_CMD_RESPOND)result;
 
 @end

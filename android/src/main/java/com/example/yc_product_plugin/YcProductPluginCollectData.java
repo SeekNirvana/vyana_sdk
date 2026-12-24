@@ -16,7 +16,7 @@ import io.flutter.plugin.common.MethodChannel;
 public class YcProductPluginCollectData {
 
     /**
-     * 查询基本信息
+     * Query the basic information
      *
      * @param arguments
      * @param result
@@ -70,7 +70,7 @@ public class YcProductPluginCollectData {
     }
 
     /***
-     * 查询数据
+     * Query the data
      * @param arguments
      * @param result
      */
@@ -100,7 +100,7 @@ public class YcProductPluginCollectData {
     }
 
     /**
-     * 删除采集数据
+     * Delete the collected data
      */
     public static void deleteCollectData(Object arguments, @NonNull MethodChannel.Result result) {
 

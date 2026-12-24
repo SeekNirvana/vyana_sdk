@@ -18,27 +18,27 @@ typedef void(^AutoConfigResult)(BOOL status);
 @protocol JLAutoConfigAncPtl <NSObject>
 
 
-/// 设备正在重新检测自适应降噪
+/// The device is re-detecting for adaptive noise reduction
 -(void)autoConfigDidConfiging;
-///设置自适应降噪失败了
+/// Failed to set adaptive noise reduction
 -(void)autoConfigDidFailed;
-///设置自适应降噪成功了
+/// Adaptive noise reduction was set successfully
 -(void)autoConfigDidSucceed;
-///关闭自适应降噪
+/// Turn off adaptive noise reduction
 -(void)autoConfigDidClose;
 
 @end
 
 
-/// 自适应降噪处理类
+/// Adaptive noise reduction handling class
 @interface JLAutoConfigAnc : ECOneToMorePtl
 
-/// 设备开启/关闭自适应降噪的状态
+/// State of the device turning adaptive noise reduction on/off
 @property (assign,nonatomic)BOOL status;
 
-/// 开启设备自适应降噪
-/// 这里只是进入了设备开始适配降噪的命令过程
-/// 适配成功与否需要添加协议JLAutoConfigAncPtl进行监听
+/// Start device adaptive noise reduction
+/// This only enters the command process in which the device starts adapting noise reduction
+/// Whether adaptation succeeds must be monitored by adding the protocol JLAutoConfigAncPtl
 /**
  interface testView : UIView<JLAutoConfigAncPtl>
  
@@ -50,33 +50,33 @@ typedef void(^AutoConfigResult)(BOOL status);
  }
  
  -(void)autoConfigDidFailed{
-    //设置自适应降噪失败了
+    // Failed to set adaptive noise reduction
  }
  -(void)autoConfigDidSucceed{
-    //设置自适应降噪成功了
+    // Adaptive noise reduction was set successfully
  }
  -(void)autoConfigDidClose{
-    //关闭自适应降噪
+    // Turn off adaptive noise reduction
  }
 */
 /// - Parameter manager: manager
 -(void)atAncStartAutoConfigWithManager:(JL_ManagerM*)manager;
 
 
-/// 打开设备自适应降噪
-/// 设备默认有一套已在运行的降噪算法
-/// 打开后设备会进入降噪模式，不会经历检测启动自适应的时间，相当于是即时生效
-/// - Parameter result: 这里回调的是一个设备命令处理的结果
+/// Turn on device adaptive noise reduction
+/// The device has a noise reduction algorithm already running by default
+/// After turning it on the device enters noise reduction mode without the time for detection and starting adaptation; it takes effect immediately
+/// - Parameter result: this calls back the result of the device processing the command
 /// - Parameter manager: manager
 -(void)atAncOpenAutoConfigResult:(JL_CMD_RESPOND)result Manager:(JL_ManagerM*)manager;
 
-/// 用户关闭设备的自适应降噪模式算法
-/// - Parameter result: 命令处理结果，不代表命令处理成功
+/// User turns off the device's adaptive noise reduction mode algorithm
+/// - Parameter result: command processing result; does not mean the command was processed successfully
 /// - Parameter manager: manager
 -(void)atAncCloseAutoConfigResult:(JL_CMD_RESPOND)result Manager:(JL_ManagerM*)manager;
 
-/// 获取设备是否开启了自适应降噪
-/// - Parameter result: 这里处理的结果是，设备实际是否开启了的结果，无需从代理中获得结果
+/// Get whether the device has adaptive noise reduction on
+/// - Parameter result: the result here is whether the device actually has it on; no need to get the result from the delegate
 /// - Parameter manager: manager
 -(void)atAncGetAutoConfigResult:(AutoConfigResult)result Manager:(JL_ManagerM*)manager;
 

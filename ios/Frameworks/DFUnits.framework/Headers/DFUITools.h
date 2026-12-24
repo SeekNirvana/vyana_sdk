@@ -3,7 +3,7 @@
 //  DFUnits
 //
 //  Created by DFung on 2016/12/9.
-//  Copyright © 2016年 DFung. All rights reserved.
+//  Copyright © 2016 DFung. All rights reserved.
 //
 
 #import <Foundation/Foundation.h>
@@ -22,101 +22,101 @@ typedef void (^TipsCompletion) (void);
 #define kDF_SCR_H_1         (int)[DFUITools screen_1_H]
 #define kDF_RGBA(r,g,b,a)   [UIColor colorWithRed:((r)/255.0) green:((g)/255.0) blue:((b)/255.0) alpha:(a)]
 
-#pragma mark 屏幕尺寸
+#pragma mark Screen size
 /**
- *  设备屏幕的【宽】
+ *  Device screen [width]
  */
 +(CGFloat)screen_W;
 
 /**
- *  设备屏幕的【长】
+ *  Device screen [height]
  */
 +(CGFloat)screen_H;
 
 /**
- *  设备竖屏的【宽】
+ *  Device portrait [width]
  */
 +(float)screen_1_W;
 
 /**
- *  设备竖屏的【长】
+ *  Device portrait [height]
  */
 +(float)screen_1_H;
 
 /**
- *  iPhone竖屏的【宽】
+ *  iPhone portrait [width]
  */
 +(float)screen_2_W;
 
 /**
- *  iPhone竖屏的【长】
+ *  iPhone portrait [height]
  */
 +(float)screen_2_H;
 
 /**
- *  获取手机版本
+ *  Get the phone version
  */
 +(float)getVersion;
 
 /**
- *  获取当前设备UUID
+ *  Get the current device UUID
  */
 +(NSString*)getUUID;
 
 /**
- *  获取当前UIWindow
+ *  Get the current UIWindow
  */
 +(UIWindow*)getWindow;
 
 /**
- *  多语言化：当前系统语言
+ *  Localization: current system language
  */
 +(NSString*)systemLanguage;
 
 /**
- *  多语言化：选择
+ *  Localization: select
  */
 +(void)languageSet:(NSString*)lan;
 
 /**
- *  多语言化：翻译
+ *  Localization: translate
  */
 +(NSString*)languageText:(NSString*)key Table:(NSString*)table;
 
 /**
- *  设置UIButton的图片
+ *  Set the image of a UIButton
  */
 +(void)setButton:(UIButton*)btn Image:(NSString*)image;
 +(void)setButton:(UIButton*)btn Image_1:(UIImage*)image;
 
 /**
- *  设置UIButton的文字
+ *  Set the text of a UIButton
  */
 +(void)setButton:(UIButton*)btn Text:(NSString*)text;
 
 /**
- *  设置UIButton的字体颜色
+ *  Set the font color of a UIButton
  */
 +(void)setButton:(UIButton*)btn Color:(UIColor*)color;
 
 /**
- *  获取【定宽Label】的【高】。
+ *  Get the [height] of a [fixed-width Label].
  */
 + (CGFloat)labelHeightByWidth:(CGFloat)width Text:(NSString *)text Font:(UIFont *)font;
 
 /**
- *  获取【定宽Label】的【宽】。
+ *  Get the [width] of a [fixed-width Label].
  */
 + (CGFloat)labelWidthByWidth:(CGFloat)width Text:(NSString *)text Font:(UIFont *)font;
 
 /**
- *  加载Nib文件的UI。
+ *  Load the UI from a Nib file.
  */
 +(id)loadNib:(NSString*)name;
 
 
 /**
- *  增加触摸事件。
+ *  Add a touch event.
  */
 +(UITapGestureRecognizer*)addSingleTaps:(int)taps
                                    View:(UIView*)view
@@ -125,7 +125,7 @@ typedef void (^TipsCompletion) (void);
 
 
 /**
- *  弄个UIColor，【RGB值】和【透明度Alpha】
+ *  Create a UIColor from [RGB values] and [Alpha transparency]
  */
 +(UIColor*)colorR:(float)r G:(float)g B:(float)b AP:(float)ap;
 

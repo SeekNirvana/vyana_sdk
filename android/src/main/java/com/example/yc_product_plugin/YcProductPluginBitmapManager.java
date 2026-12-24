@@ -50,13 +50,13 @@ public class YcProductPluginBitmapManager {
     }
 
     /**
-     * 通过BitmapShader实现圆形边框
+     * Draw a round border with a BitmapShader
      *
      * @param bitmap
-     * @param outWidth  输出的图片宽度
-     * @param outHeight 输出的图片高度
-     * @param radius    圆角大小
-     * @param boarder   边框宽度
+     * @param outWidth  width of the output image
+     * @param outHeight height of the output image
+     * @param radius    corner radius
+     * @param boarder   border width
      */
     public static Bitmap getRoundBitmapByShader(Bitmap bitmap, int outWidth, int outHeight, int radius, int boarder, int background) {
         if (bitmap == null) {
@@ -68,24 +68,24 @@ public class YcProductPluginBitmapManager {
         float heightScale = outHeight * 1f / height;
         Matrix matrix = new Matrix();
         matrix.setScale(widthScale, heightScale);
-        //创建输出的bitmap
+        // Create the output bitmap
         Bitmap desBitmap = Bitmap.createBitmap(outWidth, outHeight, Bitmap.Config.ARGB_8888);
-        //创建canvas并传入desBitmap，这样绘制的内容都会在desBitmap上
+        // Create a canvas on desBitmap, so that everything is drawn onto desBitmap
         Canvas canvas = new Canvas(desBitmap);
         canvas.drawColor(background);
         Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        //创建着色器
+        // Create the shader
         BitmapShader bitmapShader = new BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
-        //给着色器配置matrix
+        // Set the shader's matrix
         bitmapShader.setLocalMatrix(matrix);
         paint.setShader(bitmapShader);
-        //创建矩形区域并且预留出border
+        // Create the rectangle and leave room for the border
         RectF rect = new RectF(boarder, boarder, outWidth - boarder, outHeight - boarder);
-        //把传入的bitmap绘制到圆角矩形区域内
+        // Draw the given bitmap into the rounded rectangle
         canvas.drawRoundRect(rect, radius, radius, paint);
 
         if (boarder > 0) {
-            //绘制boarder
+            // Draw the border
             Paint boarderPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
             boarderPaint.setColor(Color.parseColor("#00AAFF"));
             boarderPaint.setStyle(Paint.Style.STROKE);
@@ -96,7 +96,7 @@ public class YcProductPluginBitmapManager {
     }
 
 
-    /// 保存bmp
+    /// Save the BMP
     public static boolean saveBitmap888(Bitmap bitmap, String path) {
         boolean isSave = false;
         if (bitmap != null) {
@@ -139,17 +139,17 @@ public class YcProductPluginBitmapManager {
 
 
     /**
-     * 判断路径是否存在
+     * Check whether the path exists
      * @param saveDir
      * @return
      */
     public static String isExistDir(Context context, String saveDir) {
         try {
             String filePath = context.getExternalCacheDir().getAbsolutePath();
-            File downloadFile = new File(filePath, saveDir); // 下载位置
+            File downloadFile = new File(filePath, saveDir); // Download location
             if (!downloadFile.mkdirs()) {
                 downloadFile.createNewFile();
-//                downloadFile = new File(Constants.SAVEPATH2, saveDir); // 下载位置
+//                downloadFile = new File(Constants.SAVEPATH2, saveDir); // Download location
 //                downloadFile.mkdirs();
             }
             return downloadFile.getAbsolutePath();
@@ -159,7 +159,7 @@ public class YcProductPluginBitmapManager {
         return null;
     }
 
-    //BMP文件头
+    // BMP file header
     private static byte[] addBMPImageHeader(int size) {
         byte[] buffer = new byte[14];
         buffer[0] = 0x42;
@@ -179,7 +179,7 @@ public class YcProductPluginBitmapManager {
         return buffer;
     }
 
-    //BMP文件信息头
+    // BMP info header
     private static byte[] addBMPImageInfosHeader(int w, int h) {
         byte[] buffer = new byte[40];
         buffer[0] = 0x28;
@@ -231,7 +231,7 @@ public class YcProductPluginBitmapManager {
         byte[] buffer = new byte[(w * 3 + ((4 - w % 4) % 4)) * h];
         int offset = 0;
         for (int i = len - 1; i >= w; i -= w) {
-            //DIB文件格式最后一行为第一行，每行按从左到右顺序
+            // In the DIB format the last row comes first, and each row runs from left to right
             int start = i - w + 1;
             for (int j = start; j <= i; j++) {
                 buffer[offset] = (byte) b[j];
@@ -245,22 +245,22 @@ public class YcProductPluginBitmapManager {
     }
 
     /**
-     * 将Bitmap存为 .bmp格式图片
+     * Save a Bitmap as a .bmp image
      *
-     * @param bitmap 需要保存的图片
+     * @param bitmap the image to save
      */
     public static boolean saveBitmap8882(Bitmap bitmap, String path) {
         boolean flag = false;
         if (bitmap == null) {
             return flag;
         }
-        // 位图大小
+        // Bitmap size
         int nBmpWidth = bitmap.getWidth();
         int nBmpHeight = bitmap.getHeight();
-        // 图像数据大小
+        // Size of the image data
         int bufferSize = nBmpHeight * (nBmpWidth * 3 + nBmpWidth % 4);
         try {
-            // 存储文件名
+            // Name of the stored file
             //String filename = "/sdcard/test.bmp";
             File file = new File(path);
             if (!file.exists()) {
@@ -271,19 +271,19 @@ public class YcProductPluginBitmapManager {
             }
 
             FileOutputStream fileos = new FileOutputStream(path);
-            // bmp文件头
+            // BMP file header
             int bfType = 0x4d42;
             long bfSize = 14 + 40 + bufferSize;
             int bfReserved1 = 0;
             int bfReserved2 = 0;
             long bfOffBits = 14 + 40;
-            // 保存bmp文件头
+            // Save the BMP file header
             writeWord(fileos, bfType);
             writeDword(fileos, bfSize);
             writeWord(fileos, bfReserved1);
             writeWord(fileos, bfReserved2);
             writeDword(fileos, bfOffBits);
-            // bmp信息头
+            // BMP info header
             long biSize = 40L;
             long biWidth = nBmpWidth;
             long biHeight = nBmpHeight;
@@ -295,7 +295,7 @@ public class YcProductPluginBitmapManager {
             long biYPelsPerMeter = 0L;
             long biClrUsed = 0L;
             long biClrImportant = 0L;
-            // 保存bmp信息头
+            // Save the BMP info header
             writeDword(fileos, biSize);
             writeLong(fileos, biWidth);
             writeLong(fileos, biHeight);
@@ -307,7 +307,7 @@ public class YcProductPluginBitmapManager {
             writeLong(fileos, biYPelsPerMeter);
             writeDword(fileos, biClrUsed);
             writeDword(fileos, biClrImportant);
-            // 像素扫描
+            // Scan the pixels
             byte bmpData[] = new byte[bufferSize];
             int wWidth = (nBmpWidth * 3 + nBmpWidth % 4);
             for (int nCol = 0, nRealCol = nBmpHeight - 1; nCol < nBmpHeight; ++nCol, --nRealCol)

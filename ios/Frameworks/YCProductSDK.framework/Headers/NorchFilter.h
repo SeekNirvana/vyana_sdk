@@ -15,13 +15,13 @@ extern "C" {
 
 	typedef enum 
 	{
-		LORENZ_TYPE			= 1,		//洛伦茨数组
-		ECG_DGN_TYPE		= 2,		//心电诊断
-		ECG_RR_INTER_TYPE	= 3,		//RR间期
+		LORENZ_TYPE			= 1,		// Lorenz array
+		ECG_DGN_TYPE		= 2,		// ECG diagnosis
+		ECG_RR_INTER_TYPE	= 3,		// RR interval
 		ECG_HRV_TYPE		= 4,		//ECG HRV
 	}NTF_TYPE;
 
-	typedef void(*Ecg_Evt_Handle)(NTF_TYPE evt_type, void* params); // 所有事件都在该回调函数中处理
+	typedef void(*Ecg_Evt_Handle)(NTF_TYPE evt_type, void* params); // All events are handled in this callback function
 #if defined(DEBUG_ECG_DIAG)
 	typedef enum
 	{

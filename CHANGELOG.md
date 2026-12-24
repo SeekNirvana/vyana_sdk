@@ -18,6 +18,8 @@ before.
   saved without a kind are PRANA rings.
 - `--dart-define=VYANA_SVARA=false` builds an app without SVARA.
 - **Requirements**: Android `compileSdk` 36 and Kotlin 2.2; iOS 15.0.
+- Comments and messages in the SDK's own code are now in English, and so are the
+  comments in the vendors' iOS header files.
 - Checks for pushes and pull requests on GitHub.
 
 ## 0.2.9

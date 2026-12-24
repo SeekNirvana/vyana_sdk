@@ -10,35 +10,35 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-/// 测量心率传感器设置
+/// Heart rate sensor settings for measurement
 @interface JLConsequentHeartRateModel : JLwSettingModel
-///开关
+/// Switch
 @property(nonatomic,assign)BOOL status;
-/// 测量模式
+/// Measurement mode
 @property(nonatomic,assign)WatchConsequentType rType;
 
-/// 上限心率
+/// Upper heart rate limit
 @property(nonatomic,assign)UInt8    maxHeartRate;
 
-/// 下限心率
+/// Lower heart rate limit
 @property(nonatomic,assign)UInt8    minHeartRate;
 
-/// 是否包含上下心率区间
+/// Whether the upper and lower heart rate range is included
 @property(nonatomic,assign)BOOL hasRange;
 
 -(instancetype)initWithData:(NSData *)data;
 
-/// 创建一个新的传感器设置对象
-/// @param type 测量类型
-/// @param status 开团状态
+/// Create a new sensor settings object
+/// @param type Measurement type
+/// @param status On/off status
 - (instancetype)initWithModel:(WatchConsequentType)type Status:(BOOL)status;
 
-/// 创建一个新的传感器设置对象
-/// 携带心率上下限的
-/// @param type 测量类型
-/// @param status 开关状态
-/// @param min 心率下限
-/// @param max 心率上限
+/// Create a new sensor settings object
+/// With upper and lower heart rate limits
+/// @param type Measurement type
+/// @param status Switch status
+/// @param min Lower heart rate limit
+/// @param max Upper heart rate limit
 - (instancetype)initWithModel:(WatchConsequentType)type Status:(BOOL)status Min:(UInt8) min Max:(UInt8)max;
 @end
 

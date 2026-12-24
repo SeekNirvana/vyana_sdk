@@ -3,7 +3,7 @@
 //  DFUnits
 //
 //  Created by DFung on 16/1/22.
-//  Copyright © 2016年 DFung. All rights reserved.
+//  Copyright © 2016 DFung. All rights reserved.
 //
 
 #import <Foundation/Foundation.h>
@@ -33,13 +33,13 @@
 
 /**
  *  Alignment data in length you like.
- *	将data按照指定的长度补齐
+ *	Pad data to the specified length
  */
 +(NSData*)alignment:(NSData*)data length:(NSInteger)len;
 
 /**
  *  NSData ==> NSDictory.
- *	将 Json 字节码转换成 NSDictory。
+ *	Converts Json bytes into an NSDictory.
  */
 +(id)jsonWithData:(NSData*)data;
 
@@ -64,31 +64,31 @@
 +(NSString*)arrayToJson:(NSArray *)array;
 
 /**
- *	将 uint32_t 的4个字节转换成 NSData。
+ *	Converts the 4 bytes of a uint32_t into NSData.
  */
 +(NSData*)uInt32_data:(uint32_t)value;
 
 /**
- *	将 uint32_t 的4个字节转换成 NSData。
- *	@param endian：是否改变大小端
+ *	Converts the 4 bytes of a uint32_t into NSData.
+ *	@param endian: whether to change the byte order
  */
 +(NSData*)uInt32_data:(uint32_t)value Endian:(BOOL)endian;
 
 /**
- *	将 uint16_t 的2个字节转换成 NSData。
+ *	Converts the 2 bytes of a uint16_t into NSData.
  */
 +(NSData*)uInt16_data:(uint16_t)value;
 
 /**
- *	将 uint16_t 的2个字节转换成 NSData。
- *	@param endian：是否改变大小端
+ *	Converts the 2 bytes of a uint16_t into NSData.
+ *	@param endian: whether to change the byte order
  */
 +(NSData*)uInt16_data:(uint16_t)value Endian:(BOOL)endian;
 
 +(NSData*)uInt8_data:(uint8_t)value;
 
 /**
- *  Change Big Or Small Endian(改变NSData的大小端。)
+ *  Change Big Or Small Endian (changes the byte order of NSData.)
  *  <000f> => <0f00>
  *
  *  @param data:NSData
@@ -97,7 +97,7 @@
 +(NSData*)changeBigOrSmall:(NSData*)data;
 
 /**
- *  NSData to 10进制
+ *  NSData to decimal
  *
  *  <000f> => 16
  *
@@ -107,53 +107,53 @@
 +(NSInteger)dataToInt:(NSData*)data;
 
 /**
- *  求自然数：aByte ==> -1 0 1 2 3...
+ *  Get the natural number: aByte ==> -1 0 1 2 3...
  */
 +(int)getNaturalNumber:(NSData*)aByte;
 
 /**
- *  简写： [data subdataWithRange:NSMakeRange(index, length)];
+ *  Shorthand: [data subdataWithRange:NSMakeRange(index, length)];
  */
 +(NSData*)data:(NSData*)data R:(NSInteger)index L:(NSInteger)length;
 
 /**
- *  简写： [[NSString alloc] initWithData:data encoding:encoding];
+ *  Shorthand: [[NSString alloc] initWithData:data encoding:encoding];
  */
 +(NSString*)string:(NSData*)data Encode:(NSStringEncoding)encoding;
 
 /**
- *  简写： [NSString stringWithFormat:(NSString *)format, ...];
+ *  Shorthand: [NSString stringWithFormat:(NSString *)format, ...];
  */
 +(NSString*)string:(NSArray*)array;
 
 
 /**
- *  UNICODE 编码字符串
+ *  UNICODE encoded string
  */
 +(NSString*)stringUnicode:(NSData*)data;
 
 /**
- *  ANSI 编码字符串
+ *  ANSI encoded string
  */
 +(NSString*)stringANSI:(NSData*)data;
 
 /**
- *  GBK 编码字符串
+ *  GBK encoded string
  */
 +(NSString*)stringGBK:(NSData*)data;
 
 /**
- *  存入 NSUserDefaults
+ *  Store to NSUserDefaults
  */
 +(void)setUser:(id)objc forKey:(NSString*)key;
 
 /**
- *  取出 NSUserDefaults
+ *  Read from NSUserDefaults
  */
 +(id)getUserByKey:(NSString*)key;
 
 /**
- *  移除 NSUserDefaults
+ *  Remove from NSUserDefaults
  */
 +(void)removeUserByKey:(NSString*)key;
 

@@ -16,30 +16,30 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface JLOpusFormat : NSObject
 
-/// 采样率
+/// Sample rate
 @property (nonatomic, assign) int sampleRate;
 
-/// 单/双声道
+/// Mono/stereo
 @property (nonatomic, assign) int channels;
 
-/// 帧长度 20ms 默认值
+/// Frame length, 20ms default
 @property (nonatomic, assign) int frameDuration;
 
 /// BitRate
 @property (nonatomic, assign) int bitRate;
 
-/// 数据帧大小
+/// Data frame size
 @property (nonatomic, assign, readonly) int frameSize;
 
-/// 数据大小
+/// Data size
 @property (nonatomic, assign) int dataSize;
 
-/// 是否包含数据头部
+/// Whether a data header is included
 @property (nonatomic, assign) BOOL hasDataHeader;
 
 -(instancetype)init NS_UNAVAILABLE;
 
-/// 默认配置
+/// Default configuration
 /// sampleRate: 16000
 /// channels: 1
 /// frameDuration: 20

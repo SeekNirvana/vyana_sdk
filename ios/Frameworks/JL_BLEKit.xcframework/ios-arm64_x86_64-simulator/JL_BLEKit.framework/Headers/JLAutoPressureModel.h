@@ -10,23 +10,23 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-///压力自动检测模式
+/// Automatic stress detection mode
 typedef NS_ENUM(UInt8, WatchAPLeveType) {
-    ///放松
+    /// Relaxed
     WatchAPLeve_Relex = 0x00,
-    /// 正常
+    /// Normal
     WatchAPLeve_Normal = 0x01,
-    /// 中等
+    /// Medium
     WatchAPLeve_Middle = 0x02,
-    /// 偏高
+    /// High
     WatchAPLeve_Hight = 0x03
 };
 
 @interface JLAutoPressureModel : JLwSettingModel
 
-///开关
+/// Switch
 @property(nonatomic,assign)BOOL status;
-/// 模式
+/// Mode
 @property(nonatomic,assign)WatchAPLeveType model;
 
 -(instancetype)initWithData:(NSData *)data;

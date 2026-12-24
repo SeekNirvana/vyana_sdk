@@ -20,34 +20,34 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface JLWearSyncRealTimeModel : JLWearSyncRealTimeData
 
-/// 类型
+/// Type
 @property(nonatomic,assign)UInt8 type;
 
-/// 运动步数
+/// Sport step count
 @property(nonatomic,assign)UInt32 sportStep;
 
-/// 运动距离，单位：0.01公里
+/// Sport distance, unit: 0.01 km
 @property(nonatomic,assign)UInt16 distance;
 
-/// 运动时长：单位：秒
+/// Sport duration: unit: seconds
 @property(nonatomic,assign)UInt32 exerciseTime;
 
-/// 速度，单位0：0.01公里/小时，（倒数为配速，单位：秒/公里）
+/// Speed, unit 0: 0.01 km/h, (the reciprocal is the pace, unit: seconds/km)
 @property(nonatomic,assign)UInt16 speed;
 
-/// 热量，单位：千卡
+/// Calories, unit: kcal
 @property(nonatomic,assign)UInt16 calories;
 
-/// 步频，单位：步/分钟
+/// Cadence, unit: steps/minute
 @property(nonatomic,assign)UInt16 cadence;
 
-///步幅,单位:厘米
+/// Stride length, unit: cm
 @property(nonatomic,assign)UInt16 stride;
 
-///实时运动强度状态
+/// Real-time exercise intensity status
 @property(nonatomic,assign)WatchExerciseIntensityType statusType;
 
-///运动实时心率
+/// Real-time sport heart rate
 @property(nonatomic,assign)UInt8 heartRate;
 
 +(JLWearSyncRealTimeModel *)initWithData:(NSData *)data;

@@ -17,97 +17,97 @@
 NS_ASSUME_NONNULL_BEGIN
 
 typedef NS_ENUM(UInt8, JL_RtcOperate) {
-    JL_FlashOperateFlagRead             = 0x00, //读取
-    JL_FlashOperateFlagWrite            = 0x01, //设置
+    JL_FlashOperateFlagRead             = 0x00, // Read
+    JL_FlashOperateFlagWrite            = 0x01, // Set
 };
 
 typedef void(^JL_RTC_ALARM_BK)(NSArray <JLModel_AlarmSetting *>* __nullable array, uint8_t flag);
 
 typedef void(^JL_RTC_GET_ALARM_BK)(NSArray <JLModel_RTC *>* __nullable alarms,NSError * __nullable error);
 
-#pragma mark ---> 闹钟响与停止
-///闹钟正在响
+#pragma mark ---> Alarm ringing and stopping
+/// Alarm is ringing
 extern NSString *kJL_MANAGER_RTC_RINGING;
 
-///闹钟停止响
+/// Alarm stopped ringing
 extern NSString *kJL_MANAGER_RTC_RINGSTOP;
 
-//闹钟铃声试听
+// Alarm ringtone preview
 extern NSString *kJL_MANAGER_RTC_AUDITION;
 
 
-/// RTC闹钟管理者
+/// RTC alarm manager
 @interface JL_AlarmClockManager : JL_FunctionBaseManager
 
-///RTC 版本
+/// RTC version
 @property (assign,nonatomic) uint8_t             rtcVersion;
-///是否支持闹铃设置
+/// Whether alarm ring settings are supported
 @property (assign,nonatomic) JL_RTCAlarmType     rtcAlarmType;
-///设备当前时间
+/// Device current time
 @property (strong,nonatomic) JLModel_RTC         *rtcModel;
-///设备闹钟数组
+/// Device alarm array
 @property (strong,nonatomic) NSMutableArray<JLModel_RTC *>      *rtcAlarms;
-///默认铃声
+/// Default ringtones
 @property (strong,nonatomic) NSMutableArray<JLModel_Ring *>      *rtcDfRings;
 
 
-/// 查询设备闹钟
-/// - Parameter result: 设备回调
+/// Query the device alarms
+/// - Parameter result: device callback
 -(void)cmdRtcGetAlarms:(JL_RTC_GET_ALARM_BK)result;
 
 
-/// 设置/增加闹钟
+/// Set/add alarms
 /// - Parameters:
-///   - array: array 闹钟模型数组
-///   - result: 结果回调
+///   - array: array of alarm models
+///   - result: result callback
 -(void)cmdRtcSetArray:(NSArray<JLModel_RTC *>*)array Result:(JL_CMD_RESPOND __nullable)result;
 
 
-/// 删除闹钟
+/// Delete alarms
 /// - Parameters:
-///   - array: 闹钟序号数组
-///   - result: 设备回复
+///   - array: array of alarm numbers
+///   - result: device reply
 -(void)cmdRtcDeleteIndexArray:(NSArray<NSNumber *>*)array Result:(JL_CMD_RESPOND __nullable)result;
 
 
-/// 停止闹钟响声
-/// - Parameter result: 设备回复
+/// Stop the alarm sound
+/// - Parameter result: device reply
 -(void)cmdRtcStopResult:(JL_CMD_RESPOND __nullable)result;
 
 
-/// 闹钟试听响铃
+/// Preview the alarm ring
 /// - Parameters:
-///   - rtc: 闹钟模型
-///   - option: 启停标记
-///   - result: 设备回复
+///   - rtc: alarm model
+///   - option: start/stop flag
+///   - result: device reply
 -(void)cmdRtcAudition:(JLModel_RTC *)rtc Option:(BOOL)option result:(JL_CMD_RESPOND __nullable)result;
 
 
-/// 闹铃设置
-/// @param operate 0x00:读取 0x01:设置
-/// @param index 掩码 (0x01设置第1个闹钟，0x03设置第一个和第二个闹钟)
-/// @param setting 设置选项，读取时无需传入
-/// @param result 设备回复
+/// Alarm ring settings
+/// @param operate 0x00: read 0x01: set
+/// @param index mask (0x01 sets the 1st alarm, 0x03 sets the first and second alarms)
+/// @param setting setting options, not needed when reading
+/// @param result device reply
 -(void)cmdRtcOperate:(JL_RtcOperate)operate
                Index:(uint8_t)index
              Setting:(JLModel_AlarmSetting* __nullable)setting
               Result:(JL_RTC_ALARM_BK __nullable)result;
 
 
-/// 解析闹钟数据内容
-/// @param infoData 数据内容
-/// @param ltvVersion LTV的版本
+/// Parse alarm data content
+/// @param infoData data content
+/// @param ltvVersion LTV version
 -(void)parseData:(NSData *)infoData WithLtyType:(uint8_t)ltvVersion;
 
-/// 【闹钟信息】解析
+/// [Alarm information] parsing
 /// - Parameters:
-///   - data: 需要解析的数据
-///   - rtcType: RTC类型
+///   - data: data to parse
+///   - rtcType: RTC type
 +(NSMutableArray<JLModel_RTC*> *)makeOutRtc:(NSData*)data RtcType:(uint8_t)rtcType;
 
 
-/// [默认闹钟铃声]解析
-/// - Parameter data: [默认闹钟铃声]数据
+/// [Default alarm ringtone] parsing
+/// - Parameter data: [default alarm ringtone] data
 +(NSMutableArray<JLModel_Ring*> *)makeOutRtcDefaultRing:(NSData *)data;
 
 

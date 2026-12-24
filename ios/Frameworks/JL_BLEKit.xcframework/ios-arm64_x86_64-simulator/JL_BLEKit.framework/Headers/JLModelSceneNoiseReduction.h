@@ -19,30 +19,30 @@ NS_ASSUME_NONNULL_BEGIN
 
 typedef void(^JLSceneNoiseReductionBlock)(JLModelSceneNoiseReduction *model);
 
-/// TWS场景降噪
+/// TWS scene noise reduction
 @interface JLModelSceneNoiseReduction : JLCmdBasic
 
-/// 版本号
+/// Version number
 @property(nonatomic,assign)uint8_t version;
 
-/// 场景降噪模式:
-/// 0x00:智能
-/// 0x01:轻度
-/// 0x02:均衡
-/// 0x03:深度
+/// Scene noise reduction mode:
+/// 0x00: smart
+/// 0x01: light
+/// 0x02: balanced
+/// 0x03: deep
 @property(nonatomic,assign)uint8_t scene;
 
 @property(nonatomic,weak)id<JLModelSceneNoiseReductionDelegate> delegate;
 
-/// 获取设备场景降噪
-/// - Parameter manager: 设备对象
+/// Get the device scene noise reduction
+/// - Parameter manager: device object
 -(void)sceneNoiseStatusGet:(JL_ManagerM *)manager Result:(JLSceneNoiseReductionBlock)block;
 
-/// 设置设备场景降噪
+/// Set the device scene noise reduction
 /// - Parameters:
-///   - manager: 设备对象
-///   - scene: 场景降噪
-///   - result:回调
+///   - manager: device object
+///   - scene: scene noise reduction
+///   - result: callback
 -(void)sceneNoiseStatusSet:(JL_ManagerM *)manager Scene:(uint8_t)scene Result:(JL_CMD_RESPOND)result;
 
 

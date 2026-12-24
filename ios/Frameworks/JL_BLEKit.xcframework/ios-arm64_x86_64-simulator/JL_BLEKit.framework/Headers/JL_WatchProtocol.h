@@ -15,110 +15,110 @@ NS_ASSUME_NONNULL_BEGIN
 @protocol JL_WatchProtocol <NSObject>
 
 @optional
-/// 设备回调心率相关内容
-/// @param heartRate 心率对象
+/// Device callback for heart rate data
+/// @param heartRate Heart rate object
 -(void)jlWatchHeartRate:(JL_SDM_HeartRate *)heartRate;
 
-/// 设备回调大气压强相关内容
-/// @param airPressure 气压对象
+/// Device callback for air pressure data
+/// @param airPressure Air pressure object
 -(void)jlWatchAirPressure:(JL_SDM_AirPressure *)airPressure;
 
-/// 设备回调海拔高度相关内容
-/// @param alititude 海拔对象
+/// Device callback for altitude data
+/// @param alititude Altitude object
 -(void)jlWatchAltitude:(JL_SDM_Altitude *)alititude;
 
-/// 设备回调步数相关内容
-/// @param moveStep 步数对象
+/// Device callback for step count data
+/// @param moveStep Step count object
 -(void)jlWatchMoveSteps:(JL_SDM_MoveSteps *)moveStep;
 
-/// 设备回调压力相关内容
-/// @param stress 压力对象
+/// Device callback for stress data
+/// @param stress Stress object
 -(void)jlWatchStress:(JL_SDM_Stress *)stress;
 
-/// 设备回调血氧饱和度相关内容
-/// @param oxStaturation 血氧饱和度对象
+/// Device callback for blood oxygen saturation data
+/// @param oxStaturation Blood oxygen saturation object
 -(void)jlWatchOxsaturation:(JL_SDM_OxSaturation*)oxStaturation;
 
-/// 设备回调训练负荷相关内容
-/// @param trainLoad 训练负荷对象
+/// Device callback for training load data
+/// @param trainLoad Training load object
 -(void)jlWatchTrainLoad:(JL_SDM_TrainLoad *)trainLoad;
 
-/// 设备回调最大摄氧量相关内容
-/// @param maxOxg 最大摄氧量对象
+/// Device callback for VO2 max data
+/// @param maxOxg VO2 max object
 -(void)jlWatchMaxOxg:(JL_SDM_MaxOxg *)maxOxg;
 
-/// 设备回调运动恢复时间相关内容
-/// @param rectime 运动恢复时间对象
+/// Device callback for exercise recovery time data
+/// @param rectime Exercise recovery time object
 -(void)jlWatchRecTime:(JL_SDM_RecTime *)rectime;
 
-/// 设备回调运动数据的相关内容
-/// @param sportMsg 运动数据对象
+/// Device callback for exercise data
+/// @param sportMsg Exercise data object
 -(void)jlWatchSportMessage:(JL_SDM_SportMessage *)sportMsg;
 
 
-/// 设备回调无法区分的数据内容
-/// @param value 数据区域，根据类型解析数据
-/// @param submask 对应查询的参数,描述功能类型，作用域
-/// @param type 数据类型
+/// Device callback for data that cannot be distinguished
+/// @param value Data area, parse the data according to the type
+/// @param submask Corresponds to the query parameter, describes the function type and scope
+/// @param type Data type
 -(void)jlWatchUnDefineData:(NSData *)value subMask:(NSData *)submask Type:(UInt8)type;
 
-/// 设备回调传感器相关数据
-/// @param type 数据类型
-/// @param data 数据内容
+/// Device callback for sensor data
+/// @param type Data type
+/// @param data data content
 -(void)jlWatchWatchLog:(JL_WATCH_LOG_TYPE) type with:(NSData *)data;
 
-//MARK: - 健康设置回调
+// MARK: - Health settings callbacks
 
-/// 接收整个设置返回的数组
+/// Receive the array returned for all settings
 /// @param models JLwSettingModels
 -(void)jlWatchSetAllFunc:(NSArray<JLwSettingModel *> *)models;
 
-/// 回调传感器相关设置
-/// @param model 传感器功能
+/// Callback for sensor-related settings
+/// @param model Sensor function
 -(void)jlWatchSetSensorFunc:(JLSensorFuncModel *)model;
 
-/// 久坐提醒
-/// @param model 久坐提醒功能
+/// Sedentary reminder
+/// @param model Sedentary reminder function
 -(void)jlWatchSetSedentaryRmd:(JLSedentaryRmdModel *)model;
 
-/// 心率测量功能
-/// @param model 心率模块
+/// Heart rate measurement function
+/// @param model Heart rate module
 -(void)jlWatchSetConsequentHeartRate:(JLConsequentHeartRateModel *)model;
 
-/// 运动心率测试功能
-/// @param model 运动心率
+/// Exercise heart rate test function
+/// @param model Exercise heart rate
 -(void)jlWatchSetExerciseHeartRateRemind:(JLExerciseHeartRateRemindModel *)model;
 
-/// 自动压力测试
-/// @param model 压力测试
+/// Automatic stress test
+/// @param model Stress test
 -(void)jlWatchSetAutoPressure:(JLAutoPressureModel *)model;
 
-/// 睡眠监测
-/// @param model 睡眠
+/// Sleep monitoring
+/// @param model Sleep
 -(void)jlWatchSetSleepMonitor:(JLSleepMonitorModel *)model;
 
-/// 跌到监测
-/// @param model 跌倒监测
+/// Fall monitoring
+/// @param model Fall monitoring
 -(void)jlWatchSetFallDetectionModel:(JLFallDetectionModel *)model;
 
-/// 抬腕监测
-/// @param model 抬腕监测
+/// Wrist raise monitoring
+/// @param model Wrist raise monitoring
 -(void)jlWatchSetWristLiftDetectionModel:(JLWristLiftDetectionModel *)model;
 
-/// 个人信息
-/// @param model 个人信息
+/// Personal information
+/// @param model Personal information
 -(void)jlWatchSetPersonInfoModel:(JLPersonInfoModel *)model;
 
-/// 蓝牙断开设置
-/// @param model 断开设置
+/// Bluetooth disconnection settings
+/// @param model Disconnection settings
 -(void)jlWatchSetDisconnectRemindModel:(JLDisconnectRemindModel *)model;
 
-/// 紧急联系人
-/// @param model 紧急联系人设置
+/// Emergency contact
+/// @param model Emergency contact settings
 -(void)jlWatchSetEmergencyContactModel:(JLEmergencyContactModel *)model;
 
-/// 血氧测量
-/// @param model 血氧测量模式
+/// Blood oxygen measurement
+/// @param model Blood oxygen measurement mode
 -(void)jlWatchSetOxygenSturationRemindModel:(JLOxygenSturationRemindModel *)model;
 
 @end

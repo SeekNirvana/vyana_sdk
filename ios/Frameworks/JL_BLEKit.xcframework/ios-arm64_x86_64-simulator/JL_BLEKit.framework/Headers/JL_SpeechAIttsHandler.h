@@ -15,16 +15,16 @@ NS_ASSUME_NONNULL_BEGIN
 @class JL_ManagerM;
 @protocol JL_SpeechAIttsHandlerDelegate <NSObject>
 
-/// 设备回调ai云数据
+/// Callback for AI cloud data from the device
 /// - Parameters:
-///   - manager: 设备
-///   - aicloud: AI云数据对象
+///   - manager: device
+///   - aicloud: AI cloud data object
 -(void)receiveDataFrom:(JL_ManagerM *)manager WithAiCloud:(JLSpeechAiCloud *)aicloud;
 
-/// 设备返回tts合成数据
+/// TTS synthesis data returned by the device
 /// - Parameters:
-///   - manager: 设备
-///   - tts: tts数据对象
+///   - manager: device
+///   - tts: tts data object
 -(void)receiveDataFrom:(JL_ManagerM *)manager WithTTS:(JLSpeechTTSSynthesis *)tts;
 
 @end
@@ -34,22 +34,22 @@ NS_ASSUME_NONNULL_BEGIN
 @property(nonatomic,weak)id<JL_SpeechAIttsHandlerDelegate> delegate;
 
 
-/// 初始化一个语音大数据传输实例
+/// Initialize a voice big data transfer instance
 /// - Parameter mgr: JL_ManagerM
 - (instancetype)initWithMgr:(JL_ManagerM *)mgr;
 
-/// 发送tts语音合成信息
+/// Send tts speech synthesis information
 /// - Parameters:
-///   - tts: tts语音对象内容
-///   - manager: 设备
-///   - result: 回调结果
+///   - tts: tts voice object content
+///   - manager: device
+///   - result: callback result
 -(void)speechSendTTs:(JLSpeechTTSSynthesis *)tts manager:(JL_ManagerM *)manager result:(JL_BIGDATA_RT)result;
 
-/// 发送ai云数据到设备
+/// Send AI cloud data to the device
 /// - Parameters:
-///   - cloud: ai云数据
-///   - manager: 设备
-///   - result: 回调结果
+///   - cloud: AI cloud data
+///   - manager: device
+///   - result: callback result
 -(void)speechSendAiCloud:(JLSpeechAiCloud *)cloud manager:(JL_ManagerM *)manager result:(JL_BIGDATA_RT)result;
 
 @end

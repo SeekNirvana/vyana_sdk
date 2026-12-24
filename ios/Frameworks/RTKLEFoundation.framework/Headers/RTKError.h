@@ -79,7 +79,7 @@ typedef enum : NSUInteger {
 @property (readonly) BOOL isLinkloss;
 
 
-// FIXME: iPhone 蓝牙开关关闭时，错误也是 Error Domain=CBErrorDomain Code=7 "The specified device has disconnected from us." UserInfo={NSLocalizedDescription=The specified device has disconnected from us.
+// FIXME: When the iPhone Bluetooth switch is off, the error is also Error Domain=CBErrorDomain Code=7 "The specified device has disconnected from us." UserInfo={NSLocalizedDescription=The specified device has disconnected from us.
 @property (readonly) BOOL isDisconnectByPeer;
 
 @end

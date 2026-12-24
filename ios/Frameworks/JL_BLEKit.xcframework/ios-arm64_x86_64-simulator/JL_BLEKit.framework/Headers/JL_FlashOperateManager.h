@@ -2,7 +2,7 @@
 //  JL_FlashOperateManager.h
 //  JL_BLEKit
 //
-//  Created by 杰理科技 on 2021/12/13.
+//  Created by JieLi Technology on 2021/12/13.
 //  Copyright © 2021 www.zh-jieli.com. All rights reserved.
 //
 
@@ -13,34 +13,34 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-#pragma mark - 外挂FLASH操作命令
+#pragma mark - External FLASH operation commands
 typedef NS_ENUM(UInt8, JL_FlashOperationOPType) {
-    JL_FlashOperationOPTypeWriteData             = 0x00, //写数据
-    JL_FlashOperationOPTypeReadData              = 0x01, //读数据
-    JL_FlashOperationOPTypeInsertFile            = 0x02, //插入文件
-    JL_FlashOperationOPTypeDialOperation         = 0x03, //表盘操作
-    JL_FlashOperationOPTypeEraseData             = 0x04, //擦除数据
-    JL_FlashOperationOPTypeDeleteFile            = 0x05, //删除文件
-    JL_FlashOperationOPTypeWriteFileProtection   = 0x06, //写文件保护
-    JL_FlashOperationOPTypeUpdateDialResource    = 0x07, //更新表盘资源
-    JL_FlashOperationOPTypeCheckWriteDataSuccess = 0x08, //查询写数据是否成功
-    JL_FlashOperationOPTypeUpdateResourceFlag    = 0x09, //升级资源标志操作
-    JL_FlashOperationOPTypeRestoreSystem         = 0x0A, //还原系统
-    JL_FlashOperationOPTypeGetFileInfo           = 0x0B, //获取文件信息
-    JL_FlashOperationOPTypeGetRemainingSpace     = 0x0C, //获取剩余空间
-    JL_FlashOperationOpTypeGetSourceStorageInfo  = 0x0D, //获取源存储信息
+    JL_FlashOperationOPTypeWriteData             = 0x00, // Write data
+    JL_FlashOperationOPTypeReadData              = 0x01, // Read data
+    JL_FlashOperationOPTypeInsertFile            = 0x02, // Insert a file
+    JL_FlashOperationOPTypeDialOperation         = 0x03, // Watch face operation
+    JL_FlashOperationOPTypeEraseData             = 0x04, // Erase data
+    JL_FlashOperationOPTypeDeleteFile            = 0x05, // Delete a file
+    JL_FlashOperationOPTypeWriteFileProtection   = 0x06, // Write file protection
+    JL_FlashOperationOPTypeUpdateDialResource    = 0x07, // Update watch face resources
+    JL_FlashOperationOPTypeCheckWriteDataSuccess = 0x08, // Query whether the data was written successfully
+    JL_FlashOperationOPTypeUpdateResourceFlag    = 0x09, // Upgrade resource flag operation
+    JL_FlashOperationOPTypeRestoreSystem         = 0x0A, // Restore the system
+    JL_FlashOperationOPTypeGetFileInfo           = 0x0B, // Get file information
+    JL_FlashOperationOPTypeGetRemainingSpace     = 0x0C, // Get remaining space
+    JL_FlashOperationOpTypeGetSourceStorageInfo  = 0x0D, // Get source storage information
 };
 
 typedef NS_ENUM(UInt8, JL_DialSetting) {
-    JL_DialSettingReadCurrentDial               = 0x00, //读取当前表盘
-    JL_DialSettingSetDial                       = 0x01, //设置表盘
-    JL_DialSettingVersion                       = 0x03, //获取表盘额外信息，如版本
-    JL_DialSettingActivateCustomDial            = 0x04, //激活自定义表盘
-    JL_DialSettingGetDialName                   = 0x05, //获取对应的自定义表盘名字
+    JL_DialSettingReadCurrentDial               = 0x00, // Read the current watch face
+    JL_DialSettingSetDial                       = 0x01, // Set the watch face
+    JL_DialSettingVersion                       = 0x03, // Get extra watch face information, such as version
+    JL_DialSettingActivateCustomDial            = 0x04, // Activate custom watch face
+    JL_DialSettingGetDialName                   = 0x05, // Get the corresponding custom watch face name
 };
 typedef NS_ENUM(UInt8, JL_FlashOperateFlag) {
-    JL_FlashOperateFlagFinish           = 0x00, //结束
-    JL_FlashOperateFlagStart            = 0x01, //开始
+    JL_FlashOperateFlagFinish           = 0x00, // End
+    JL_FlashOperateFlagStart            = 0x01, // Start
 };
 
 @interface JL_FlashOperateManager : JL_FunctionBaseManager
@@ -63,126 +63,126 @@ typedef void(^JL_FlashLeftSize_BK)(uint32_t leftSize);
 /// Flash Info 
 @property(nonatomic,strong)JLModel_Flash *flashInfo;
 
-#pragma mark ---> 获取外置Flash信息
+#pragma mark ---> Get external Flash information
 /**
- 获取外置Flash信息
- @param result 回复
+ Get external Flash information
+ @param result reply
  */
 -(void)cmdGetFlashInfoResult:(JL_FlashInfo_BK __nullable)result;
 
-#pragma mark ---> 写数据到Flash
+#pragma mark ---> Write data to Flash
 /**
- 写数据到Flash
- @param data        数据
- @param offset   偏移
- @param mtu         每包大小
- @param result   回复
+ Write data to Flash
+ @param data        data
+ @param offset   offset
+ @param mtu         size of each packet
+ @param result   reply
  */
 -(void)cmdWriteToFlashAllData:(NSData*)data
                        Offset:(uint32_t)offset
                           Mtu:(uint16_t)mtu
                        Result:(JL_FlashWriteSize_BK __nullable)result;
 
-#pragma mark ---> 读数据从Flash
+#pragma mark ---> Read data from Flash
 /**
- 读数据从Flash
- @param offset  偏移
- @param size    大小
- @param mtu     每包大小
- @param result  回复
+ Read data from Flash
+ @param offset  offset
+ @param size    size
+ @param mtu     size of each packet
+ @param result  reply
  */
 -(void)cmdReadFromFlashAllDataOffset:(uint32_t)offset
                                 Size:(uint16_t)size
                                  Mtu:(uint16_t)mtu
                               Result:(JL_FlashRead_BK __nullable)result;
 
-#pragma mark ---> [开始/结束]增加表盘(文件)
+#pragma mark ---> [Start/end] add watch face (file)
 /**
- 开始/结束 插入文件
- @param path        路径
- @param size        大小
- @param flag        开始:0x01  结束:0x00
- @param result    回复
+ Start/end inserting a file
+ @param path        path
+ @param size        size
+ @param flag        start: 0x01  end: 0x00
+ @param result    reply
  */
 -(void)cmdInsertFlashPath:(NSString* __nullable)path
                      Size:(uint32_t)size
                      Flag:(JL_FlashOperateFlag)flag
                    Result:(JL_FlashAddOrDel_BK __nullable)result;
 
-#pragma mark ---> 设置表盘(文件)
+#pragma mark ---> Set watch face (file)
 
 /**
- 表盘操作
- @param path    路径
- @param flag    0x00:读取当前表盘
-                0x01:设置表盘
-                0x03:获取表盘额外信息，如版本
-                0x04:激活自定义表盘
-                0x05:获取对应的自定义表盘名字
- @param result  回复
+ Watch face operation
+ @param path    path
+ @param flag    0x00: read the current watch face
+                0x01: set the watch face
+                0x03: get extra watch face information, such as version
+                0x04: activate custom watch face
+                0x05: get the corresponding custom watch face name
+ @param result  reply
  */
 -(void)cmdWatchFlashPath:(NSString*__nullable)path
                     Flag:(JL_DialSetting)flag
                   Result:(JL_FlashWatch_BK __nullable)result;
 
-#pragma mark ---> 设备更新表盘(文件) 【kJL_MANAGER_WATCH_FACE】?// 返回 字符串
+#pragma mark ---> Device updates watch face (file) [kJL_MANAGER_WATCH_FACE]?// Returns a string
 extern NSString *kJL_MANAGER_WATCH_FACE;
 
-#pragma mark ---> [开始/结束]删除表盘(文件)
+#pragma mark ---> [Start/end] delete watch face (file)
 /**
- 开始/结束 删除文件
- @param path        路径
- @param flag        开始:0x01  结束:0x00
- @param result    回复
+ Start/end deleting a file
+ @param path        path
+ @param flag        start: 0x01  end: 0x00
+ @param result    reply
  */
 -(void)cmdDeleteFlashPath:(NSString* __nullable)path
                      Flag:(JL_FlashOperateFlag)flag
                    Result:(JL_FlashAddOrDel_BK __nullable)result;
 
-#pragma mark ---> 外挂Flash【写保护】操作
+#pragma mark ---> External Flash [write protection] operation
 /**
- 开始/结束
- @param flag        开始:0x01  结束:0x00
+ Start/end
+ @param flag        start: 0x01  end: 0x00
  */
 -(void)cmdWriteProtectFlashFlag:(JL_FlashOperateFlag)flag Result:(JL_FlashProtect_BK __nullable)result;
 
-#pragma mark ---> 外挂Flash【资源更新】操作
+#pragma mark ---> External Flash [resource update] operation
 /**
- 开始/结束 更新UI
- @param flag        开始:0x01  结束:0x00
+ Start/end updating the UI
+ @param flag        start: 0x01  end: 0x00
  */
 -(void)cmdUpdateResourceFlashFlag:(JL_FlashOperateFlag)flag Result:(JL_FlashUpdate_BK __nullable)result __attribute__((deprecated ( "The current interface is about to be canceled in version 2.0.0, please use cmdUpdateResourceFlashFlagAsync:Result:  instead")));
 -(void)cmdUpdateResourceFlashFlag:(JL_FlashOperateFlag)flag;
-/// 外挂Flash（资源更新）操作
-/// 异步回调
+/// External Flash (resource update) operation
+/// Asynchronous callback
 /// - Parameters:
 ///   - flag: flag
-///   - result: 操作结果
+///   - result: operation result
 -(void)cmdUpdateResourceFlashFlagAsync:(JL_FlashOperateFlag)flag Result:(JL_FlashUpdate_BK __nullable)result;
 
-#pragma mark ---> 断开连接，对FATFS处理。
+#pragma mark ---> Disconnect, handle FATFS.
 -(void)cmdFlashActionDisconnect;
 
-#pragma mark ---> 外挂Flash 手表资源更新标志位
+#pragma mark ---> External Flash watch resource update flag
 -(void)cmdWatchUpdateResource __attribute__((deprecated ( "The current interface is about to be canceled in version 2.0.0, please use cmdWatchUpdateResourceWith:(JL_CMD_RESPOND __nullable)result instead")));
 
-/// 打开设备升级资源标记操作
-/// - Parameter result: 设备回复结果
-/// 当设备回复的cmd代号为非 0 时，属于异常结束，不可继续升级
+/// Turn on the device upgrade resource flag operation
+/// - Parameter result: device reply result
+/// When the cmd code replied by the device is non-zero, it is an abnormal end and the upgrade cannot continue
 -(void)cmdWatchUpdateResourceWith:(JL_CMD_RESPOND __nullable)result;
 
-#pragma mark ---> 外挂Flash 还原系统
+#pragma mark ---> External Flash restore system
 -(void)cmdFlashRecovery;
 
-#pragma mark ---> 外挂Flash 获取文件信息
+#pragma mark ---> External Flash get file information
 -(void)cmdFlashInformationOfFile:(NSString*)file Result:(JL_FlashFileInfo_BK)result;
 
-#pragma mark ---> 外挂Flash 剩余空间
+#pragma mark ---> External Flash remaining space
 -(void)cmdFlashLeftSizeResult:(JL_FlashLeftSize_BK)result;
 
-/// 获取资源存储空间
-/// 例如：res_space= 8192 (Kb), 即realSize = res_space* 1024= 8192 * 1024 = 8Mb
-/// - Parameter result: 回复
+/// Get the resource storage space
+/// For example: res_space= 8192 (Kb), i.e. realSize = res_space* 1024= 8192 * 1024 = 8Mb
+/// - Parameter result: reply
 -(void)cmdFlashGetSourceStorageInfo:(JL_FlashLeftSize_BK)result;
 @end
 

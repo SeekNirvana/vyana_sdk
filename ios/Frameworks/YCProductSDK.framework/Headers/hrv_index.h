@@ -6,13 +6,13 @@
 #define _HRV_INDEX_H
 
 /**
- * RRI: 传入的RRI数组 （传入）
- * len: RRI数组的长度 （传入）
- * heavy_load: 负荷指数 （越大越不好 传出）
- * pressure: 压力指数 （越大越不好 传出）
- * HRV_norm: HRV指数 （越大越好 传出）
- * body: 身体指数 （越大越好 传出）
- * 返回： 0正常 -1错误
+ * RRI: the input RRI array (input)
+ * len: length of the RRI array (input)
+ * heavy_load: load index (higher is worse, output)
+ * pressure: stress index (higher is worse, output)
+ * HRV_norm: HRV index (higher is better, output)
+ * body: body index (higher is better, output)
+ * Returns: 0 OK, -1 error
  * */
 int hrv_norm(const float RRI[], int len, float *heavy_load, float *pressure, float *HRV_norm, float *body);
 

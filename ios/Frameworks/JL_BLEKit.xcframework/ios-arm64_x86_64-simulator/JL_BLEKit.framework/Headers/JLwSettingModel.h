@@ -10,72 +10,72 @@
 
 
 typedef NS_ENUM(UInt8, WatchSettingFunc) {
-    ///传感器功能
+    /// Sensor functions
     WatchSettingFunc_SensorFunction = 0x01 ,
-    ///久坐提醒
+    /// Sedentary reminder
     WatchSettingFunc_SedentaryReminder = 0x02,
-    ///连续测量心率
+    /// Continuous heart rate measurement
     WatchSettingFunc_ContinuousHeartRateMeasurement = 0x03,
-    ///运动心率提醒
+    /// Exercise heart rate reminder
     WatchSettingFunc_ExerciseHeartRateReminder = 0x04,
-    ///压力自动检测
+    /// Automatic stress detection
     WatchSettingFunc_AutomaticPressureDetection = 0x05,
-    ///睡眠检测
+    /// Sleep detection
     WatchSettingFunc_SleepMonitoring = 0x06,
-    ///跌倒检测
+    /// Fall detection
     WatchSettingFunc_FallDetection = 0x07,
-    ///抬腕检测
+    /// Wrist raise detection
     WatchSettingFunc_WristLiftDetection = 0x08,
-    ///个人信息
+    /// Personal information
     WatchSettingFunc_PersonInfo  = 0x09,
-    /// 蓝牙断开提醒
+    /// Bluetooth disconnection reminder
     WatchSettingFunc_DisconnectReminder = 0xA,
-    /// 血氧测量提醒
+    /// Blood oxygen measurement reminder
     WatchSettingFunc_OxygenSturation = 0x0B,
-    /// 紧急联系人
+    /// Emergency contact
     WatchSettingFunc_EmergencyContact = 0x0C
 };
 
-///提醒模式
+/// Reminder mode
 typedef NS_ENUM(UInt8, WatchRemindType) {
-    /// 亮屏
+    /// Screen on
     WatchRemind_BrightScreen = 0x00,
-    ///震动
+    /// Vibration
     WatchRemind_Shake        = 0x01,
-    /// 打电话（抬腕不支持该提示）
+    /// Phone call (raise to wake does not support this alert)
     WatchRemind_Call         = 0x02
 };
 
-///连续测量心率模式
+/// Continuous heart rate measurement mode
 typedef NS_ENUM(UInt8, WatchConsequentType) {
-    //智能
+    // Smart
     WatchConsequent_Intelligent = 0x00,
-    //实时
+    // Real-time
     WatchConsequent_realTime = 0x01
 };
 
-/// 连续血氧测量模式
+/// Continuous blood oxygen measurement mode
 typedef NS_ENUM(UInt8,WatchOxygenMsmType){
-    //智能
+    // Smart
     WatchOxygenMsm_Intelligent = 0x00,
-    //定时
+    // Scheduled
     WatchOxygenMsm_runTime = 0x01
 };
 
-///监察开关类型
+/// Monitoring switch type
 typedef NS_ENUM(UInt8, WatchSwitchType) {
-    ///关闭
+    /// Off
     WatchSwitchType_Close    = 0x00,
-    ///全天开启
+    /// On all day
     WatchSwitchType_AllDay   = 0x01,
-    ///自定义时间
+    /// Custom time
     WatchSwitchType_Customer = 0x02,
 };
 
 @interface WatchTimer : NSObject
-/// 时
+/// Hour
 @property(nonatomic,assign,readonly)UInt8 hour;
-/// 分
+/// Minute
 @property(nonatomic,assign,readonly)UInt8 min;
 
 -(instancetype _Nonnull)initWithData:(NSData *_Nonnull)data;
@@ -91,7 +91,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property(nonatomic,assign)WatchSettingFunc type;
 @property(nonatomic,strong)NSData *value;
 
-/// 设备UUID
+/// Device UUID
 @property(nonatomic,strong)NSString *deviceID;
 
 

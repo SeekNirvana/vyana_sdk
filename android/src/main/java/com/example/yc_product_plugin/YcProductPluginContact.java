@@ -22,7 +22,7 @@ import java.util.HashMap;
 public class YcProductPluginContact {
 
     /**
-     * 更新通讯录
+     * Update the contacts
      *
      * @param arguments
      * @param result
@@ -41,14 +41,14 @@ public class YcProductPluginContact {
 
         ArrayList<ContactsBean> items = new ArrayList<ContactsBean>();
 
-        // 准备同步
+        // Prepare to sync
         for (int j = 0; j < datas.size(); j++) {
             HashMap info = (HashMap) datas.get(j);
             ContactsBean bean = new ContactsBean((short) j, (String) info.get("name"), (String) info.get("phone"));
             items.add(bean);
         }
 
-        // 开启
+        // Turn on
         YCBTClient.appPushContactsSwitch(2, new BleDataResponse() {
             @Override
             public void onDataResponse(int i, float v, HashMap hashMap) {
@@ -95,7 +95,7 @@ public class YcProductPluginContact {
     }
 
     /**
-     * 更新杰理通讯录
+     * Update the JieLi contacts
      *
      * @param arguments
      * @param result
@@ -114,7 +114,7 @@ public class YcProductPluginContact {
 
         ArrayList<DeviceContacts> items = new ArrayList<DeviceContacts>();
 
-        // 准备同步
+        // Prepare to sync
         for (int j = 0; j < datas.size(); j++) {
             HashMap info = (HashMap) datas.get(j);
             String name = (String) info.get("name");
@@ -132,7 +132,7 @@ public class YcProductPluginContact {
             items.add(bean);
         }
 
-        // 同步通讯录
+        // Sync the contacts
         UpdateContactsTask task = new UpdateContactsTask(WatchManager.getInstance(), context, items);
         task.setListener(new SimpleTaskListener() {
             @Override
@@ -165,7 +165,7 @@ public class YcProductPluginContact {
 
 
     /**
-     * 查询杰理通讯录
+     * Query the JieLi contacts
      *
      * @param arguments
      * @param result

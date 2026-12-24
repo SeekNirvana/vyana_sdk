@@ -10,11 +10,11 @@ import Flutter
 import YCProductSDK
 
 
-// MARK: - 玉成表盘
+// MARK: - Yucheng watch faces
 extension YcProductPlugin {
     
     
-    /// 查询表盘信息
+    /// Query the watch faces
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -51,7 +51,7 @@ extension YcProductPlugin {
             
         }
         
-        // 杰理开启表盘系统
+        // Turn on the JieLi watch face system
         if YCProduct.shared.currentPeripheral?.mcu == .jl701n {
             
 //            YCProduct.openJLDialFileSystem { isSuccess in
@@ -66,7 +66,7 @@ extension YcProductPlugin {
         }
     }
     
-    /// 切换表盘
+    /// Switch the watch face
     /// - Parameters:
     ///   - arguments: arguments description
     ///   - result: <#result description#>
@@ -91,7 +91,7 @@ extension YcProductPlugin {
         }
     }
     
-    /// 删除表盘
+    /// Delete a watch face
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -116,7 +116,7 @@ extension YcProductPlugin {
         }
     }
     
-    /// 下载表盘
+    /// Download a watch face
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -184,7 +184,7 @@ extension YcProductPlugin {
     }
     
     
-    /// 查询自定义表盘的信息
+    /// Query the information of a custom watch face
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -225,7 +225,7 @@ extension YcProductPlugin {
     }
     
     
-    /// 下载自定义表盘
+    /// Download a custom watch face
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -276,7 +276,7 @@ extension YcProductPlugin {
             isFlipColor: YCProduct.shared.currentPeripheral?.supportItems.isFlipCustomDialColor ?? false
         )
         
-        // 删除表盘
+        // Delete a watch face
         YCProduct.deleteWatchFace(dialID: UInt32(dialID)
         ) { state, response in
             
@@ -320,10 +320,10 @@ extension YcProductPlugin {
 
 
 
-// MARK: - 杰理表盘
+// MARK: - JieLi watch faces
 extension YcProductPlugin {
     
-    /// 切换表盘
+    /// Switch the watch face
     /// - Parameters:
     ///   - arguments: arguments description
     ///   - result: <#result description#>
@@ -348,7 +348,7 @@ extension YcProductPlugin {
         }
     }
     
-    /// 删除表盘
+    /// Delete a watch face
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -374,7 +374,7 @@ extension YcProductPlugin {
     }
     
     
-    /// 下载杰理表盘
+    /// Download a JieLi watch face
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -427,7 +427,7 @@ extension YcProductPlugin {
     }
     
     
-    /// 查询设备参数
+    /// Query the device's parameters
     /// - Parameters:
     ///   - call.arguments: <#call.arguments description#>
     ///   - result: <#result description#>
@@ -465,7 +465,7 @@ extension YcProductPlugin {
     
     
     
-    /// 安装杰理自定义表盘
+    /// Install a custom JieLi watch face
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -505,7 +505,7 @@ extension YcProductPlugin {
         }
         
         
-        // 尺寸
+        // Size
         let backgroundImageSize =
             CGSize(width: Double(backgroundImageWidth),
                      height: Double(backgroundImageHeight)

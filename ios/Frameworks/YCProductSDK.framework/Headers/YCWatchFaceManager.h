@@ -12,21 +12,21 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface YCWatchFaceManager : NSObject
 
-/// 获取原始图片大小
+/// Get the original image size
 + (bmp_info_t)getOriginalPictureSize:(NSData *)fileData;
 
-/// 获取缩略图的大小
+/// Get the thumbnail size
 + (bmp_info_t)getThumbnailSize:(NSData *)fileData;
 
-/// 修改表盘信息
-/// @param fileData bin文件的二进制
-/// @param imageData RGB888格式的图片二进制数据
-/// @param x 时间的X坐标
-/// @param y 时间的Y坐标
-/// @param red 颜色
-/// @param green 颜色
-/// @param blue 颜色
-/// @param isFlipColor 是否要翻转颜色
+/// Modify watch face info
+/// @param fileData Binary of the bin file
+/// @param imageData Binary data of the image in RGB888 format
+/// @param x X coordinate of the time
+/// @param y Y coordinate of the time
+/// @param red Color
+/// @param green Color
+/// @param blue Color
+/// @param isFlipColor Whether to invert the color
 + (NSData *)modifyWatchFace:(NSData *)fileData
                    fileSize:(NSInteger)fileSize
                   imageData:(NSData *)imageData

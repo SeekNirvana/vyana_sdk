@@ -8,99 +8,99 @@
 import Foundation
 
 
-// MARK: - Dart对应的类型
+// MARK: - Types matching the Dart side
 
-/// 原生传递事件类型
+/// Types of event sent by the native side
 public struct NativeEventType {
     
-    /// 设备信息
+    /// Device information
     static let deviceInfo = "deviceInfo"
     
-    /// 设备蓝牙状态变化
+    /// The device's Bluetooth state changed
     static let bluetoothStateChange = "bluetoothStateChange"
     
-    /// 设备拍照状态变化
+    /// The device's photo state changed
     static let deviceControlPhotoStateChange = "deviceControlPhotoStateChange"
     
-    /// 设备找手机状态变化
+    /// The device's find-phone state changed
     static let deviceControlFindPhoneStateChange = "deviceControlFindPhoneStateChange"
     
-    /// 设备一键测量状态变化
+    /// The device's one-tap measurement state changed
     static let deviceHealthDataMeasureStateChange =
         "deviceHealthDataMeasureStateChange"
     
-    /// 设备运动状态变化
+    /// The device's sport state changed
     static let deviceSportStateChange =
         "deviceSportStateChange"
 
-    /// 表盘切换变更
+    /// Watch face switched
     static let deviceWatchFaceChange =
         "deviceWatchFaceChange"
     
-    /// 杰理表盘变更
+    /// JieLi watch face changed
     static let deviceJieLiWatchFaceChange =
         "deviceJieLiWatchFaceChange"
     
-    /// 杰理语音识别状态
+    /// JieLi speech recognition state
      static let deviceJLAudioState = "deviceJLAudioState"
 
-     /// 杰理语音识别完成
+     /// JieLi speech recognition finished
      static let deviceJLAudioComplete = "deviceJLAudioComplete"
     
-    // MARK: - 实时数据
+    // MARK: - Real-time data
     
-    /// 计步
+    /// Steps
     static let deviceRealStep = "deviceRealStep"
     
-    /// 运动
+    /// Sport
     static let deviceRealSport = "deviceRealSport"
     
-    /// 心率
+    /// Heart rate
     static let deviceRealHeartRate = "deviceRealHeartRate"
     
-    /// 血压
+    /// Blood pressure
     static let deviceRealBloodPressure = "deviceRealBloodPressure"
     
-    /// 血氧
+    /// Blood oxygen
     static let deviceRealBloodOxygen = "deviceRealBloodOxygen"
     
-    /// 温度
+    /// Temperature
     static let deviceRealTemperature = "deviceRealTemperature"
 
-    /// 压力
+    /// Stress
     static let deviceRealPressure = "deviceRealPressure"
 
-    /// 最大摄氧量
+    /// Maximal oxygen uptake (VO2 max)
     static let deviceRealVo2max = "deviceRealVo2max"
 
-    /// 血糖
+    /// Blood glucose
     static let deviceRealBloodGlucose: String = "deviceRealBloodGlucose"
 
     /// HRV
     static let deviceRealHRV: String = "deviceRealHRV"
     
-    /// 实时ECG数据
+    /// Real-time ECG data
     static let deviceRealECGData = "deviceRealECGData"
     
-    /// 实时ACC数据
+    /// Real-time ACC data
     static let deviceRealACCData = "deviceRealACCData"
     
-    /// 实时ECG数据滤波数据
+    /// Real-time ECG data, filtered
     static let deviceRealECGFilteredData = "deviceRealECGFilteredData"
     
-    /// 实时ACC数据滤波数据
+    /// Real-time ACC data, filtered
     static let deviceRealACCFilteredData = "deviceRealACCFilteredData"
 
-    /// 实时PPG数据
+    /// Real-time PPG data
     static let deviceRealPPGData = "deviceRealPPGData"
     
-    /// 多通道PPG数据
+    /// Multi-channel PPG data
     static let deviceMultiChannelPPGData = "deviceMultiChannelPPGData"
     
-    /// 实时RR数据
+    /// Real-time RR data
     static let deviceRealECGAlgorithmRR = "deviceRealECGAlgorithmRR"
     
-    /// 实时HRV数据
+    /// Real-time HRV data
     static let deviceRealECGAlgorithmHRV = "deviceRealECGAlgorithmHRV"
     
     static let deviceEndECG = "deviceEndECG"
@@ -108,44 +108,44 @@ public struct NativeEventType {
     static let  appECGPPGStatus = "appECGPPGStatus"
 }
 
-/// 蓝牙状态
+/// Bluetooth state
 public class BluetoothState {
-    static let off = 0                       // 蓝牙关闭
-    static let on = 1                    // 蓝牙开启
-    static let connected = 2             // 连接
-    static let connectFailed = 3         // 连接失败
-    static let disconnected = 4          // 断开连接
+    static let off = 0                       // Bluetooth off
+    static let on = 1                    // Bluetooth on
+    static let connected = 2             // Connected
+    static let connectFailed = 3         // Connection failed
+    static let disconnected = 4          // Disconnected
 }
 
-/// 插件API的状态
+/// Status of the plugin's API
 class PluginState {
-    static let succeed          = 0    // 执行成功
-    static let failed           = 1    // 执行失败
-    static let unavailable      = 2    // 设备不支持
+    static let succeed          = 0    // Succeeded
+    static let failed           = 1    // Failed
+    static let unavailable      = 2    // Not supported by the device
 }
 
-/// 健康数据类型
+/// Health data types
 class HealthDataType {
-    static let step = 0                       // 步数(步数、距离、卡咱里)
-    static let sleep = 1                      // 睡眠
-    static let heartRate = 2                  // 心率
-    static let bloodPressure = 3              // 血压
-    static let combinedData = 4               // 组合数据(体温、血氧、呼吸率、血糖等)
-    static let invasiveComprehensiveData = 5  // 有创数据 (血脂和尿酸)
-    static let sportHistoryData        = 6    // 运动历史记录
-    static let bodyIndexData = 7              // 压力、最大摄氧量
-    static let historyWearData = 8            // 历史佩戴数据
+    static let step = 0                       // Steps (steps, distance, calories)
+    static let sleep = 1                      // Sleep
+    static let heartRate = 2                  // Heart rate
+    static let bloodPressure = 3              // Blood pressure
+    static let combinedData = 4               // Combined data (body temperature, blood oxygen, respiratory rate, blood glucose and so on)
+    static let invasiveComprehensiveData = 5  // Invasive data (blood lipids and uric acid)
+    static let sportHistoryData        = 6    // Sport history
+    static let bodyIndexData = 7              // Stress, maximal oxygen uptake (VO2 max)
+    static let historyWearData = 8            // Wearing history
 }
 
 
-/// 升级状态
+/// Upgrade state
 public enum DeviceUpdateState: Int {
-    case start                          // 开始升级
-    case upgradingResources             // 升级资源
-    case upgradeResourcesFinished       // 升级资源结束
-    case upgradingFirmware              // 升级固件
-    case succeed                        // 升级完成
-    case failed                         // 升级失败
+    case start                          // Start the upgrade
+    case upgradingResources             // Upgrading the resources
+    case upgradeResourcesFinished       // Finished upgrading the resources
+    case upgradingFirmware              // Upgrading the firmware
+    case succeed                        // Upgrade finished
+    case failed                         // Upgrade failed
     
-    case installingWatchFace            // 正在安装盘
+    case installingWatchFace            // Installing the watch face
 }

@@ -16,33 +16,33 @@ NS_ASSUME_NONNULL_BEGIN
 
 @class JL_ManagerM;
 
-/// 翻译回调
+/// Translation callbacks
 @protocol JLTranslationManagerDelegate <NSObject>
 
-/// 初始化成功
-/// @param uuid 设备UUID
+/// Initialization succeeded
+/// @param uuid device UUID
 -(void)onInitSuccess:(NSString *)uuid;
 
-/// 模式改变
-/// @param uuid 设备UUID
-/// @param mode 翻译模式
+/// Mode changed
+/// @param uuid device UUID
+/// @param mode translation mode
 -(void)onModeChange:(NSString *)uuid Mode:(JLTranslateSetMode *)mode;
 
-/// 音频数据
-/// @param uuid 设备UUID
-/// @param data 音频数据
+/// Audio data
+/// @param uuid device UUID
+/// @param data audio data
 -(void)onReceiveAudioData:(NSString *)uuid AudioData:(JLTranslateAudio *)data;
 
-/// 错误
-/// @param uuid 设备UUID
-/// @param err 错误
+/// Error
+/// @param uuid device UUID
+/// @param err error
 -(void)onError:(NSString *)uuid Error:(NSError *) err;
 
 @optional
 
-/// 通话状态
-/// @param isCalling 是否在通话
-/// @param uuid 设备UUID
+/// Call status
+/// @param isCalling whether in a call
+/// @param uuid device UUID
 -(void)isOnCalling:(BOOL)isCalling UUID:(NSString *)uuid;
 
 @end
@@ -51,92 +51,92 @@ typedef void(^JLTranslationManagerGetBlock)(JLTranslateSetMode *_Nullable mode,N
 
 typedef void(^JLTranslationManagerSetBlock)(JLTranslateSetResultType status,NSError *_Nullable err);
 
-/// 翻译传输管理对象
+/// Translation transfer management object
 /// Translation transmission management object
 @interface JLTranslationManager : NSObject
 
-/// 代理
+/// Delegate
 @property (nonatomic, weak) id<JLTranslationManagerDelegate> delegate;
 
-/// 命令最大超时时间
-/// 默认是 10s
+/// Maximum command timeout
+/// Default is 10s
 /// Command maximum timeout time
 /// Default is 10s
 @property (nonatomic, assign) NSTimeInterval cmdMaxTimeOut;
 
-/// 最大MTU，默认是 200 最大不超过 MTU - 20 byte
+/// Maximum MTU, default is 200, at most no more than MTU - 20 byte
 /// Max MTU, the default is 200, which is not greater than MTU - 20 byte
 @property (nonatomic, assign) NSInteger maxMtu;
 
-/// 设备蓝牙 UUID
+/// Device Bluetooth UUID
 /// Device Bluetooth UUID
 @property (nonatomic, strong, readonly) NSString *uuid;
 
-/// 当前的翻译模式
+/// Current translation mode
 /// Current translation mode
 @property (nonatomic, strong, readonly) JLTranslateSetMode *translateMode;
 
-/// 录音策略，默认是手机端录音
+/// Recording strategy, default is recording on the phone
 /// Recording policy, the default is to record on the phone
 @property (nonatomic, assign) JLTranslateRecordType recordtype;
 
-/// 是否在通话中
+/// Whether in a call
 /// Whether in a call
 @property (nonatomic, assign) BOOL isCalling;
 
-/// 设备对象
+/// Device object
 /// Device object
 @property (nonatomic, strong, readonly) JL_ManagerM *manager;
 
-/// 初始化
+/// Initialize
 /// init
 /// - Parameters:
-///   - delegate: 代理 JLTranslationManagerDelegate
-///   - manager: 设备对象 DeviceManager
-///   - result: 回调
+///   - delegate: delegate JLTranslationManagerDelegate
+///   - manager: device object DeviceManager
+///   - result: callback
 - (instancetype)initWithDelegate:(id<JLTranslationManagerDelegate>)delegate Manager:(JL_ManagerM *)manager Result:(void(^)(BOOL success, NSError *_Nullable err))result;
 
-/// 是否支持翻译功能
+/// Whether the translation function is supported
 /// Does it support translation function
 - (BOOL)trIsSupportTranslate;
 
-/// 是否通过 a2dp 播放
+/// Whether to play through a2dp
 /// Is it played through a2dp
 - (BOOL)trIsPlayWithA2dp;
 
 
-/// 是否正在工作
+/// Whether it is working
 /// Is it working
 - (BOOL)trIsWorking;
 
-/// 获取当前翻译模式
 /// Get the current translation mode
-/// 回复的内容通过 JLTranslationManagerDelegate 代理回调
+/// Get the current translation mode
+/// The reply is returned through the JLTranslationManagerDelegate delegate callback
 /// Reply content through JLTranslationManagerDelegate delegate
-/// - Parameter block: 回调
+/// - Parameter block: callback
 - (void)trGetCurrentTranslationMode:(JLTranslationManagerGetBlock _Nullable)block;
 
-/// 开始翻译模式
+/// Start the translation mode
 /// Start translation mode
-/// - Parameter mode: 翻译模式 translation mode
-/// - Parameter block: 回调
+/// - Parameter mode: translation mode
+/// - Parameter block: callback
 - (void)trStartTranslateMode:(JLTranslateSetMode *)mode Block:(JLTranslationManagerSetBlock _Nullable)block;
 
-/// 退出翻译模式
+/// Exit the translation mode
 /// Exit translation mode
-/// - Parameter block: 回调
+/// - Parameter block: callback
 - (void)trExitMode:(JLTranslationManagerSetBlock _Nullable)block;
 
-/// 写入翻译音频,翻译完/操作完后的音频需要携带原音频的音频类型 JLTranslateAudio 进行回复
+/// Write translation audio; audio after translation/processing must be replied with the audio type of the original audio JLTranslateAudio
 /// Write in translation audio, translation complete/operation complete audio need to carry the original audio JLTranslateAudio reply
 /// - Parameters:
-///   - audio: JLTranslateAudio 原返回音频类型
-///   - audioData: 处理完的音频数据
+///   - audio: JLTranslateAudio type of the originally returned audio
+///   - audioData: processed audio data
 - (void)trWriteAudio:(JLTranslateAudio *)audio TranslateData:(NSData *)audioData;
 
-/// 销毁
 /// Destroy
-/// 如果销毁，需要重新生成对象，此对象的回调将会失效
+/// Destroy
+/// If destroyed, a new object must be created, and the callbacks of this object will no longer work
 /// Destroy, if it is destroyed, the callback of this object will be invalidated
 - (void)trDestory;
 

@@ -3,7 +3,7 @@
 //  AiRuiSheng
 //
 //  Created by DFung on 2017/2/22.
-//  Copyright © 2017年 DFung. All rights reserved.
+//  Copyright © 2017 DFung. All rights reserved.
 //
 
 #import <Foundation/Foundation.h>
@@ -24,7 +24,7 @@
 @property(nonatomic,strong) id           mMediaItem;
 
 /**
- *  用途获取自定义大小的歌曲图片。（适用于iPod内的歌曲）
+ *  Purpose: get the song artwork at a custom size. (For songs in the iPod)
  *
  */
 -(UIImage*)getImage:(CGSize)size;

@@ -9,11 +9,11 @@ import Flutter
 import UIKit
 import YCProductSDK
 
-// MARK: - 设备控制
+// MARK: - Device control
 extension YcProductPlugin {
     
     
-    /// 设置设备监听
+    /// Set the device listeners
     public func setupDeviceRealDataObserver() {
         
         NotificationCenter.default.addObserver(
@@ -25,7 +25,7 @@ extension YcProductPlugin {
         
     }
     
-    /// 接收到实时数据
+    /// Real-time data received
     @objc private func receiveRealTimeData( _ notification: Notification
     ) {
         
@@ -33,7 +33,7 @@ extension YcProductPlugin {
             return
         }
         
-        // 实时心率
+        // Real-time heart rate
         if let response = info[YCReceivedRealTimeDataType.heartRate.toString]
             as? YCReceivedDeviceReportInfo,
            //                       let device = response.device,
@@ -45,7 +45,7 @@ extension YcProductPlugin {
             )
         }
         
-        // 血压
+        // Blood pressure
         else if let response =
                     info[YCReceivedRealTimeDataType.bloodPressure.toString] as?
                     YCReceivedDeviceReportInfo,
@@ -79,7 +79,7 @@ extension YcProductPlugin {
         }
         
         
-        // 血氧
+        // Blood oxygen
         else if let response = info[YCReceivedRealTimeDataType.bloodOxygen.toString]
                     as? YCReceivedDeviceReportInfo,
                 //                    let device = response.device,
@@ -89,7 +89,7 @@ extension YcProductPlugin {
             eventSink?([NativeEventType.deviceRealBloodOxygen: bloodOxygen])
         }
         
-        // 温度
+        // Temperature
         else if let response = info[YCReceivedRealTimeDataType.comprehensiveData.toString] as? YCReceivedDeviceReportInfo,
                 let info = response.data as? YCReceivedComprehensiveDataModeInfo  {
             
@@ -111,7 +111,7 @@ extension YcProductPlugin {
             eventSink?([NativeEventType.deviceRealTemperature: temperature])
         }
 
-        // 压力
+        // Stress
         else if let response = info[YCReceivedRealTimeDataType.bodyIndexData.toString] as? YCReceivedDeviceReportInfo,
                 let info = response.data as? YCReceivedBodyIndexInfo,
                 let pressure: Double? = info.pressureIndex,
@@ -121,7 +121,7 @@ extension YcProductPlugin {
            
         }
         
-        // 实时步数
+        // Real-time steps
         else if let response = notification.userInfo as? [String: Any],
                 let info = response[YCReceivedRealTimeDataType.step.toString] as?
                     YCReceivedDeviceReportInfo,
@@ -143,7 +143,7 @@ extension YcProductPlugin {
             )
         }
         
-        /// 实时运动状态
+        /// Real-time sport state
         else if let response =
                     info[YCReceivedRealTimeDataType.realTimeMonitoringMode.toString] as?
                     YCReceivedDeviceReportInfo,
@@ -186,25 +186,25 @@ extension YcProductPlugin {
             )
         }
         
-        // 实时PPG
+        // Real-time PPG
         else if let response =
                     info[YCReceivedRealTimeDataType.ppg.toString] as?
                     YCReceivedDeviceReportInfo,
                 //              let device = response.device,
                 let ppgData = response.data as? [Int32] {
             
-            //            print("++== ecg的数据: \(ppgData)")
+            //            print("++== ECG data: \(ppgData)")
             eventSink?([NativeEventType.deviceRealPPGData: ppgData])
         }
         
-        // 实时ECG
+        // Real-time ECG
         else if let response =
                     info[YCReceivedRealTimeDataType.ecg.toString] as?
                     YCReceivedDeviceReportInfo,
                 //              let device = response.device,
                 let ecgDatas = response.data as? [Int32] {
             
-            // 进行滤波操作
+            // Filter the data
             let mvDatas = parseECGdata(ecgDatas)
             
             eventSink?(
@@ -214,16 +214,16 @@ extension YcProductPlugin {
                 ]
             )
         }
-         // 实时ACC
+         // Real-time ACC
         else if let response =
                     info[YCReceivedRealTimeDataType.nAxisSensor.toString] as?
                     YCReceivedDeviceReportInfo,
                 //              let device = response.device,
                 let accDatas = response.data as? [Int32] {
             
-            // 进行滤波操作
+            // Filter the data
             let mvDatas = parseRealACCData(accDatas)
-            // 0 代表三轴 目前只有三轴情况
+            // 0 means three axes; only three axes exist for now
             let data: [String: Any] = ["data" : mvDatas,"type" : 0]
             eventSink?(
                 [
@@ -232,7 +232,7 @@ extension YcProductPlugin {
                 ]
             )
         }
-        // 多通道PPG
+        // Multi-channel PPG
         else if let response =
                     info[YCReceivedRealTimeDataType.multiChannelPPG.toString] as?
                     YCReceivedDeviceReportInfo,
@@ -249,11 +249,11 @@ extension YcProductPlugin {
             eventSink?([NativeEventType.deviceMultiChannelPPGData: data])
         }
     }
-    /// 处理ACC数据
+    /// Process the ACC data
     private func parseRealACCData(_ datas: [Int32]) -> [[String: Float]] {
         var result = [[String: Float]]()
         
-        // 按每3个元素一组解析为(x, y, z)
+        // Parse every 3 elements as one (x, y, z)
         for i in stride(from: 0, to: datas.count, by: 3) {
             guard i + 2 < datas.count else { break }
             
@@ -261,65 +261,65 @@ extension YcProductPlugin {
             let y = Float(datas[i + 1])
             let z = Float(datas[i + 2])
             
-            // 转为字典并添加到结果数组
+            // Convert to a dictionary and add it to the results
             result.append(["x": x, "y": y, "z": z])
         }
         return result
 //    }
-        // 将[Int32]转换为UInt8数组（按字节处理）
+        // Convert [Int32] to a UInt8 array (byte by byte)
 //        let byteData = datas.withUnsafeBytes { Data($0) }.map { $0 }
 //        
-//        // 至少需要包含类型字节
+//        // At least the type byte is needed
 //        guard byteData.count >= 1 else {
-//            return .threeAxes([]) // 数据不足时返回空的三轴数据（可根据需求调整）
+//            return .threeAxes([]) // Too little data: return empty three-axis data (change this if needed)
 //        }
 //        
-//        // 第一个字节：数据类型（00=三轴，01=六轴，02=九轴）
+//        // First byte: the data type (00 = three axes, 01 = six axes, 02 = nine axes)
 //        let dataType = byteData[0]
 //        
-//        // 根据数据类型确定每个样本包含的轴数
+//        // The data type gives the number of axes in each sample
 //        let axesCount: Int
 //        switch dataType {
 //        case 0x00:
-//            axesCount = 3  // 三轴：每个样本3个轴值
+//            axesCount = 3  // Three axes: 3 values per sample
 //        case 0x01:
-//            axesCount = 6  // 六轴：每个样本6个轴值
+//            axesCount = 6  // Six axes: 6 values per sample
 //        case 0x02:
-//            axesCount = 9  // 九轴：每个样本9个轴值
+//            axesCount = 9  // Nine axes: 9 values per sample
 //        default:
-//            return .threeAxes([]) // 未知类型返回空数据
+//            return .threeAxes([]) // Unknown type: return empty data
 //        }
 //        
-//        // 计算每个样本的总字节数（每个轴2字节）
+//        // Bytes in each sample (2 per axis)
 //        let bytesPerSample = axesCount * 2
-//        var offset = 1  // 从第二个字节开始是样本数据
-//        var rawValues = [Float]()  // 存储解析出的所有轴值
+//        var offset = 1  // The samples start at the second byte
+//        var rawValues = [Float]()  // Holds all the axis values
 //        
-//        // 循环解析所有完整的样本
+//        // Parse every complete sample
 //        while offset + bytesPerSample <= byteData.count {
-//            // 解析当前样本的所有轴值
+//            // Parse all the axis values of this sample
 //            for _ in 0..<axesCount {
-//                // 每个轴值由2字节组成（低字节在前）
+//                // Each axis value has 2 bytes (low byte first)
 //                let lowByte = byteData[offset]
 //                let highByte = byteData[offset + 1]
 //                
-//                // 组合为16位有符号整数
+//                // Combine them into a signed 16-bit integer
 //                let uint16Value = UInt16(highByte) << 8 | UInt16(lowByte)
 //                let int16Value = Int16(bitPattern: uint16Value)
 //                
-//                // 转换为Float并添加到原始值数组
+//                // Convert to Float and add it to the raw values
 //                rawValues.append(Float(int16Value))
 //                
-//                // 移动到下一个轴值的起始位置
+//                // Move to the start of the next axis value
 //                offset += 2
 //            }
 //        }
 //        
-//        // 根据轴数分组为对应的元组数组
+//        // Group the values into tuples by the number of axes
 //        switch axesCount {
 //        case 3:
 //            var result = [(x: Float, y: Float, z: Float)]()
-//            // 每3个值组成一个三轴元组
+//            // Every 3 values make one three-axis tuple
 //            for i in stride(from: 0, to: rawValues.count, by: 3) {
 //                guard i + 2 < rawValues.count else { break }
 //                result.append((
@@ -332,7 +332,7 @@ extension YcProductPlugin {
 //            
 //        case 6:
 //            var result = [(x: Float, y: Float, z: Float, a: Float, b: Float, c: Float)]()
-//            // 每6个值组成一个六轴元组
+//            // Every 6 values make one six-axis tuple
 //            for i in stride(from: 0, to: rawValues.count, by: 6) {
 //                guard i + 5 < rawValues.count else { break }
 //                result.append((
@@ -348,7 +348,7 @@ extension YcProductPlugin {
 //            
 //        case 9:
 //            var result = [(x: Float, y: Float, z: Float, a: Float, b: Float, c: Float, d: Float, e: Float, f: Float)]()
-//            // 每9个值组成一个九轴元组
+//            // Every 9 values make one nine-axis tuple
 //            for i in stride(from: 0, to: rawValues.count, by: 9) {
 //                guard i + 8 < rawValues.count else { break }
 //                result.append((
@@ -371,7 +371,7 @@ extension YcProductPlugin {
         
     }
     
-    /// 解析ECG数据
+    /// Parse the ECG data
     /// - Parameter datas: <#datas description#>
     private func parseECGdata(_ datas: [Int32]) -> [Float] {
         
@@ -386,7 +386,7 @@ extension YcProductPlugin {
                 let tmpEcgData =
                 (ecgValue + previousData + previousPreviousData) / 3.0
                 
-                // 转换为 mv => / 40 / 1000
+                // Convert to mv => / 40 / 1000
                 let realValue = tmpEcgData / 40.0 / 1000.0
                 
                 //                if realValue >= 500 {

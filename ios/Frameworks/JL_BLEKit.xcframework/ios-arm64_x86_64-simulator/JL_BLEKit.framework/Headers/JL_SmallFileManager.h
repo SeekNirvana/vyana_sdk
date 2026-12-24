@@ -2,7 +2,7 @@
 //  JL_SmallFileManager.h
 //  JL_BLEKit
 //
-//  Created by 杰理科技 on 2021/12/13.
+//  Created by JieLi Technology on 2021/12/13.
 //  Copyright © 2021 www.zh-jieli.com. All rights reserved.
 //
 
@@ -15,13 +15,13 @@
 NS_ASSUME_NONNULL_BEGIN
 
 typedef NS_ENUM(UInt8, JL_SmallFileOperate) {
-    JL_SmallFileOperateFail        = 0x00, //失败
-    JL_SmallFileOperateDoing       = 0x01, //操作中
-    JL_SmallFileOperateSuceess     = 0x02, //成功
-    JL_SmallFileOperateUnknown     = 0x03, //未知
-    JL_SmallFileOperateExcess      = 0x04, //超量
-    JL_SmallFileOperateCrcError    = 0x05, //CRC错误
-    JL_SmallFileOperateTimeout     = 0x06, //超时
+    JL_SmallFileOperateFail        = 0x00, // Failure
+    JL_SmallFileOperateDoing       = 0x01, // Operation in progress
+    JL_SmallFileOperateSuceess     = 0x02, // Success
+    JL_SmallFileOperateUnknown     = 0x03, // Unknown
+    JL_SmallFileOperateExcess      = 0x04, // Limit exceeded
+    JL_SmallFileOperateCrcError    = 0x05, // CRC error
+    JL_SmallFileOperateTimeout     = 0x06, // Timeout
 };
 typedef void(^JL_SMALLFILE_DEL)(JL_SmallFileOperate status);
 typedef void(^JL_SMALLFILE_READ)(JL_SmallFileOperate status,
@@ -35,39 +35,39 @@ typedef void(^JL_SMALLFILE_RT)(uint8_t flag, uint16_t fileID,NSData* __nullable 
 
 @interface JL_SmallFileManager : JL_FunctionBaseManager
 
-#pragma mark - 查询文件
+#pragma mark - Query files
 
-/// 查询文件
-/// @param type 文件类型
-/// 文件类型除了已有的文件外，还可以扩展类型是Uint8的值
-/// @param result 列表回调
+/// Query a file
+/// @param type file type
+/// Besides the existing file types, the type can be extended with any Uint8 value
+/// @param result list callback
 -(void)cmdSmallFileQueryType:(JL_SmallFileType)type
                       Result:(JL_SMALLFILE_LIST __nullable)result;
 
-#pragma mark - 删除文件
+#pragma mark - Delete file
 
-/// 删除文件
-/// @param file 文件模型：JLModel_SmallFile
-/// @param result 操作回调结果
+/// Delete a file
+/// @param file file model: JLModel_SmallFile
+/// @param result operation result callback
 -(void)cmdSmallFileDelete:(JLModel_SmallFile*)file Result:(JL_SMALLFILE_DEL)result;
 
-#pragma mark - 读取文件
+#pragma mark - Read file
 
-/// 读取文件
-/// @param file 文件模型：JLModel_SmallFile
-/// @param result 回调文件数据以及进度，通过分包式回调。
+/// Read file
+/// @param file file model: JLModel_SmallFile
+/// @param result callback for file data and progress, delivered packet by packet.
 -(void)cmdSmallFileRead:(JLModel_SmallFile*)file
                  Result:(JL_SMALLFILE_READ)result;
 
 -(void)cmdSmallFileReadSync:(JLModel_SmallFile*)file
-                     Result:(JL_SMALLFILE_READ)result;//同步
+                     Result:(JL_SMALLFILE_READ)result;// Sync
 
-#pragma mark - 新增文件
+#pragma mark - Add file
 
-/// 新增文件
-/// @param data 文件数据
-/// @param type 文件类型
-/// @param result 回调的结果，包含分包进度
+/// Add a new file
+/// @param data file data
+/// @param type file type
+/// @param result callback result, including packet progress
 -(void)cmdSmallFileNew:(NSData*)data
                   Type:(JL_SmallFileType)type
                 Result:(JL_SMALLFILE_NEW)result;
@@ -76,12 +76,12 @@ typedef void(^JL_SMALLFILE_RT)(uint8_t flag, uint16_t fileID,NSData* __nullable 
                       Type:(JL_SmallFileType)type
                     Result:(JL_SMALLFILE_NEW)result;
 
-#pragma mark - 更新文件
+#pragma mark - Update file
 
-/// 更新文件
-/// @param file 文件模型：JLModel_SmallFile
-/// @param data 文件数据
-/// @param result 回调进度
+/// Update file
+/// @param file file model: JLModel_SmallFile
+/// @param data file data
+/// @param result progress callback
 -(void)cmdSmallFileUpdate:(JLModel_SmallFile*)file
                      Data:(NSData*)data
                    Result:(JL_SMALLFILE_UPDATE)result;
@@ -90,15 +90,15 @@ typedef void(^JL_SMALLFILE_RT)(uint8_t flag, uint16_t fileID,NSData* __nullable 
                          Data:(NSData*)data
                        Result:(JL_SMALLFILE_UPDATE)result;
 
-#pragma mark - 底层API
+#pragma mark - Low-level API
 
-/// 读取文件，更低等级的API
-/// @param type 文件类型
-/// @param fileId 文件ID
-/// @param offset 偏移值
-/// @param fileSize 数据大小
-/// @param flag 是否为第一包查询
-/// @param result 回调文件结果
+/// Read file, lower-level API
+/// @param type file type
+/// @param fileId file ID
+/// @param offset offset value
+/// @param fileSize data size
+/// @param flag whether it is the first packet query
+/// @param result file result callback
 -(void)cmdSmallFileReadType:(uint8_t)type
                      FileID:(uint16_t)fileId
                      Offset:(uint16_t)offset
@@ -107,13 +107,13 @@ typedef void(^JL_SMALLFILE_RT)(uint8_t flag, uint16_t fileID,NSData* __nullable 
                      Result:(JL_SMALLFILE_RT __nullable)result;
 
 
-/// 插入新文件，更低等级的API
-/// @param type 文件类型
-/// @param offset 偏移值
-/// @param fileSize 数据量大小
-/// @param crc16 crc校验码
-/// @param data 要插入的数据
-/// @param result 回调结果
+/// Insert a new file, lower-level API
+/// @param type file type
+/// @param offset offset value
+/// @param fileSize data size
+/// @param crc16 crc check code
+/// @param data data to insert
+/// @param result Callback result
 -(void)cmdSmallFileNewType:(uint8_t)type
                     Offset:(uint16_t)offset
                   FileSize:(uint16_t)fileSize
@@ -121,14 +121,14 @@ typedef void(^JL_SMALLFILE_RT)(uint8_t flag, uint16_t fileID,NSData* __nullable 
                   FileData:(NSData*)data
                     Result:(JL_SMALLFILE_RT __nullable)result;
 
-/// 更新文件，更低等级的API
-/// @param type 文件类型
-/// @param fileId 文件ID
-/// @param offset 偏移值
-/// @param fileSize 数据包的大小
-/// @param crc16 数据包的crc校验
-/// @param data 数据包
-/// @param result 回调结果
+/// Update file, lower-level API
+/// @param type file type
+/// @param fileId file ID
+/// @param offset offset value
+/// @param fileSize size of the data packet
+/// @param crc16 crc check of the data packet
+/// @param data data packet
+/// @param result Callback result
 -(void)cmdSmallFileUpdateType:(uint8_t)type
                        FileID:(uint16_t)fileId
                        Offset:(uint16_t)offset
@@ -137,10 +137,10 @@ typedef void(^JL_SMALLFILE_RT)(uint8_t flag, uint16_t fileID,NSData* __nullable 
                      FileData:(NSData*)data
                        Result:(JL_SMALLFILE_RT __nullable)result;
 
-/// 小文件删除，更低等级的API
-/// @param type 文件类型
-/// @param fileId 文件id
-/// @param result 回调结果
+/// Delete small file, lower-level API
+/// @param type file type
+/// @param fileId file id
+/// @param result Callback result
 -(void)cmdSmallFileDeleteType:(uint8_t)type
                        FileID:(uint16_t)fileId
                        Result:(JL_SMALLFILE_RT __nullable)result;

@@ -19,7 +19,7 @@ import com.yucheng.ycbtsdk.response.BleScanResponse;
 
 public class YcProductPluginInit {
 
-    // MARK: - 初始化方法
+    // MARK: - Initialization
     public static void initPlugin(Context context, Object arguments, @NonNull MethodChannel.Result result) {
 
         ArrayList<Boolean> list = (ArrayList<Boolean>) arguments;
@@ -28,13 +28,13 @@ public class YcProductPluginInit {
 
         SpeechUtility.createUtility(context, SpeechConstant.APPID + "=eac7ae72");
 
-        // 调用SDK
+        // Call the SDK
         YCBTClient.initClient(context, isReconnectEnable, isLogEnable);
         result.success(null);
     }
 
     /**
-     * 清除队列
+     * Clear the queue
      * @param result
      */
     public static void clearQueue(@NonNull MethodChannel.Result result) {
@@ -43,15 +43,15 @@ public class YcProductPluginInit {
     }
 
 
-    // 设置回连
+    // Set whether to reconnect
     public static void setReconnectEnabled(Object arguments, @NonNull MethodChannel.Result result) {
         Boolean isReconnectEnable = (Boolean)arguments;
-        // 暂时没有实现
+        // Not implemented yet
         Reconnect.getInstance().setReconnect(isReconnectEnable);
         result.success(null);
     }
 
-    //重置配对过程
+    // Reset pairing
     public static void resetBond(Object arguments, @NonNull MethodChannel.Result result) {
         YCBTClient.resetBond();
         result.success(null);

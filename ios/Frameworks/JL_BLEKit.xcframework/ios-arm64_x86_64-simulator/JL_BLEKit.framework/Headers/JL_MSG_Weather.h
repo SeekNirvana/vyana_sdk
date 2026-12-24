@@ -12,127 +12,127 @@ NS_ASSUME_NONNULL_BEGIN
 
  
 typedef NS_ENUM(UInt8, JLWeatherType) {
-    ///晴
+    /// Sunny
     JLWeatherTypeSunny = 0x00,
-    ///少云
+    /// Few clouds
     JLWeatherTypeCloudLess,
-    ///晴间多云
+    /// Partly cloudy
     JLWeatherTypePartlyCloudy,
-    ///多云
+    /// Cloudy
     JLWeatherTypeCloudiness,
-    ///阴
+    /// Overcast
     JLWeatherTypeOvercastSky,
-    ///有风/和风/清风/微风
+    /// Windy/moderate breeze/fresh breeze/gentle breeze
     JLWeatherTypeBreeze,
-    ///平静
+    /// Calm
     JLWeatherTypeCalmWind,
-    ///大风/强风/劲风/疾风
+    /// Strong wind/strong breeze/near gale/fresh gale
     JLWeatherTypeHighWind,
-    ///飓风/狂爆风
+    /// Hurricane/violent storm
     JLWeatherTypeHurricane,
-    ///热带风暴/风暴
+    /// Tropical storm/storm
     JLWeatherTypeTropicalStorm,
-    ///霾/中度霾/重度霾/严重霾
+    /// Haze/moderate haze/heavy haze/severe haze
     JLWeatherTypeHaze,
-    ///阵雨
+    /// Showers
     JLWeatherTypeShower,
-    ///雷阵雨
+    /// Thunder showers
     JLWeatherTypeThunderShower,
-    ///雷阵雨并伴有冰雹
+    /// Thunder showers with hail
     JLWeatherTypeHallThunderShower,
-    ///雨/小雨/毛毛雨/细雨/小雨-中雨
+    /// Rain/light rain/drizzle/fine rain/light to moderate rain
     JLWeatherTypeLightRain,
-    ///中雨/中雨-大雨
+    /// Moderate rain/moderate to heavy rain
     JLWeatherTypeModerateRain,
-    ///大雨/大雨-暴雨
+    /// Heavy rain/heavy rain to rainstorm
     JLWeatherTypeHeavyRain,
-    ///暴雨/暴雨-大暴雨
+    /// Rainstorm/rainstorm to heavy rainstorm
     JLWeatherTypeDownpour,
-    ///大暴雨/大暴雨-特大暴雨
+    /// Heavy rainstorm/heavy to extraordinary rainstorm
     JLWeatherTypeExtraordinaryRainstorm,
-    ///特大暴雨
+    /// Extraordinary rainstorm
     JLWeatherTypeHeavyDownpour,
-    ///强阵雨
+    /// Heavy showers
     JLWeatherTypeStrongRainShower,
-    ///强雷阵雨
+    /// Severe thunder showers
     JLWeatherTypeStrongThunderShower,
-    ///极端降雨
+    /// Extreme rainfall
     JLWeatherTypeExtremeRainfall,
-    ///雨夹雪/阵雨夹雪/冻雨/雨雪天气
+    /// Sleet/shower sleet/freezing rain/rain and snow
     JLWeatherTypeRainySnowy,
-    ///雪
+    /// Snow
     JLWeatherTypeSnowy,
-    ///阵雪
+    /// Snow showers
     JLWeatherTypeSnowShower,
-    ///小雪/小雪-中雪
+    /// Light snow/light to moderate snow
     JLWeatherTypeLightSnow,
-    ///中雪/中雪-大雪
+    /// Moderate snow/moderate to heavy snow
     JLWeatherTypeModerateSnow,
-    ///大雪/大雪-暴雪
+    /// Heavy snow/heavy snow to snowstorm
     JLWeatherTypeHeavySnow,
-    ///暴雪
+    /// Snowstorm
     JLWeatherTypeSnowstorm,
-    ///浮尘
+    /// Floating dust
     JLWeatherTypeDust,
-    ///扬沙
+    /// Blowing sand
     JLWeatherTypeblowingSand,
-    ///沙尘暴
+    /// Sandstorm
     JLWeatherTypedustStorm,
-    ///强沙尘暴
+    /// Severe sandstorm
     JLWeatherTypeSevereSandstorm,
-    ///龙卷风
+    /// Tornado
     JLWeatherTypeTornado,
-    ///雾/轻雾/浓雾/强浓雾/特强浓雾
+    /// Fog/mist/dense fog/very dense fog/extremely dense fog
     JLWeatherTypeFog,
-    ///未知
+    /// Unknown
     JLWeatherTypeUnknow,
-    ///冷
+    /// Cold
     JLWeatherTypeCold,
-    ///未知2
+    /// Unknown 2
     JLWeatherTypeUnknown1,
     
 };
 
 typedef NS_ENUM(UInt8, JLWindDirectionType) {
-    ///无风向
+    /// No wind direction
     JLWindDirectionTypeNone = 0x00,
-    ///东
+    /// East
     JLWindDirectionTypeEast,
-    ///南
+    /// South
     JLWindDirectionTypeSouth,
-    ///西
+    /// West
     JLWindDirectionTypeWest,
-    ///北
+    /// North
     JLWindDirectionTypeNorth,
-    ///东南
+    /// Southeast
     JLWindDirectionTypeEastSouth,
-    ///东北
+    /// Northeast
     JLWindDirectionTypeEastNorth,
-    ///西北
+    /// Northwest
     JLWindDirectionTypeWestNorth,
-    ///西南
+    /// Southwest
     JLWindDirectionTypeWestSouth,
-    ///旋转不定
+    /// Variable
     JLWindDirectionTypeUnknow
 };
 
 @interface JL_MSG_Weather : NSObject
 
-/// 省份
+/// Province
 @property(nonatomic,strong)NSString *province;
-///城市
+/// City
 @property(nonatomic,strong)NSString *city;
-///天气编码
+/// Weather code
 @property(nonatomic,assign)JLWeatherType code;
-///温度
+/// Temperature
 @property(nonatomic,assign)NSInteger temperature;
-///湿度
+/// Humidity
 @property(nonatomic,assign)NSInteger humidity;
-///风向编码
+/// Wind direction code
 @property(nonatomic,assign)JLWindDirectionType direction;
-///风力
+/// Wind force
 @property(nonatomic,assign)NSInteger wind;
-/// 时间
+/// Time
 @property(nonatomic,strong)NSDate *date;
 
 

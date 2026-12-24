@@ -12,53 +12,53 @@
 NS_ASSUME_NONNULL_BEGIN
 @class JLOpusDecoder;
 
-/// Opus 解码代理
+/// Opus decoding delegate
 @protocol JLOpusDecoderDelegate <NSObject>
 
-/// Opus 数据解码
+/// Opus data decoding
 /// - Parameters:
-///   - decoder: 解码器
-///   - data: pcm 数据
-///   - error: 错误信息
+///   - decoder: the decoder
+///   - data: pcm data
+///   - error: error information
 -(void)opusDecoder:(JLOpusDecoder *)decoder Data:(NSData* _Nullable)data error:(NSError* _Nullable)error;
 
 @end
 
 typedef void(^JLOpusDecoderConvertBlock)(NSString *_Nullable pcmPath,NSError *_Nullable error);
 
-/// Opus 解码
+/// Opus decoding
 @interface JLOpusDecoder : NSObject
 
-/// 数据格式参数
+/// Data format parameters
 @property (nonatomic, strong) JLOpusFormat *opusFormat;
 
-/// 代理委托
+/// Delegate
 @property(nonatomic, weak) id<JLOpusDecoderDelegate> delegate;
 
 - (instancetype)init NS_UNAVAILABLE;
 
-/// 初始化
+/// Initialize
 /// - Parameters:
-///   - format: 解码格式
-///   - delegate: 代理
+///   - format: decoding format
+///   - delegate: the delegate
 - (instancetype)initDecoder:(JLOpusFormat *)format delegate:(id<JLOpusDecoderDelegate>)delegate;
 
-/// 重置解码格式
-/// - Parameter format: 解码格式
+/// Reset the decoding format
+/// - Parameter format: decoding format
 -(void)resetOpusFramet:(JLOpusFormat *)format;
 
-/// 输入 Opus 数据
-/// - Parameter data: Opus 数据
+/// Input Opus data
+/// - Parameter data: Opus data
 -(void)opusDecoderInputData:(NSData *)data;
 
-/// 解码文件
+/// Decode a file
 /// - Parameters:
-///   - input: opus 文件
-///   - outPut: 输出路径
-///   - result: 结果回调
+///   - input: opus file
+///   - outPut: output path
+///   - result: result callback
 -(void)opusDecodeFile:(NSString *)input outPut:(NSString *_Nullable)outPut Resoult:(JLOpusDecoderConvertBlock _Nullable)result;
 
-/// 释放
+/// Release
 -(void)opusOnRelease;
 
 @end

@@ -3,7 +3,7 @@
 //  JMAirKissDemo
 //
 //  Created by DFung on 2016/12/9.
-//  Copyright © 2016年 com.DFung. All rights reserved.
+//  Copyright © 2016 com.DFung. All rights reserved.
 //
 
 #import <UIKit/UIKit.h>

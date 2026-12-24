@@ -9,11 +9,11 @@ import UIKit
 import Flutter
 import YCProductSDK
 
-// MARK: - 设置
+// MARK: - Settings
 extension YcProductPlugin {
     
     
-    /// 设置时间
+    /// Set the time
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -27,7 +27,7 @@ extension YcProductPlugin {
         }
     }
     
-    /// 设置运动步数目标
+    /// Set the step goal
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -48,7 +48,7 @@ extension YcProductPlugin {
         }
     }
     
-    /// 设置睡眠目标
+    /// Set the sleep goal
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -71,7 +71,7 @@ extension YcProductPlugin {
         }
     }
     
-    /// 设置用户信息
+    /// Set the user information
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -107,7 +107,7 @@ extension YcProductPlugin {
         }
     }
     
-    /// 设置肤色
+    /// Set the skin color
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -128,7 +128,7 @@ extension YcProductPlugin {
         }
     }
     
-    /// 设置单位
+    /// Set the units
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -176,7 +176,7 @@ extension YcProductPlugin {
             }
     }
     
-    /// 设置防丢
+    /// Set the anti-loss reminder
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -196,7 +196,7 @@ extension YcProductPlugin {
         }
     }
     
-    /// 设置勿扰
+    /// Set do not disturb
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -233,7 +233,7 @@ extension YcProductPlugin {
         
     }
     
-    /// 设置语言
+    /// Set the language
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -254,7 +254,7 @@ extension YcProductPlugin {
         }
     }
     
-    /// 久坐提醒
+    /// Sedentary reminder
     public func setDeviceSedentary(_ arguments: Any?, result: @escaping FlutterResult) {
         
         guard let list = arguments as? [Int],
@@ -310,7 +310,7 @@ extension YcProductPlugin {
         }
     }
     
-    /// 左右手佩戴设置
+    /// Set the hand it is worn on
     public func setDeviceWearingPosition(_ arguments: Any?, result: @escaping FlutterResult) {
         
         guard let position = arguments as? Int,
@@ -330,7 +330,7 @@ extension YcProductPlugin {
         }
     }
     
-    /// 设置手机系统
+    /// Set the phone's system
     public func setPhoneSystemInfo(_ arguments: Any?, result: @escaping FlutterResult) {
         
         YCProduct.setPhoneSystemInfo() { state, response in
@@ -343,7 +343,7 @@ extension YcProductPlugin {
     }
     
     
-    /// 抬腕亮屏
+    /// Raise the wrist to wake the screen
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -365,7 +365,7 @@ extension YcProductPlugin {
     }
     
     
-    /// 亮度设置
+    /// Brightness setting
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -390,7 +390,7 @@ extension YcProductPlugin {
         }
     }
     
-    /// 健康监测
+    /// Health monitoring
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -417,7 +417,7 @@ extension YcProductPlugin {
         }
     }
     
-    /// 温度监测
+    /// Temperature monitoring
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -444,7 +444,7 @@ extension YcProductPlugin {
         }
     }
     
-    /// 心率报警
+    /// Heart rate alarm
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -475,7 +475,7 @@ extension YcProductPlugin {
         }
     }
     
-    /// 血压报警
+    /// Blood pressure alarm
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -510,7 +510,7 @@ extension YcProductPlugin {
         }
     }
     
-    /// 血氧报警
+    /// Blood oxygen alarm
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -537,7 +537,7 @@ extension YcProductPlugin {
         }
     }
     
-    /// 呼吸率报警
+    /// Respiratory rate alarm
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -568,7 +568,7 @@ extension YcProductPlugin {
         }
     }
     
-    /// 温度报警
+    /// Temperature alarm
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -608,7 +608,7 @@ extension YcProductPlugin {
     }
     
     
-    /// 获取主题
+    /// Get the theme
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -636,7 +636,7 @@ extension YcProductPlugin {
         }
     }
     
-    /// 设置主题
+    /// Set the theme
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -658,7 +658,7 @@ extension YcProductPlugin {
         }
     }
     
-    /// 设置睡眠提醒时间
+    /// Set the time of the sleep reminder
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -703,7 +703,7 @@ extension YcProductPlugin {
     }
     
     
-    /// 设置消息推送
+    /// Set message push
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -832,7 +832,7 @@ extension YcProductPlugin {
     
     
     
-    /// 设置定时任务(喝水等)
+    /// Set a timed task (drinking water and so on)
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -893,7 +893,7 @@ extension YcProductPlugin {
         
     }
     
-    /// 恢复出厂设置
+    /// Restore the factory settings
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -906,7 +906,7 @@ extension YcProductPlugin {
         }
     }
 
-    /// 查询闹钟
+    /// Query the alarms
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -936,7 +936,7 @@ extension YcProductPlugin {
         }
     }
 
-    /// 添加闹钟
+    /// Add an alarm
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -982,7 +982,7 @@ extension YcProductPlugin {
         }
     }
 
-    /// 修改闹钟
+    /// Change an alarm
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -1014,9 +1014,9 @@ extension YcProductPlugin {
 //        guard let repeatValue = UInt8(weekRepeat, radix: 2) else { }
         
 //        if let repeatValue = Int(weekRepeat, radix: 2) {
-//            print("二进制 \(weekRepeat) 转换成十进制是: \(repeatValue)")
+//            print("Binary \(weekRepeat) as decimal: \(repeatValue)")
 //        } else {
-//            print("转换失败")
+//            print("Conversion failed")
 //        }
         
         var values = Set<YCDeviceWeekRepeat>()

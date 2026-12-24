@@ -2,7 +2,7 @@
 //  JLModel_ANC.h
 //  JL_BLEKit
 //
-//  Created by 杰理科技 on 2021/10/15.
+//  Created by JieLi Technology on 2021/10/15.
 //  Copyright © 2021 www.zh-jieli.com. All rights reserved.
 //
 
@@ -11,36 +11,36 @@
 NS_ASSUME_NONNULL_BEGIN
 
 typedef NS_ENUM(UInt8,JL_AncMode) {
-    JL_AncMode_Normal               = 0,    //普通模式
-    JL_AncMode_NoiseReduction       = 1,    //降噪模式
-    JL_AncMode_Transparent          = 2,    //通透模式
+    JL_AncMode_Normal               = 0,    // Normal mode
+    JL_AncMode_NoiseReduction       = 1,    // Noise reduction mode
+    JL_AncMode_Transparent          = 2,    // Transparency mode
 };
 
 @interface JLModel_ANC : NSObject
-@property(assign,nonatomic)JL_AncMode       mAncMode;               //耳机降噪模式
-@property(assign,nonatomic) uint16_t        mAncMax_L;              //左耳最大增益
-@property(assign,nonatomic) uint16_t        mAncCurrent_L;          //左耳当前增益
-@property(assign,nonatomic) uint16_t        mAncMax_R;              //右耳最大增益
-@property(assign,nonatomic) uint16_t        mAncCurrent_R;          //右耳当前增益
+@property(assign,nonatomic)JL_AncMode       mAncMode;               // Earphone noise reduction mode
+@property(assign,nonatomic) uint16_t        mAncMax_L;              // Left ear maximum gain
+@property(assign,nonatomic) uint16_t        mAncCurrent_L;          // Left ear current gain
+@property(assign,nonatomic) uint16_t        mAncMax_R;              // Right ear maximum gain
+@property(assign,nonatomic) uint16_t        mAncCurrent_R;          // Right ear current gain
 -(NSData*)dataModel;
 @end
 
 
 
-/// 手机名/经典蓝牙地址信息
+/// Phone name / classic Bluetooth address information
 @interface JLTWSAddrNameInfo : NSObject
 
-/// 是否被绑定
+/// Whether it is bound
 @property(nonatomic,assign)uint8_t isBind;
 
-/// 手机蓝牙地址
+/// Phone Bluetooth address
 @property(nonatomic,strong)NSData *phoneEdrAddr;
 
-/// 手机名称
+/// Phone name
 @property(nonatomic,strong)NSString *phoneName;
 
-/// 初始化数据成对象
-/// - Parameter data: 数据内容
+/// Initialize the data into an object
+/// - Parameter data: data content
 +(NSArray<JLTWSAddrNameInfo *>*)dataBeObjc:(NSData *)data;
 
 @end

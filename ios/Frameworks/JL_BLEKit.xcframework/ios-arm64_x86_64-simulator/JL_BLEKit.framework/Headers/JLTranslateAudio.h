@@ -11,41 +11,41 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-/// 音频类型
+/// Audio type
 typedef NS_ENUM(NSUInteger, JLTranslateAudioSourceType) {
-    /// 音频文件
+    /// Audio file
     JLTranslateAudioTypeFile = 0,
-    /// 设备麦克风
+    /// Device microphone
     JLTranslateAudioTypeDeviceMic = 1,
-    /// 手机麦克风
+    /// Phone microphone
     JLTranslateAudioTypePhoneMic = 2,
-    /// eSCO上行
+    /// eSCO uplink
     JLTranslateAudioTypeESCOUp = 3,
-    /// eSCO下行
+    /// eSCO downlink
     JLTranslateAudioTypeESCODown = 4,
     /// A2DP
     JLTranslateAudioTypeA2DP = 5
 };
 
-/// 翻译音频
+/// Translation audio
 @interface JLTranslateAudio : NSObject <NSCopying>
 
-/// 来源类型
+/// Source type
 @property (assign, nonatomic) JLTranslateAudioSourceType sourceType;
 
-/// 音频数据类型
+/// Audio data type
 @property (assign, nonatomic) JL_SpeakDataType audioType;
 
-/// 包计数,倒序，0 为结束包
+/// Packet count, in descending order, 0 is the end packet
 @property (assign, nonatomic) int count;
 
-/// 音频数据的CRC
+/// CRC of the audio data
 @property (assign, nonatomic) uint16_t crc;
 
-/// 数据长度
+/// Data length
 @property (assign, nonatomic) int len;
 
-/// 音频数据
+/// Audio data
 @property (strong, nonatomic) NSData *data;
 
 +(JLTranslateAudio *)beObjc:(NSData *)data;

@@ -9,11 +9,11 @@ import UIKit
 import Flutter
 import YCProductSDK
 
-// MARK: - 数据
+// MARK: - Data
 extension YcProductPlugin {
     
     
-    /// 查询基本信息
+    /// Query the basic information
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -68,7 +68,7 @@ extension YcProductPlugin {
      
     
     
-    /// 查询数据
+    /// Query the data
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -111,7 +111,7 @@ extension YcProductPlugin {
         
     }
     
-    /// 删除数据
+    /// Delete the data
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>

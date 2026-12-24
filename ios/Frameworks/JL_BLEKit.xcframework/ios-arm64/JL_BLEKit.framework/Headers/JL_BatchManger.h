@@ -2,7 +2,7 @@
 //  JL_BatchManger.h
 //  JL_BLEKit
 //
-//  Created by 李放 on 2021/12/21.
+//  Created by Li Fang on 2021/12/21.
 //  Copyright © 2021 www.zh-jieli.com. All rights reserved.
 //
 
@@ -14,29 +14,29 @@
 NS_ASSUME_NONNULL_BEGIN
 
 typedef NS_ENUM(UInt8, JL_BatchType) {
-    ///开始
+    /// Start
     BatchType_Begin =  0x00,
-    ///结束
+    /// End
     BatchType_Finish = 0x80,
-    ///取消
+    /// Cancel
     BatchType_Cancel = 0x81,
 };
 
 typedef NS_ENUM(NSUInteger, JL_BatchOptionType) {
-    /// 格式化操作
+    /// Format operation
     BatchOption_Format = 0x00,
-    ///  未知操作
+    ///  Unknown operation
     BatchOption_unKnow = 0xFF,
 };
 
 @interface JL_BatchManger : JL_FunctionBaseManager
 
-#pragma mark ---> 批操作命令
+#pragma mark ---> Batch operation command
 typedef void(^JL_BATCH_BK)(uint8_t flag);
 /**
- @param type      0x00:开始 0x80:结束 0x81:结束
- @param array    @[@(JL_BatchOptionType)]，0x00代表格式化操作。
- @param result  操作回调 0x00:成功 0x01:失败
+ @param type      0x00: start 0x80: end 0x81: end
+ @param array    @[@(JL_BatchOptionType)], 0x00 means the format operation.
+ @param result  operation callback 0x00: success 0x01: failure
  */
 -(void)cmdBatchType:(JL_BatchType)type
          Operations:(NSArray<NSNumber *>*)array

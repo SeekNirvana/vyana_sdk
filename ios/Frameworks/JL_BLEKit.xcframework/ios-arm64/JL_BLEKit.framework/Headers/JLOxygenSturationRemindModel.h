@@ -10,19 +10,19 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-/// 血氧检测控制
+/// Blood oxygen detection control
 @interface JLOxygenSturationRemindModel : JLwSettingModel
-///开关
+/// Switch
 @property(nonatomic,assign)BOOL status;
-/// 测量模式
+/// Measurement mode
 @property(nonatomic,assign)WatchOxygenMsmType rType;
 
 
 -(instancetype)initWithData:(NSData *)data;
 
-/// 创建一个新的传感器设置对象
-/// @param type 测量类型
-/// @param status 开闭状态
+/// Create a new sensor settings object
+/// @param type Measurement type
+/// @param status on/off state
 - (instancetype)initWithModel:(WatchOxygenMsmType)type Status:(BOOL)status;
 @end
 

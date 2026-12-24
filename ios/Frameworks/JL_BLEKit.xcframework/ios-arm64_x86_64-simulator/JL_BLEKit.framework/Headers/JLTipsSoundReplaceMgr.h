@@ -13,34 +13,34 @@ NS_ASSUME_NONNULL_BEGIN
 
 typedef void(^JLTipsVoiceBlock)(JL_CMDStatus,NSData *_Nullable info);
 
-/// 提示音替换
+/// Prompt tone replacement
 @interface JLTipsSoundReplaceMgr : NSObject
 
-/// 单例
+/// Singleton
 +(instancetype)share;
 
-/// 是否处于替换中
+/// Whether replacement is in progress
 -(BOOL)isReplacing;
 
-/// 是否支持提示音替换查询
+/// Whether the prompt tone replacement query is supported
 /// - Parameters:
-///   - manager: 设备
-///   - result: 回调结果
+///   - manager: device
+///   - result: callback result
 -(void)isSupportTipsVoiceReplace:(JL_ManagerM *)manager result:(JLConfigTwsRsp)result;
 
-/// 获取设备端提示音的信息
+/// Get information about the prompt tones on the device
 /// - Parameters:
-///   - manager: 设备
-///   - result: 回调
+///   - manager: device
+///   - result: callback
 -(void)voicesReplaceGetVoiceInfo:(JL_ManagerM *)manager Result:(JLTipsVoiceBlock)result;
 
-/// 推送提示音数据到设备
+/// Push prompt tone data to the device
 /// - Parameters:
-///   - mgr: 设备
-///   - devhandle: 设备句柄，当前句柄需要通过获取设备存储信息获得，可参考 JLModel_Device 类的 cardInfo 属性，当设备不作要求时，此值填 0xffffffff
-///   - path: 提示音本地存放路径
-///   - isReborn: 完成后是否重启设备
-///   - result: 回调结果
+///   - mgr: device
+///   - devhandle: device handle, the current handle must be obtained from the device storage information, see the cardInfo property of the JLModel_Device class; when the device has no requirement, set this value to 0xffffffff
+///   - path: local storage path of the prompt tone
+///   - isReborn: whether to restart the device when done
+///   - result: callback result
 -(void)voicesReplacePushDataRequest:(JL_ManagerM *)mgr DevHandle:(NSData *)devhandle TonePath:(NSString *)path IsReborn:(BOOL)isReborn Result:(JL_BIGFILE_RT __nullable)result;
 
 @end

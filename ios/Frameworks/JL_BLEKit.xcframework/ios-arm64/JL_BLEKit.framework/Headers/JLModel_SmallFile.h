@@ -2,7 +2,7 @@
 //  JLModel_SmallFile.h
 //  JL_BLEKit
 //
-//  Created by 杰理科技 on 2021/10/14.
+//  Created by JieLi Technology on 2021/10/14.
 //  Copyright © 2021 www.zh-jieli.com. All rights reserved.
 //
 
@@ -10,16 +10,16 @@
 
 NS_ASSUME_NONNULL_BEGIN
 typedef NS_ENUM(UInt8, JL_SmallFileType) {
-    JL_SmallFileTypeContacts        = 0x01, //联系人
-    JL_SmallFileTypeMotionRecord    = 0x02, //运动记录
-    JL_SmallFileTypeHeartRate       = 0x03, //心率数据
-    JL_SmallFileTypeSpoData         = 0x04, //血氧数据
-    JL_SmallFileTypeSleepData       = 0x05, //睡眠数据
-    JL_SmallFileTypeMassage         = 0x06, //消息数据
-    JL_SmallFileTypeWeather         = 0x07, //天气数据
-    JL_SmallFileTypeCallLog         = 0x08, //通话记录
-    JL_SmallFileTypeStepCount       = 0x09, //步数数据
-    JL_SmallFileTypeWeight          = 0xFF, //体重数据
+    JL_SmallFileTypeContacts        = 0x01, // Contacts
+    JL_SmallFileTypeMotionRecord    = 0x02, // Sport records
+    JL_SmallFileTypeHeartRate       = 0x03, // Heart rate data
+    JL_SmallFileTypeSpoData         = 0x04, // Blood oxygen data
+    JL_SmallFileTypeSleepData       = 0x05, // Sleep data
+    JL_SmallFileTypeMassage         = 0x06, // Message data
+    JL_SmallFileTypeWeather         = 0x07, // Weather data
+    JL_SmallFileTypeCallLog         = 0x08, // Call log
+    JL_SmallFileTypeStepCount       = 0x09, // Step count data
+    JL_SmallFileTypeWeight          = 0xFF, // Weight data
 };
 
 @interface JLModel_SmallFile : NSObject

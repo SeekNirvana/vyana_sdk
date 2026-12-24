@@ -10,11 +10,11 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-/// 手表蓝牙断开提醒设置
+/// Watch Bluetooth disconnection reminder settings
 @interface JLDisconnectRemindModel : JLwSettingModel
-//开关
+// Switch
 @property(nonatomic,assign)BOOL status;
-/// 提醒模式
+/// Reminder mode
 @property(nonatomic,assign)WatchRemindType rType;
 
 -(instancetype)initWithData:(NSData *)data;

@@ -15,43 +15,43 @@ import JL_BLEKit
 import ZIPFoundation
 
 /**
- OTA的几个信息
-    1. 状态变化： 准备、升级中、升级完成、结束、出错
-                        进度条，出错信息
-    2. 杰理不同点
+ What an OTA reports
+    1. State changes: ready, upgrading, upgraded, ended, error
+                        Progress and error information
+    2. How JieLi differs
         
  
  */
 
-/// 升级文件
+/// Upgrade file
 private var upgradeFilePath: String = ""
 
 // MARK: - NRF
 
-/// NRF升级控制
+/// Controls the NRF upgrade
 private var dfuController: DFUServiceController?
 
 // MARK: - RTK
 
-/// RTK的升级管理器
+/// Manages the RTK upgrade
 private var rtkDFUUpgrade: RTKDFUUpgrade?
 
-/// RTL升级的固件镜像
+/// Firmware images for the RTK upgrade
 private var rtkImages: [RTKOTAUpgradeBin]?
 
 
 // MARK: - JL
 
-/// 重复扫描次数
+/// Number of repeated scans
 private let REPEAT_SCAN_JL_FORCE_OTA_COUNT = 5
 
-/// 重复扫描次数
+/// Number of repeated scans
 private var repeatScanJLCount: Int = 0
 
-/// 回连地址
+/// Address to reconnect to
 private var reconnectJLMacAddress: String = ""
 
-/// 设备列表
+/// Device list
 private var jlForceOtaDevices = [CBPeripheral]()
 
  
@@ -65,7 +65,7 @@ extension YcProductPlugin {
         result: @escaping FlutterResult
     ) {
         
-        // 获取参数
+        // Read the arguments
         guard let list = arguments as? [Any],
         let mcuValue = list.first as? Int,
         let mcu = YCDeviceMCUType(rawValue: UInt8(mcuValue)),
@@ -80,7 +80,7 @@ extension YcProductPlugin {
             return
         }
         
-        // 匹配升级固件
+        // Find the matching upgrade firmware
         switch mcu {
         case .rtk8762c, .rtk8762d:
             
@@ -107,13 +107,13 @@ extension YcProductPlugin {
     
 }
 
-// MARK: - 杰理OTA
+// MARK: - JieLi OTA
 extension YcProductPlugin {
     
-    /// 固件升级
+    /// Firmware upgrade
     /// - Parameters:
-    ///   - filePath: 文件
-    ///   - device: 设备
+    ///   - filePath: the file
+    ///   - device: the device
     func startJLFirmwareUpgrade(_ filePath: String,
                                 device: CBPeripheral) {
         
@@ -131,7 +131,7 @@ extension YcProductPlugin {
 //            return
 //        }
 //
-//        // 普通杰理手表
+//        // Ordinary JieLi watch
 //        YCProduct.openJLDialFileSystem { [weak self] isSuccess in
 //
 //            self?.jlDeviceOTA(device, filePath: filePath)
@@ -139,7 +139,7 @@ extension YcProductPlugin {
         
     }
     
-    /// 杰理OTA
+    /// JieLi OTA
     /// - Parameters:
     ///   - device: <#device description#>
     ///   - filePath: <#filePath description#>
@@ -233,7 +233,7 @@ extension YcProductPlugin {
         }
     }
     
-    /// 时间到了
+    /// Time is up
     @objc private func scanJLForceOtaDevice() {
         
         repeatScanJLCount += 1
@@ -241,7 +241,7 @@ extension YcProductPlugin {
         if repeatScanJLCount >= REPEAT_SCAN_JL_FORCE_OTA_COUNT {
             
             YCProductLogManager.write(
-                message: "回连次数达到限制，回连失败。"
+                message: "Reconnect limit reached, reconnecting failed."
             )
              
             let info = [
@@ -259,12 +259,12 @@ extension YcProductPlugin {
         }
         
         YCProductLogManager.write(
-            message: "重新搜索需要回连的设备: \(repeatScanJLCount)"
+            message: "Scanning again for the device to reconnect to: \(repeatScanJLCount)"
         )
         
         
-        // 搜索设备
-        jlForceOtaDevices.removeAll() // 清除设备
+        // Scan for devices
+        jlForceOtaDevices.removeAll() // Clear the devices
         YCProduct.scanningDevice(delayTime: 3.0 ) { devices, error in
             
             for device in devices where jlForceOtaDevices.contains(device) == false  {
@@ -275,7 +275,7 @@ extension YcProductPlugin {
             }
         }
         
-        // 搜索结束 准备连接
+        // Scan finished, prepare to connect
         perform(
             #selector(connectJLForceOtaDevice),
             with: nil,
@@ -283,31 +283,31 @@ extension YcProductPlugin {
         )
     }
     
-    /// OTA回连设备
+    /// Reconnect to the device for the OTA
     @objc func reconnectJLDeviceWithMacAddr() {
         
-        // 需要等设备重启
+        // Wait for the device to restart
         usleep(2500_000)
         
         repeatScanJLCount = 0
         
-        YCProductLogManager.write(message: "获取到设备状态，准备回连。\(repeatScanJLCount)")
+        YCProductLogManager.write(message: "Got the device state, ready to reconnect. \(repeatScanJLCount)")
         
         scanJLForceOtaDevice()
     }
     
-    /// 重新设备
+    /// Device again
     @objc private func connectJLForceOtaDevice() {
         
-        YCProductLogManager.write(message: "JLOTA搜索结束，开始查找二次升级设备。")
+        YCProductLogManager.write(message: "JL OTA scan finished, looking for the device for the second upgrade step.")
  
-        // 查找设备
+        // Look for the device
         for device in jlForceOtaDevices {
             
             if device.macAddress.uppercased() == reconnectJLMacAddress.uppercased() {
                 
                 YCProductLogManager.write(
-                    message: "找到设备 开始回连: \(device.name ?? "")"
+                    message: "Device found, reconnecting: \(device.name ?? "")"
                 )
                 
                 YCProduct.connectDevice(device) { [weak self] state, error in
@@ -315,7 +315,7 @@ extension YcProductPlugin {
                     if state == .connected {
                         
                         YCProductLogManager.write(
-                            message: "回连成功 进行固件升级: \(device.name ?? "" )"
+                            message: "Reconnected, upgrading the firmware: \(device.name ?? "" )"
                         )
                          
                         
@@ -327,7 +327,7 @@ extension YcProductPlugin {
                     } else {
                         
                         YCProductLogManager.write(
-                            message: "JL OTA 回连失败: \(device.name ?? ""), \(repeatScanJLCount)"
+                            message: "JL OTA reconnecting failed: \(device.name ?? ""), \(repeatScanJLCount)"
                         )
                         
                         self?.scanJLForceOtaDevice()
@@ -339,23 +339,23 @@ extension YcProductPlugin {
             }
         }
         
-        // 没有找到
+        // Not found
         YCProductLogManager.write(
-            message: "没有搜索到任何设备: \(repeatScanJLCount)"
+            message: "No devices found: \(repeatScanJLCount)"
         )
         
         scanJLForceOtaDevice()
     }
 }
 
-// MARK: - RTK 升级
+// MARK: - RTK upgrade
 extension YcProductPlugin: RTKDFUUpgradeDelegate {
     
     
-    /// 升级RTK
+    /// Upgrade an RTK device
     func startRTKFirmwareUpgrade(_ filePath: String, device: CBPeripheral) {
          
-        // 初始化
+        // Initialize
         #if DEBUG
         RTKLog.setLogLevel(.warning)
         #else
@@ -365,19 +365,19 @@ extension YcProductPlugin: RTKDFUUpgradeDelegate {
         rtkDFUUpgrade = RTKDFUUpgrade(peripheral: device)
         rtkDFUUpgrade?.delegate = self
         
-        // 严格检查版本
+        // Check the version strictly
         rtkDFUUpgrade?.usingStrictImageCheckMechanism = true
         
-        // 电量检查
+        // Check the battery level
         rtkDFUUpgrade?.batteryLevelLimit = RTKDFUBatteryLevel.zero
 
         
-        // 加载文件
+        // Load the file
         guard let zipFile = try? RTKOTAUpgradeBin.imagesExtracted(fromMPPackFilePath: filePath),
            zipFile.count == 1,
               zipFile.last?.icDetermined == false else {
         
-            debugPrint(" === 提示 OA 无法升级 加载文件失败 ")
+            debugPrint(" === OA cannot upgrade, loading the file failed ")
             
             let info = [
                 "code": DeviceUpdateState.failed.rawValue,
@@ -395,21 +395,21 @@ extension YcProductPlugin: RTKDFUUpgradeDelegate {
         
         rtkImages = zipFile
         
-        // 开始升级
-        // 我们采用静默升级，无需设置
+        // Start the upgrade
+        // We use the silent upgrade, so nothing to set here
 //        (rtkDFUUpgrade as? RTKDFUUpgradeGATT)?.prefersUpgradeUsingOTAMode = false
         rtkDFUUpgrade?.prepareForUpgrade()
         
     }
     
     
-    /// 无法升级(准备升级)
+    /// Cannot upgrade (while preparing)
     /// - Parameters:
     ///   - task: <#task description#>
     ///   - error: <#error description#>
     public func dfuUpgrade(_ task: RTKDFUUpgrade, couldNotUpgradeWithError error: Error) {
         
-        debugPrint(" === 提示 OA 无法升级 couldNotUpgradeWithError ")
+        debugPrint(" === OA cannot upgrade couldNotUpgradeWithError ")
         
         let info = [
             "code": DeviceUpdateState.failed.rawValue,
@@ -423,13 +423,13 @@ extension YcProductPlugin: RTKDFUUpgradeDelegate {
         )
     }
     
-    /// 准备升级
+    /// Ready to upgrade
     public func dfuUpgradeDidReady(for task: RTKDFUUpgrade) {
         
         guard let deviceInfo = task.deviceInfo,
            let upgradeBins = rtkImages else {
              
-            debugPrint(" === 提示 OA 升级失败 dfuUpgradeDidReady")
+            debugPrint(" === OA upgrade failed dfuUpgradeDidReady")
             
             let info = [
                 "code": DeviceUpdateState.failed.rawValue,
@@ -448,8 +448,8 @@ extension YcProductPlugin: RTKDFUUpgradeDelegate {
         upgradeBins.last?.assertAvailable(forPeripheralInfo: deviceInfo)
         rtkDFUUpgrade?.upgrade(withImages: upgradeBins)
         
-        // 准备升级
-        debugPrint("=== 提示用户准备升级 dfuUpgradeDidReady ")
+        // Ready to upgrade
+        debugPrint("=== Tell the user the upgrade is ready dfuUpgradeDidReady ")
         
         let info = [
             "code": DeviceUpdateState.start.rawValue,
@@ -463,12 +463,12 @@ extension YcProductPlugin: RTKDFUUpgradeDelegate {
         )
     }
     
-    /// 正在升级
+    /// Upgrading
     public func dfuUpgrade(_ task: RTKDFUUpgrade, withDevice connection: RTKProfileConnection, didSendBytesCount length: UInt, ofImage image: RTKOTAUpgradeBin) {
         
         let progress = task.progress.fractionCompleted
         
-//        debugPrint("=== 正在升级中 didSendBytesCount \(progress)")
+//        debugPrint("=== Upgrading didSendBytesCount \(progress)")
         
         let info = [
             "code": DeviceUpdateState.upgradingFirmware.rawValue,
@@ -483,19 +483,19 @@ extension YcProductPlugin: RTKDFUUpgradeDelegate {
         
     }
     
-    /// 升级完成
+    /// Upgrade finished
     public func dfuUpgrade(_ task: RTKDFUUpgrade, withDevice connection: RTKProfileConnection, didCompleteSendImage image: RTKOTAUpgradeBin) {
         
-//        debugPrint("=== 升级完成 \(task.progress.fractionCompleted)")
+//        debugPrint("=== Upgrade finished \(task.progress.fractionCompleted)")
          
     }
     
-    /// 升级结束
+    /// The upgrade ended
     public func dfuUpgrade(_ task: RTKDFUUpgrade, didFinishUpgradeWithError error: Error?
     ) {
      
         if error == nil {
-//            debugPrint(" === 提示 OA 升级成功 didFinishUpgradeWithError === ")
+//            debugPrint(" === OA upgrade succeeded didFinishUpgradeWithError === ")
             
             let info = [
                 "code": DeviceUpdateState.succeed.rawValue,
@@ -511,7 +511,7 @@ extension YcProductPlugin: RTKDFUUpgradeDelegate {
             return
         }
         
-//        debugPrint(" === 提示 OA 升级失败 didFinishUpgradeWithError ")
+//        debugPrint(" === OA upgrade failed didFinishUpgradeWithError ")
         
         let info = [
             "code": DeviceUpdateState.failed.rawValue,
@@ -528,13 +528,13 @@ extension YcProductPlugin: RTKDFUUpgradeDelegate {
     
 }
 
-// MARK: - NRF 升级
+// MARK: - NRF upgrade
 extension YcProductPlugin: DFUServiceDelegate, DFUProgressDelegate {
     
-    /// 固件升级
+    /// Firmware upgrade
     /// - Parameters:
-    ///   - filePath: 文件
-    ///   - device: 设备
+    ///   - filePath: the file
+    ///   - device: the device
     func startNRFFirmwareUpgrade(
         _ filePath: String,
         device: CBPeripheral
@@ -544,7 +544,7 @@ extension YcProductPlugin: DFUServiceDelegate, DFUProgressDelegate {
         
         guard let dfuFirmware = try? DFUFirmware(urlToZipFile: url) else {
     
-            debugPrint(" === 提示 OA 无法升级 加载文件失败 ")
+            debugPrint(" === OA cannot upgrade, loading the file failed ")
             
             let info = [
                 "code": DeviceUpdateState.failed.rawValue,
@@ -578,10 +578,10 @@ extension YcProductPlugin: DFUServiceDelegate, DFUProgressDelegate {
         dfuController = initiator.start(target: device)
     }
     
-    // 状态变化
+    // State changed
     public func dfuStateDidChange(to state: DFUState) {
         
-//        debugPrint(" === OTA状态变化 : \(state.rawValue) ")
+//        debugPrint(" === OTA state changed : \(state.rawValue) ")
         
         switch state {
         
@@ -631,10 +631,10 @@ extension YcProductPlugin: DFUServiceDelegate, DFUProgressDelegate {
         
     }
     
-    // 升级出错
+    // Upgrade error
     public func dfuError(_ error: DFUError, didOccurWithMessage message: String) {
         
-//        debugPrint(" === 升级出错 didOccurWithMessage ")
+//        debugPrint(" === Upgrade error didOccurWithMessage ")
         let info = [
             "code": DeviceUpdateState.failed.rawValue,
             "progress": "0.0",
@@ -647,10 +647,10 @@ extension YcProductPlugin: DFUServiceDelegate, DFUProgressDelegate {
         )
     }
     
-    // 升级进度
+    // Upgrade progress
     public func dfuProgressDidChange(for part: Int, outOf totalParts: Int, to progress: Int, currentSpeedBytesPerSecond: Double, avgSpeedBytesPerSecond: Double) {
         
-//        debugPrint(" === 升级进度 \(Float(progress) * 0.01)  ")
+//        debugPrint(" === Upgrade progress \(Float(progress) * 0.01)  ")
         
         let upgradeProgress = Float(progress) * 0.01
         

@@ -15,58 +15,58 @@ NS_ASSUME_NONNULL_BEGIN
 
 @protocol JLSpdifPCProtocol <NSObject>
 
-/// 更新 SPDIF 模式
-/// - Parameter spdifModel: SPDIF 模式
+/// Update the SPDIF mode
+/// - Parameter spdifModel: SPDIF mode
 -(void)updateSpdifModel:(JLModelSpdif *)spdifModel;
 
-/// 更新 PC 从者模式
+/// Update the PC slave mode
 /// - Parameter pcServerModel: PC Server
 -(void)updatePcServerModel:(JLModelPCServer *)pcServerModel;
 
 @end
 
-/// SPDIF 与 PC 从者模式管理
+/// SPDIF and PC slave mode management
 @interface JLSpdifPCManager : ECOneToMorePtl
 
-/// SPDIF 模式信息
+/// SPDIF mode information
 @property(nonatomic,strong)JLModelSpdif *spdifModel;
 
-/// PC 从者模式信息
+/// PC slave mode information
 @property(nonatomic,strong)JLModelPCServer *pcServerModel;
 
 
-/// 获取 SPDIF 模式的状态
-/// - Parameter manager: 设备对象
-/// - Parameter callBack: 回调
+/// Get the state of the SPDIF mode
+/// - Parameter manager: device object
+/// - Parameter callBack: callback
 -(void)getSpdifStatus:(JL_ManagerM *)manager callBack:(JL_CMD_RESPOND)callBack;
 
-/// 获取 PC 从者模式的状态
-/// - Parameter manager: 设备对象
-/// - Parameter callBack: 回调
+/// Get the state of the PC slave mode
+/// - Parameter manager: device object
+/// - Parameter callBack: callback
 -(void)getPcServerStatus:(JL_ManagerM *)manager callBack: (JL_CMD_RESPOND)callBack;
 
-/// 设置 SPDIF 模式的播放状态
-/// - Parameter status: 播放状态
-/// - Parameter manager: 设备对象
-/// - Parameter callBack: 回调
+/// Set the playback state of the SPDIF mode
+/// - Parameter status: playback state
+/// - Parameter manager: device object
+/// - Parameter callBack: callback
 -(void)setSpdifPlayStatus:(BOOL)status Manager:(JL_ManagerM *)manager callBack:(JL_CMD_RESPOND)callBack;
 
-/// 设置 SPDIF 模式音源
-/// - Parameter type: 音源类型
-/// - Parameter manager: 设备对象
-/// - Parameter callBack: 回调
+/// Set the audio source of the SPDIF mode
+/// - Parameter type: audio source type
+/// - Parameter manager: device object
+/// - Parameter callBack: callback
 -(void)setSpdifAction:(JLSpdifAudioType)type Manager:(JL_ManagerM *)manager callBack:(JL_CMD_RESPOND)callBack;
 
-/// 设置 PC 从者模式的播放状态
-/// - Parameter status: 播放状态
-/// - Parameter manager: 设备对象
-/// - Parameter callBack: 回调
+/// Set the playback state of the PC slave mode
+/// - Parameter status: playback state
+/// - Parameter manager: device object
+/// - Parameter callBack: callback
 -(void)setPcServerPlayStatus:(BOOL)status Manager:(JL_ManagerM *)manager callBack:(JL_CMD_RESPOND)callBack;
 
-/// 设置 PC 从者模式的操作类型
-/// - Parameter type: 操作类型
-/// - Parameter manager: 设备对象
-/// - Parameter callBack: 回调
+/// Set the operation type of the PC slave mode
+/// - Parameter type: operation type
+/// - Parameter manager: device object
+/// - Parameter callBack: callback
 -(void)setPcServerAction:(JLPcServerOpType)type Manager:(JL_ManagerM *)manager callBack:(JL_CMD_RESPOND)callBack;
 
 @end

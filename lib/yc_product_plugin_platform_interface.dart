@@ -58,17 +58,17 @@ abstract class YcProductPluginPlatform extends PlatformInterface {
     throw UnimplementedError('setReconnectEnabled has not been implemented.');
   }
 
-  /// 开启监听
+  /// Start listening
   void onListening(void Function(dynamic event) onData) {
     throw UnimplementedError('onListening has not been implemented.');
   }
 
-  /// 停止监听
+  /// Stop listening
   void cancelListening() {
     throw UnimplementedError('cancelListening has not been implemented.');
   }
 
-  // 连接设备
+  // Connect a device
   Future<bool?> connectDevice(String deviceIdentifier) {
     throw UnimplementedError('connectDevice has not been implemented.');
   }
@@ -78,7 +78,7 @@ abstract class YcProductPluginPlatform extends PlatformInterface {
     throw UnimplementedError('reconnectDevice has not been implemented.');
   }
 
-  // 断开连接
+  // Disconnected
   Future<bool?> disconnectDevice({String deviceIdentifier = ""}) {
     throw UnimplementedError('disconnectDevice has not been implemented.');
   }
@@ -87,74 +87,74 @@ abstract class YcProductPluginPlatform extends PlatformInterface {
     throw UnimplementedError('getBluetoothState has not been implemented.');
   }
 
-  /// 获取设备功能列表
+  /// Get the device's feature list
   Future<DeviceFeature?> getDeviceFeature() {
     throw UnimplementedError('getDeviceFeature has not been implemented.');
   }
 
-  /// 同步健康历史数据
-  /// healthDataType - HealthDataType 数据类型
-  /// 回值类型  Map {"code": PluginState, "datas": json }
+  /// Sync the health history
+  /// healthDataType - a HealthDataType value
+  /// Returns a Map {"code": PluginState, "datas": json }
   Future<PluginResponse<List>?> queryDeviceHealthData(int healthDataType) {
     throw UnimplementedError('queryDeviceHealthData has not been implemented.');
   }
 
-  /// 删除健康历史数据
-  /// healthDataType - HealthDataType 数据类型
+  /// Delete the health history
+  /// healthDataType - a HealthDataType value
   Future<PluginResponse?> deleteDeviceHealthData(int healthDataType) {
     throw UnimplementedError(
         'deleteDeviceHealthData has not been implemented.');
   }
 
-  /// 查询设备的基本信息
+  /// Query the device's basic information
   Future<PluginResponse<DeviceBasicInfo>?> queryDeviceBasicInfo() {
     throw UnimplementedError('queryDeviceBasicInfo has not been implemented.');
   }
 
-  /// 查询设备mac地址
+  /// Query the device's MAC address
   Future<PluginResponse<String>?> queryDeviceMacAddress() {
     throw UnimplementedError('queryDeviceMacAddress has not been implemented.');
   }
 
-  /// 查询设备型号
+  /// Query the device model
   Future<PluginResponse<String>?> queryDeviceModel() {
     throw UnimplementedError('queryDeviceModel has not been implemented.');
   }
 
-  /// 查询设备平台
+  /// Query the device's platform
   Future<PluginResponse<DeviceMcuPlatform>?> queryDeviceMCU() {
     throw UnimplementedError('queryDeviceMCU has not been implemented.');
   }
 
-  /// 设置时间
+  /// Set the time
   Future<PluginResponse?> setDeviceSyncPhoneTime() {
     throw UnimplementedError(
         'setDeviceSyncPhoneTime has not been implemented.');
   }
 
-  /// 设置运动步数目标
+  /// Set the step goal
   Future<PluginResponse?> setDeviceStepGoal(int step) {
     throw UnimplementedError('setDeviceStepGoal has not been implemented.');
   }
 
-  /// 设置睡眠目标
+  /// Set the sleep goal
   Future<PluginResponse?> setDeviceSleepGoal(int hour, int minute) {
     throw UnimplementedError('setDeviceSleepGoal has not been implemented.');
   }
 
-  /// 设置用户信息
+  /// Set the user information
   Future<PluginResponse?> setDeviceUserInfo(
       int height, int weight, int age, DeviceUserGender gender) {
     throw UnimplementedError('setDeviceUserInfo has not been implemented.');
   }
 
-  /// 肤色设置
+  /// Skin color setting
   Future<PluginResponse?> setDeviceSkinColor(
       {DeviceSkinColorLevel level = DeviceSkinColorLevel.yellow}) {
     throw UnimplementedError('setDeviceSkinColor has not been implemented.');
   }
 
-  /// 设置单位
+  /// Set the units
   Future<PluginResponse?> setDeviceUnit(
       {DeviceDistanceUnit distance = DeviceDistanceUnit.km,
       DeviceWeightUnit weight = DeviceWeightUnit.kg,
@@ -166,29 +166,29 @@ abstract class YcProductPluginPlatform extends PlatformInterface {
     throw UnimplementedError('setDeviceUnit has not been implemented.');
   }
 
-  /// 防丢设置
+  /// Anti-loss setting
   Future<PluginResponse?> setDeviceAntiLost(bool isEnable) {
     throw UnimplementedError('setDeviceAntiLost has not been implemented.');
   }
 
-  /// 设置勿扰
+  /// Set do not disturb
   Future<PluginResponse?> setDeviceNotDisturb(bool isEnable, int startHour,
       int startMinute, int endHour, int endMinute) {
     throw UnimplementedError('setDeviceNotDisturb has not been implemented.');
   }
 
-  /// 设置语言
+  /// Set the language
   /// language - DeviceLanguageType
   Future<PluginResponse?> setDeviceLanguage(int language) {
     throw UnimplementedError('setDeviceLanguage has not been implemented.');
   }
 
-  /// 久坐提醒
-  /// isEnable 是否开启
-  /// startXXX 开始时间
-  /// endXXX  结束时间
-  /// interval 15 ~ 15 分钟，其它值不可以使用
-  /// repeat 重复，星期设置 DeviceWeekDay
+  /// Sedentary reminder
+  /// isEnable whether it is on
+  /// startXXX start time
+  /// endXXX  end time
+  /// interval 15 to 60 minutes; other values cannot be used
+  /// repeat the days of the week, as DeviceWeekDay
   Future<PluginResponse?> setDeviceSedentary(
       bool isEnable,
       int startHour1,
@@ -218,53 +218,53 @@ abstract class YcProductPluginPlatform extends PlatformInterface {
         'setDevicePeriodicReminderTask has not been implemented.');
   }
 
-  /// 左右手设置
+  /// Left or right hand
   Future<PluginResponse?> setDeviceWearingPosition(
       DeviceWearingPositionType wearingPosition) {
     throw UnimplementedError(
         'setDeviceWearingPosition has not been implemented.');
   }
 
-  /// 手机系统设置
+  /// The phone's system
   Future<PluginResponse?> setPhoneSystemInfo() {
     throw UnimplementedError('setPhoneSystemInfo has not been implemented.');
   }
 
-  /// 抬腕亮屏
+  /// Raise the wrist to wake the screen
   Future<PluginResponse?> setDeviceWristBrightScreen(bool isEnable) {
     throw UnimplementedError(
         'setDeviceWristBrightScreen has not been implemented.');
   }
 
-  /// 亮度设置
+  /// Brightness setting
   Future<PluginResponse?> setDeviceDisplayBrightness(
       DeviceDisplayBrightnessLevel level) {
     throw UnimplementedError(
         'DeviceDisplayBrightnessLevel has not been implemented.');
   }
 
-  /// 健康监测(心率监测)
+  /// Health monitoring (heart rate monitoring)
   Future<PluginResponse?> setDeviceHealthMonitoringMode(
       {bool isEnable = true, int interval = 60}) {
     throw UnimplementedError(
         'setDeviceHealthMonitoringMode has not been implemented.');
   }
 
-  /// 温度监测
+  /// Temperature monitoring
   Future<PluginResponse?> setDeviceTemperatureMonitoringMode(
       {bool isEnable = true, int interval = 60}) {
     throw UnimplementedError(
         'setDeviceTemperatureMonitoringMode has not been implemented.');
   }
 
-  /// 心率报警
+  /// Heart rate alarm
   Future<PluginResponse?> setDeviceHeartRateAlarm(
       {bool isEnable = true, int maxHeartRate = 100, int minHeartRate = 30}) {
     throw UnimplementedError(
         'setDeviceHeartRateAlarm has not been implemented.');
   }
 
-  /// 血压报警
+  /// Blood pressure alarm
   Future<PluginResponse?> setDeviceBloodPressureAlarm(
       bool isEnable,
       int maximumSystolicBloodPressure,
@@ -275,161 +275,161 @@ abstract class YcProductPluginPlatform extends PlatformInterface {
         'setDeviceBloodPressureAlarm has not been implemented.');
   }
 
-  /// 血氧报警
+  /// Blood oxygen alarm
   Future<PluginResponse?> setDeviceBloodOxygenAlarm(
       {bool isEnable = true, int minimum = 90}) {
     throw UnimplementedError(
         'setDeviceBloodOxygenAlarm has not been implemented.');
   }
 
-  /// 呼吸率报警
+  /// Respiratory rate alarm
   Future<PluginResponse?> setDeviceRespirationRateAlarm(
       bool isEnable, int maximum, int minimum) {
     throw UnimplementedError(
         'setDeviceRespirationRateAlarm has not been implemented.');
   }
 
-  /// 温度报警
+  /// Temperature alarm
   Future<PluginResponse?> setDeviceTemperatureAlarm(
       bool isEnable, String maximumTemperature, String minimumTemperature) {
     throw UnimplementedError(
         'setDeviceTemperatureAlarm has not been implemented.');
   }
 
-  /// 获取主题
+  /// Get the theme
   Future<PluginResponse<DeviceThemeInfo>?> queryDeviceTheme() {
     throw UnimplementedError('queryDeviceTheme has not been implemented.');
   }
 
-  /// 设置主题
+  /// Set the theme
   Future<PluginResponse?> setDeviceTheme(int index) {
     throw UnimplementedError('setDeviceTheme has not been implemented.');
   }
 
-  /// 设置睡眠提醒时间
+  /// Set the time of the sleep reminder
   Future<PluginResponse?> setDeviceSleepReminder(
       bool isEnable, int hour, int minute, Set<int> repeat) {
     throw UnimplementedError(
         'setDeviceSleepReminder has not been implemented.');
   }
 
-  /// 通知开关(ANCS)
-  /// items - DeviceInfoPushType 成员
+  /// Notification switch (ANCS)
+  /// items - DeviceInfoPushType members
   Future<PluginResponse?> setDeviceInfoPush(
       bool isEnable, Set<DeviceInfoPushType> items) {
     throw UnimplementedError('setDeviceInfoPush has not been implemented.');
   }
 
-  /// 恢复出厂设置
+  /// Restore the factory settings
   Future<PluginResponse?> restoreFactorySettings() {
     throw UnimplementedError(
         'restoreFactorySettings has not been implemented.');
   }
 
-  /// 生理周期
-  /// time - 开始时间 秒
-  /// duration - 经期持续天数
-  /// cycle - 经期周期
+  /// Menstrual cycle
+  /// time - start time, in seconds
+  /// duration - length of the period, in days
+  /// cycle - length of the cycle
   Future<PluginResponse?> sendDeviceMenstrualCycle(
       int time, int duration, int cycle) {
     throw UnimplementedError(
         'sendDeviceMenstrualCycle has not been implemented.');
   }
 
-  /// 发送手机的UUID唯一识别码
+  /// Send the phone's unique UUID
   Future<PluginResponse?> sendPhoneUUIDToDevice(String content) {
     throw UnimplementedError('sendPhoneUUIDToDevice has not been implemented.');
   }
 
-  /// 找设备
+  /// Find the device
   Future<PluginResponse?> findDevice(
       {int remindCount = 5, int remindInterval = 1}) {
     throw UnimplementedError('findDevice has not been implemented.');
   }
 
-  /// 关机、复位、重启
+  /// Shut down, reset, restart
   Future<PluginResponse?> deviceSystemOperator(DeviceSystemOperator operator) {
     throw UnimplementedError('deviceSystemOperator has not been implemented.');
   }
 
-  /// 血压校准
+  /// Blood pressure calibration
   Future<PluginResponse?> bloodPressureCalibration(
       int systolicBloodPressure, int diastolicBloodPressure) {
     throw UnimplementedError(
         'bloodPressureCalibration has not been implemented.');
   }
 
-  /// 温度校准
+  /// Temperature calibration
   Future<PluginResponse?> temperatureCalibration() {
     throw UnimplementedError(
         'temperatureCalibration has not been implemented.');
   }
 
-  /// 血糖标定
+  /// Blood glucose calibration
   Future<PluginResponse?> bloodGlucoseCalibration(
       DeviceBloodGlucoseCalibrationaMode mode, String value) {
     throw UnimplementedError(
         'bloodGlucoseCalibration has not been implemented.');
   }
 
-  /// 发送天气
+  /// Send the weather
   Future<PluginResponse?> sendTodayWeather(DeviceWeatherType weatherType,
       int lowestTemperature, int highestTemperature, int realTimeTemperature) {
     throw UnimplementedError('sendTodayWeather has not been implemented.');
   }
 
-  /// 发送明日天气
+  /// Send tomorrow's weather
   Future<PluginResponse?> sendTomorrowWeather(DeviceWeatherType weatherType,
       int lowestTemperature, int highestTemperature, int realTimeTemperature) {
     throw UnimplementedError('sendTomorrowWeather has not been implemented.');
   }
 
-  /// 波形上传控制
+  /// Waveform upload control
   Future<PluginResponse?> waveDataUpload(
       YCWaveUploadState state, YCWaveDataType dataType) {
     throw UnimplementedError('sendTomorrowWeather has not been implemented.');
   }
 
-  /// 尿酸标定
+  /// Uric acid calibration
   /// uricAcid - umol/L
   Future<PluginResponse?> uricAcidCalibration(int uricAcid) {
     throw UnimplementedError('uricAcidCalibration has not been implemented.');
   }
 
-  /// 血脂校准
-  /// cholesterol 胆固醇 - mmol/L
+  /// Blood lipid calibration
+  /// cholesterol - in mmol/L
   Future<PluginResponse?> bloodFatCalibration(String cholesterol) {
     throw UnimplementedError('bloodFatCalibration has not been implemented.');
   }
 
-  /// 消息推送
+  /// Message push
   Future<PluginResponse?> appPushNotifications(
       AndroidDevicePushNotificationType type, String title, String contents) {
     throw UnimplementedError('appPushNotifications has not been implemented.');
   }
 
-  /// 名片下发
+  /// Send a business card
   Future<PluginResponse?> sendBusinessCard(int type, String contents) {
     throw UnimplementedError('sendBusinessCard has not been implemented.');
   }
 
-  /// 查询名片
+  /// Query a business card
   Future<PluginResponse?> queryBusinessCard(int type) {
     throw UnimplementedError('queryBusinessCard has not been implemented.');
   }
 
-  ///  设备退出睡眠
+  ///  The device leaves sleep
   Future<PluginResponse?> sendDeviceQuiteSleep() {
     throw UnimplementedError('sendDeviceQuiteSleep has not been implemented.');
   }
 
-  ///  配置实时采样率
+  ///  Set the real-time sample rate
   Future<PluginResponse?> appConfigureSampleRate(int type, int sampleRate) {
     throw UnimplementedError(
         'configRealTimeSamplingRate has not been implemented.');
   }
 
-  /// 配置实时PPG参数
+  /// Set the real-time PPG parameters
   Future<PluginResponse?> appConfigureRealTimePpg(
       List<int> ledCombList,
       int proximityLedRaw,
@@ -443,107 +443,107 @@ abstract class YcProductPluginPlatform extends PlatformInterface {
         'configRealTimePPGParam has not been implemented.');
   }
 
-  /// 查询MEMS传感器配置
+  /// Query the MEMS sensor configuration
   Future<PluginResponse?> appQueryMems() {
     throw UnimplementedError('queryMemsSensorConfig has not been implemented.');
   }
 
-  ///  MEMS开关控制
+  ///  Turn MEMS sensors on or off
   Future<PluginResponse?> appMemsSwitch(bool isEnable, List<int> type) {
     throw UnimplementedError('appControlMems has not been implemented.');
   }
 
-  /// 控制设备进入或退出拍照
+  /// Make the device enter or leave photo mode
   Future<PluginResponse?> appControlTakePhoto(bool isEnable) {
     throw UnimplementedError('appControlTakePhoto has not been implemented.');
   }
 
-  /// 控制运动
+  /// Control a sport
   Future<PluginResponse?> appControlSport(
       DeviceSportState state, int sportType) {
     throw UnimplementedError('appControlSport has not been implemented.');
   }
 
-  /// 测试类型
+  /// Measurement type
   Future<PluginResponse?> appControlMeasureHealthData(
       bool isEnable, DeviceAppControlMeasureHealthDataType healthDataType) {
     throw UnimplementedError(
         'appControlMeasureHealthData has not been implemented.');
   }
 
-  /// 控制实时数据上传
+  /// Control the upload of real-time data
   Future<PluginResponse?> realTimeDataUpload(
       bool isEnable, DeviceRealTimeDataType dataType) {
     throw UnimplementedError('realTimeDataUpload has not been implemented.');
   }
 
-  /// 开启ECG测量
+  /// Start an ECG measurement
   Future<PluginResponse?> startECGMeasurement() {
     throw UnimplementedError('startECGMeasurement has not been implemented.');
   }
 
-  /// 结束ECG测量
+  /// End the ECG measurement
   Future<PluginResponse?> stopECGMeasurement() {
     throw UnimplementedError('stopECGMeasurement has not been implemented.');
   }
 
-  /// 获取ECG的结果
+  /// Get the ECG result
   Future<PluginResponse<DeviceECGResult>?> getECGResult() {
     throw UnimplementedError('getECGResult has not been implemented.');
   }
 
-  /// 查询基本信息
+  /// Query the basic information
   Future<PluginResponse?> queryCollectDataBasicInfo(
       DeviceCollectDataType type) {
     throw UnimplementedError(
         'queryCollectDataBasicInfo has not been implemented.');
   }
 
-  /// 查询历史记录
+  /// Query the history
   Future<PluginResponse?> queryCollectDataInfo(
       DeviceCollectDataType type, int index) {
     throw UnimplementedError('queryCollectDataInfo has not been implemented.');
   }
 
-  /// 删除历史记录
+  /// Delete the history
   Future<PluginResponse?> deleteCollectData(
       DeviceCollectDataType type, int index) {
     throw UnimplementedError('deleteCollectData has not been implemented.');
   }
 
-  /// 开始语音识别
+  /// Start speech recognition
   Future<PluginResponse?> startSpeechRecognition() {
     throw UnimplementedError(
         'startSpeechRecognition has not been implemented.');
   }
 
-  /// 结束语音识别
+  /// End speech recognition
   Future<PluginResponse?> stopSpeechRecognition() {
     throw UnimplementedError('stopSpeechRecognition has not been implemented.');
   }
 
-  /// OTA升级
+  /// OTA upgrade
   Future<void> deviceUpgrade(DeviceMcuPlatform mcuPlatform,
       String firmwareAbsolutePath, OTAProcessCallback processCallBack) {
     throw UnimplementedError('deviceUpgrade has not been implemented.');
   }
 
-  /// 查询表盘信息
+  /// Query the watch faces
   Future<PluginResponse<List<DeviceWatchInfo>>?> queryWatchFaceInfo() {
     throw UnimplementedError('queryWatchFaceInfo has not been implemented.');
   }
 
-  /// 切换表盘
+  /// Switch the watch face
   Future<PluginResponse?> changeWatchFace(int dialID) {
     throw UnimplementedError('changeWatchFace has not been implemented.');
   }
 
-  /// 删除表盘
+  /// Delete a watch face
   Future<PluginResponse?> deleteWatchFace(int dialID) {
     throw UnimplementedError('deleteWatchFace has not been implemented.');
   }
 
-  /// 下载表盘
+  /// Download a watch face
   Future<PluginResponse?> installWatchFace(
       bool isEnable,
       int dialID,
@@ -554,14 +554,14 @@ abstract class YcProductPluginPlatform extends PlatformInterface {
     throw UnimplementedError('installWatchFace has not been implemented.');
   }
 
-  /// 获取自定义表盘的参数
+  /// Get the parameters of a custom watch face
   Future<PluginResponse<DeviceCustomWatchFaceDataInfo>?>
       queryDeviceCustomWatchFaceInfo(String filePath) {
     throw UnimplementedError(
         'queryDeviceCustomWatchFaceInfo has not been implemented.');
   }
 
-  /// 下载自定义表盘
+  /// Download a custom watch face
   Future<PluginResponse>? installCustomWatchFace(
       int dialID,
       String filePath,
@@ -577,30 +577,30 @@ abstract class YcProductPluginPlatform extends PlatformInterface {
         'installCustomWatchFace has not been implemented.');
   }
 
-  /// 切换杰理表盘
+  /// Switch the JieLi watch face
   Future<PluginResponse?> changeJieLiWatchFace(String watchName) {
     throw UnimplementedError('changeJieLiWatchFace has not been implemented.');
   }
 
-  /// 删除杰理表盘
+  /// Delete a JieLi watch face
   Future<PluginResponse?> deleteJieLiWatchFace(String watchName) {
     throw UnimplementedError('deleteJieLiWatchFace has not been implemented.');
   }
 
-  /// 下载表盘
+  /// Download a watch face
   Future<PluginResponse?> installJieLiWatchFace(
       String watchName, String filePath, ProcessCallback processCallback) {
     throw UnimplementedError('installJieLiWatchFace has not been implemented.');
   }
 
-  /// 查询设备信息
+  /// Query the device's information
   Future<PluginResponse<DeviceDisplayParametersInfo>?>
       queryDeviceDisplayParametersInfo() {
     throw UnimplementedError(
         'queryDeviceDisplayParametersInfo has not been implemented.');
   }
 
-  /// 下载自定义杰理表盘
+  /// Download a custom JieLi watch face
   Future<PluginResponse?> installJieLiCustomWatchFace(
       String watchName,
       String backgroundPath,
@@ -613,30 +613,30 @@ abstract class YcProductPluginPlatform extends PlatformInterface {
         'installJieLiCustomWatchFace has not been implemented.');
   }
 
-  /// 查询杰理通讯录
+  /// Query the JieLi contacts
   Future<PluginResponse<List<DeviceContactInfo>>?> queryJieLiDeviceContacts() {
     throw UnimplementedError(
         'queryJieLiDeviceContacts has not been implemented.');
   }
 
-  /// 更新杰理通讯录
+  /// Update the JieLi contacts
   Future<PluginResponse?> updateJieLiDeviceContacts(
       List<DeviceContactInfo> items) {
     throw UnimplementedError(
         'updateJieLiDeviceContacts has not been implemented.');
   }
 
-  /// 更新通讯录
+  /// Update the contacts
   Future<PluginResponse?> updateDeviceContacts(List<DeviceContactInfo> items) {
     throw UnimplementedError('updateDeviceContacts has not been implemented.');
   }
 
-  /// 获取日志文件
+  /// Get the log files
   Future<PluginResponse?> getLogFilePath(LoggerType logType) {
     throw UnimplementedError('getLogFilePath has not been implemented.');
   }
 
-  /// 清除日志文件
+  /// Clear the log files
   Future<PluginResponse?> clearSDKLog() {
     throw UnimplementedError('getLogFilePath has not been implemented.');
   }

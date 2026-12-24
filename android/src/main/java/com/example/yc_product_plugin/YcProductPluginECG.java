@@ -24,7 +24,7 @@ import io.flutter.plugin.common.MethodChannel;
 public class YcProductPluginECG {
 
     /**
-     * 开启ECG测量
+     * Start an ECG measurement
      *
      * @param arguments
      * @param result
@@ -36,7 +36,7 @@ public class YcProductPluginECG {
             EventChannel.EventSink eventSink
     ) {
 
-        // 算法初始化
+        // Initialize the algorithm
         AITools.getInstance().init();
 
         YCBTClient.appEcgTestStart(new BleDataResponse() {
@@ -53,13 +53,13 @@ public class YcProductPluginECG {
             @Override
             public void onRealDataResponse(int i, HashMap hashMap) {
 
-//                Log.e("ECG测量", "onRealDataResponse: " + hashMap + ',' + i );
+//                Log.e("ECG measurement", "onRealDataResponse: " + hashMap + ',' + i );
 
-                // ECG 数据
+                // ECG data
                 if (i == Constants.DATATYPE.Real_UploadECG && hashMap != null) {
                     ArrayList ecgData = (ArrayList) hashMap.get("originalData");
                     ArrayList mvData = (ArrayList) hashMap.get("data");
-//                    Log.e("ECG测量 mvData", "onRealDataResponse: " + mvData );
+//                    Log.e("ECG measurement mvData", "onRealDataResponse: " + mvData );
 
                     HashMap ecgMap = new HashMap();
                     ecgMap.put(YcProductPluginFlutterType.NativeEventType.deviceRealECGData, ecgData);
@@ -72,10 +72,10 @@ public class YcProductPluginECG {
                     });
                 }
 
-                // PPG 数据
+                // PPG data
                 else if (i == Constants.DATATYPE.Real_UploadPPG && hashMap != null) {
                     ArrayList ppgData = (ArrayList) hashMap.get("data");
-//                    Log.e("ECG测量", "onRealDataResponse: " + ppgData );
+//                    Log.e("ECG measurement", "onRealDataResponse: " + ppgData );
 
                     HashMap ppgMap = new HashMap();
                     ppgMap.put(YcProductPluginFlutterType.NativeEventType.deviceMultiChannelPPGData, ppgData);
@@ -87,7 +87,7 @@ public class YcProductPluginECG {
                     });
                 }
 
-                // 血压数据
+                // Blood pressure data
                 else if (i == Constants.DATATYPE.Real_UploadBlood && hashMap != null) {
 
                     int heartValue = (int) hashMap.get("heartValue");
@@ -120,7 +120,7 @@ public class YcProductPluginECG {
                                 bloodPressureMap
                         );
 
-//                        Log.e("ECG测量 心率血压", "" + bloodPressureInfo);
+//                        Log.e("ECG measurement heart rate and blood pressure", "" + bloodPressureInfo);
 
                         handler.post(new Runnable() {
                             @Override
@@ -131,9 +131,9 @@ public class YcProductPluginECG {
                     }
                 }
 
-                // RR间隔数据
+                // RR interval data
                 else if (i == Constants.DATATYPE.Real_UploadECGRR && hashMap != null) {
-//                    Log.e("ECG测量 RR", "onRealDataResponse: " + hashMap);
+//                    Log.e("ECG measurement RR", "onRealDataResponse: " + hashMap);
                     float rr = (float) hashMap.get("data");
 
                     HashMap rrInfo = new HashMap();
@@ -151,7 +151,7 @@ public class YcProductPluginECG {
                 else if (i == Constants.DATATYPE.Real_UploadECGHrv && hashMap != null) {
 
                     int hrv = (int)(float)hashMap.get("data");
-//                    Log.e("ECG测量 HRV", "" + hrv);
+//                    Log.e("ECG measurement HRV", "" + hrv);
 
                     HashMap hrvInfo = new HashMap();
                     hrvInfo.put(YcProductPluginFlutterType.NativeEventType.deviceRealECGAlgorithmHRV, hrv);
@@ -190,7 +190,7 @@ public class YcProductPluginECG {
     }
 
     /**
-     * 结束ECG测量
+     * End the ECG measurement
      *
      * @param arguments
      * @param result
@@ -212,7 +212,7 @@ public class YcProductPluginECG {
 
 
     /**
-     * 获取ECG诊断结果
+     * Get the ECG diagnosis
      * @param arguments
      * @param result
      */
@@ -228,11 +228,11 @@ public class YcProductPluginECG {
                 if (aiDataBean != null) {
 
                    int heart = AITools.getInstance().getHeart();
-                //    short heart = aiDataBean.heart;//心率
-                    // 诊断类型  1正常  4 ,5 ,9异常
-                    int qrstype = aiDataBean.qrstype;//类型 1正常心拍 5室早心拍 9房早心拍  14噪声
-                    // 是否房颤
-                    Boolean afflag = aiDataBean.is_atrial_fibrillation;//是否心房颤动
+                //    short heart = aiDataBean.heart;// Heart rate
+                    // Diagnosis type: 1 is normal; 4, 5 and 9 are abnormal
+                    int qrstype = aiDataBean.qrstype;// Type: 1 normal beat, 5 premature ventricular beat, 9 premature atrial beat, 14 noise
+                    // Whether there is atrial fibrillation
+                    Boolean afflag = aiDataBean.is_atrial_fibrillation;// Whether there is atrial fibrillation
 
                     map.put("code", YcProductPluginFlutterType.PluginState.succeed);
                     HashMap ecgInfo = new HashMap();
@@ -242,7 +242,7 @@ public class YcProductPluginECG {
 
                     HealthNormBean bodyInfo = AITools.getInstance().getHealthNorm();
 
-                    Log.e("LHY", "ECG诊断: " + qrstype );
+                    Log.e("LHY", "ECG diagnosis: " + qrstype );
 
                     if (bodyInfo.flag != -1  && qrstype != 14) {
 

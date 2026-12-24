@@ -21,44 +21,44 @@
 #-renamesourcefileattribute SourceFile
 
 
-# 代码混淆压缩比，在0~7之间，默认为5，一般不做修改
+# Obfuscation compression level, 0 to 7. The default is 5 and is normally left alone
 -optimizationpasses 5
-# 混合时不使用大小写混合，混合后的类名为小写
+# Do not mix upper and lower case; obfuscated class names are lower case
 -dontusemixedcaseclassnames
-# 指定不去忽略非公共库的类
+# Do not skip non-public library classes
 -dontskipnonpubliclibraryclasses
-# 指定不去忽略非公共库的类成员
+# Do not skip members of non-public library classes
 -dontskipnonpubliclibraryclassmembers
-# 不做预校验，preverify是proguard的四个步骤之一，Android不需要preverify，去掉这一步能够加快混淆速度。
+# No preverification. Preverify is one of ProGuard's four steps; Android does not need it, and skipping it makes obfuscation faster.
 -dontpreverify
-# 这句话能够使我们的项目混淆后产生映射文件
-# 包含有类名->混淆后类名的映射关系
-# 然后使用printmapping指定映射文件的名称
+# Write a mapping file when the project is obfuscated
+# It maps each class name to its obfuscated name
+# Then use printmapping to name the mapping file
 -verbose
 -printmapping priguardMapping.txt
-# 指定混淆时采用的算法，后面的参数是一个过滤器
-# 这个过滤器是谷歌推荐的算法，一般不改变
+# The algorithms used for obfuscation; the argument is a filter
+# This filter is the one Google recommends and is normally left alone
 -optimizations !code/simplification/artithmetic,!field/*,!class/merging/*
-# 保留Annotation不混淆
+# Keep annotations
 -keepattributes *Annotation*,InnerClasses
-# 避免混淆泛型
+# Keep generics
 -keepattributes Signature
-# 避免混淆Annotation、内部类、泛型、匿名类
+# Keep annotations, inner classes, generics and anonymous classes
 -keepattributes *Annotation*,InnerClasses,Signature,EnclosingMethod
-# 重命名抛出异常时的文件名称
+# Rename the source file shown in stack traces
 -renamesourcefileattribute SourceFile
-# 抛出异常时保留代码行号
+# Keep line numbers in stack traces
 -keepattributes SourceFile,LineNumberTable
 
 #############################################
 #
-# Android开发中一些需要保留的公共部分（没什么别的需求不需要动）
+# Common parts that Android development needs to keep (leave alone unless there is a special need)
 #
 #############################################
 
-################四大组件，自定义的Application###############
-# 保留我们使用的四大组件，自定义的Application等等这些类不被混淆
-# 因为这些子类都有可能被外部调用
+################The four Android components and a custom Application###############
+# Keep the four Android components, custom Application classes and so on
+# because these subclasses may all be called from outside
 -keep public class * extends android.app.Activity
 -keep public class * extends android.app.Appliction
 -keep public class * extends android.app.Service
@@ -71,39 +71,39 @@
 
 ################common###############
 #-keep public class * implements com.jess.arms.integration.ConfigModule
-#WanApplication不参与混淆
+#Keep WanApplication
 #-keep class com.zying.wanandroid.app.WanApplication
-#数据库不参与混淆
+#Keep the database classes
 #-keep class com.zying.wanandroid.mvp.model.greendao.** { *; }
-#实体类不参与混淆
+#Keep the entity classes
 #-keep class com.zying.wanandroid.mvp.model.entity.** { *; }
-#自定义控件不参与混淆
+#Keep custom views
 #-keep class com.zying.wanandroid.mvp.ui.widget.** { *; }
-# 保留Parcelable序列化类不被混淆
+# Keep Parcelable classes
 -keep class * implements android.os.Parcelable {
   public static final android.os.Parcelable$Creator *;
 }
-# 保留Serializable序列化的类不被混淆
+# Keep Serializable classes
 -keepnames class * implements java.io.Serializable
-# 避免混淆泛型
-# 这在JSON实体映射时非常重要
+# Keep generics
+# This matters for mapping JSON to entities
 -keepattributes Signature
-# 保留R下面的资源
+# Keep the resources under R
 -keep class **.R$* {*;}
-# 抑制警告
+# Suppress warnings
 -ignorewarnings
--keepclassmembers class **.R$* {#R文件中的所有记录资源id的静态字段
+-keepclassmembers class **.R$* {#All static fields in R that hold resource ids
     public static <fields>;
 }
--keepclasseswithmembernames class * { # 保持native方法不被混淆
+-keepclasseswithmembernames class * { # Keep native methods
     native <methods>;
 }
-# 对于带有回调函数的onXXEvent、**On*Listener的，不能被混淆
+# Keep onXXEvent and **On*Listener callbacks
 -keepclassmembers class * {
     void *(**On*Event);
     void *(**On*Listener);
 }
--keepclassmembers enum * {  # 使用enum类型时需要注意避免以下两个方法混淆，因为enum类的特殊性，以下两个方法会被反射调用，
+-keepclassmembers enum * {  # For enum types, keep the two methods below: enums are special, and both are called through reflection,
     public static **[] values();
     public static ** valueOf(java.lang.String);
 }
@@ -113,7 +113,7 @@
 -keep interface android.support.** { *; }
 -dontwarn android.support.**
 
-################androidx包###############
+################androidx packages###############
 -keep class com.google.android.material.** {*;}
 -keep class androidx.** {*;}
 -keep public class * extends androidx.**

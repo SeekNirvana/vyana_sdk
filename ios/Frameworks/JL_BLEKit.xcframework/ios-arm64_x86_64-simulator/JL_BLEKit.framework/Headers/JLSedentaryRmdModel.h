@@ -10,32 +10,32 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-/// 久坐提醒
+/// Sedentary reminder
 @interface JLSedentaryRmdModel : JLwSettingModel
 
-///开关
+/// Switch
 @property(nonatomic,assign)BOOL status;
 
-/// 提醒模式
+/// Reminder mode
 @property(nonatomic,assign)WatchRemindType rType;
 
-/// 午休免打扰：关闭/打开（午休时段为12：00-14：00)
+/// Lunch break do not disturb: off/on (lunch break period is 12:00-14:00)
 @property(nonatomic,assign)BOOL doNotDisturb;
 
-/// 开始时间
+/// Start time
 @property(nonatomic,strong)WatchTimer *begin;
 
-/// 结束时间
+/// End time
 @property(nonatomic,strong)WatchTimer *end;
 
 - (instancetype)initWithData:(NSData *)data;
 
-/// 创建一个设置久坐提醒的位置
-/// @param type 提醒模式
-/// @param status 开关
-/// @param dnd 午休免打扰
-/// @param start 开始时间
-/// @param ed 结束时间
+/// Create a location for setting the sedentary reminder
+/// @param type reminder mode
+/// @param status Switch
+/// @param dnd lunch break do not disturb
+/// @param start start time
+/// @param ed end time
 - (instancetype)initWithModel:(WatchRemindType)type Status:(BOOL)status DoNotDisturb:(BOOL)dnd Begin:(WatchTimer *)start End:(WatchTimer *)ed;
 
 @end

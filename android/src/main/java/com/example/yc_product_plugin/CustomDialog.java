@@ -12,7 +12,7 @@ import java.lang.reflect.Field;
 public class CustomDialog extends MDAlertDialog {
     public CustomDialog(Builder builder) {
         super(builder);
-        // TODO: 2023/3/2 修改mRightBtn文本换行bug 代码混淆时需要注意
+        // TODO: 2023/3/2 Fix the mRightBtn text wrapping bug; take care when obfuscating the code
         try {
             Class<MDAlertDialog> objClass = MDAlertDialog.class;
             Field fieldView = objClass.getDeclaredField("mRightBtn");

@@ -3,7 +3,7 @@
 //  IPCamera
 //
 //  Created by DFung on 16/5/27.
-//  Copyright © 2016年 DFung. All rights reserved.
+//  Copyright © 2016 DFung. All rights reserved.
 //
 
 #import <Foundation/Foundation.h>
@@ -15,35 +15,35 @@
 @interface DFNotice : NSObject
 
 /**
- *  发送通知
+ *  Post a notification
  *
- *  @param name  :通知名字
- *  @param object:传递的对象
+ *  @param name  :Notification name
+ *  @param object:Object passed along
  */
 +(void)post:(NSString*)name Object:(id)object;
 
 /**
- *  监听通知
+ *  Observe a notification
  *
- *  @param name  :通知名字
- *  @param action:实现方法
- *  @param own   :监听者
+ *  @param name  :Notification name
+ *  @param action:Method to invoke
+ *  @param own   :Observer
  */
 +(void)add:(NSString*)name Action:(SEL)action Own:(id)own;
 
 /**
- *  监听取消
+ *  Stop observing
  *
- *  @param name:通知名字
- *  @param own :监听者
+ *  @param name:Notification name
+ *  @param own :Observer
  */
 +(void)remove:(NSString*)name Own:(id)own;
 
-/** (iOS 10.0 以上有效。)
- *  定时通知
+/** (Effective on iOS 10.0 and later.)
+ *  Timed notification
  *
  *  @param date:yyyyMMddHHmmss
- *  @param repeat:0 -->不重复
+ *  @param repeat:0 -->do not repeat
  */
 +(void)pushLocalNoticeDate:(NSString*)date
                         ID:(NSString*)noteId

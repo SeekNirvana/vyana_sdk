@@ -194,7 +194,7 @@ DEPRECATED_MSG_ATTRIBUTE("This class is only used for legacy compatibility. Use 
  * Add or remove Characteristic value event dispatch destination.
  */
 @interface RTKLEPeripheral(CharacteristicReadWrite)
-/* 注册Characteristic读和写的事件通知 */
+/* Register event notifications for Characteristic read and write */
 - (void)registerCharacteristicReader:(id <RTKPeripheralCharacteristicRead>)reader;
 - (void)unregisterCharacteristicReader:(id <RTKPeripheralCharacteristicRead>)reader;
 - (void)registerCharacteristicWriter:(id <RTKPeripheralCharacteristicWrite>)writer;

@@ -12,26 +12,26 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface JLOtaReConnectOption : NSObject
 
-/// 是否需要使用设备认证
+/// Whether to use device authentication
 @property (assign, nonatomic) BOOL deviceAuthorize;
 
-/// 握手(配对)秘钥
+/// Handshake (pairing) key
 @property(strong,nonatomic)NSData *__nullable authKey;
 
-/// 设备服务UUID
-/// 默认是 AE00
+/// Device service UUID
+/// Default is AE00
 @property (strong, nonatomic) NSString *serviceUUID;
 
-///写特征 UUID
-/// 默认是 AE01
+/// Write characteristic UUID
+/// Default is AE01
 @property (strong, nonatomic) NSString *writeUUID;
 
-/// 读特征 UUID
-/// 默认是 AE02
+/// Read characteristic UUID
+/// Default is AE02
 @property (strong, nonatomic) NSString *readUUID;
 
-/// 是否需要响应的回应方式
-/// 默认是NO
+/// Whether to use the with-response mode
+/// Default is NO
 @property (assign, nonatomic) BOOL isWriteWithResponse;
 
 

@@ -11,46 +11,46 @@
 NS_ASSUME_NONNULL_BEGIN
 
 typedef NS_ENUM(UInt8, JLOxSaturationType) {
-    //当前血氧饱和度
+    // Current blood oxygen saturation
     JLOxSaturation_nowSta = 0x01,
-    //最大血氧
+    // Maximum blood oxygen
     JLOxSaturation_max = 0x01 << 1,
-    //最小血氧
+    // Minimum blood oxygen
     JLOxSaturation_min = 0x01 << 2,
-    //单次测量
+    // Single measurement
     JLOxSaturation_single = 0x01 << 3
 };
 
-/// 血氧饱和度
+/// Blood oxygen saturation
 @interface JL_SDM_OxSaturation : JLSportDataModel
 
-/// 饱和度
+/// Saturation
 @property(nonatomic,assign)int staturation;
-/// 最大饱和度
+/// Maximum saturation
 @property(nonatomic,assign)uint8_t max;
-/// 最小饱和度
+/// Minimum saturation
 @property(nonatomic,assign)uint8_t min;
 
-/// 单次测量的饱和度
+/// Single-measurement saturation
 @property(nonatomic,assign)uint8_t singleStaturation;
 
-/// 是否为单次测量的数据
+/// Whether it is single-measurement data
 @property(nonatomic,assign)BOOL isSingle;
 
 
-/// 血氧饱和度
-/// 处理回复数据内容
-/// @param value 数据内容
-/// @param submask 功能标记位
+/// Blood oxygen saturation
+/// Process reply data content
+/// @param value data content
+/// @param submask function flag bits
 +(JL_SDM_OxSaturation*)responseData:(NSData *)value subMask:(NSData *)submask;
 
-/// 请求内容
+/// Request content
 +(JL_SDM_OxSaturation*)require;
 
 
-/// 请求血氧浓度
-/// @param type 类型
-/// 该类型可以同时请求多个，诸如：JLOxSaturation_nowSta | JLOxSaturation_max | JLOxSaturation_min
+/// Request blood oxygen concentration
+/// @param type type
+/// Several types can be requested at once, such as: JLOxSaturation_nowSta | JLOxSaturation_max | JLOxSaturation_min
 +(JL_SDM_OxSaturation*)requireByBit:(JLOxSaturationType)type;
 
 

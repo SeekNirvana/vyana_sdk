@@ -16,59 +16,59 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-/// 穿戴设备状态同步指令
+/// Wearable device status synchronization commands
 @interface JLWearSync : NSObject
 
 +(instancetype)share;
 
-/// 加入协议响应
-/// @param delegate 对象
+/// Add a protocol response
+/// @param delegate object
 -(void)addProtocol:(id<JLWearSyncProtocol>)delegate;
 
-/// 移除协议响应
-/// @param delegate 对象
+/// Remove a protocol response
+/// @param delegate object
 -(void)removeProtocol:(id<JLWearSyncProtocol>)delegate;
 
-/// 读取运动信息
-/// @param entity 设备entity
-/// @param block JLWearSyncInfoModel 回调
-/// 本条命令的回调通过JLWearSyncProtocol协议
+/// Read sport information
+/// @param entity device entity
+/// @param block JLWearSyncInfoModel callback
+/// The callback of this command is delivered through the JLWearSyncProtocol protocol
 ///-(void)jlWearSyncSportInfo:(JLWearSyncInfoModel *_Nonnull)model;
 -(void)w_requireSportInfoWith:(JL_EntityM *)entity Block:(JL_CB_SyncSportInfo _Nullable)block;
 
-///开始运动命令
-/// @param type 运动类型
-///        0x00 :非运动模式
-///        0x01 :室外跑步
-///        0x02 :室内跑步
-/// @param entity 设备entity
-/// @param block 命令成功与否回调
+/// Start sport command
+/// @param type sport type
+///        0x00 : non-sport mode
+///        0x01 : outdoor running
+///        0x02 : indoor running
+/// @param entity device entity
+/// @param block callback for whether the command succeeded
 -(void)w_SportStart:(uint8_t)type With:(JL_EntityM *)entity Block:(JL_CB_Status _Nullable)block;
 
-/// 结束运动命令
-/// @param entity 设备entity
-///本条命令的回调通过JLWearSyncProtocol协议
+/// End sport command
+/// @param entity device entity
+/// The callback of this command is delivered through the JLWearSyncProtocol protocol
 ///-(void)jlWearSyncStopMotion:(JLWearSyncFinishModel *_Nonnull)model With:(JL_EntityM *_Nonnull)entity;
 -(void)w_SportFinishWith:(JL_EntityM*)entity;
 
-///暂停运动命令
-/// @param entity 设备entity
-/// @param block 命令成功与否回调
+/// Pause sport command
+/// @param entity device entity
+/// @param block callback for whether the command succeeded
 -(void)w_SportPauseWith:(JL_EntityM*)entity Block:(JL_CB_Status _Nullable)block;
 
-///继续运动命令
-/// @param entity 设备entity
-/// @param block 命令成功与否回调
+/// Resume sport command
+/// @param entity device entity
+/// @param block callback for whether the command succeeded
 -(void)w_SportContinueWith:(JL_EntityM*)entity Block:(JL_CB_Status _Nullable)block;
 
-/// 读取运动实时数据
-/// @param entity 设备entity
-///本条命令的回调通过JLWearSyncProtocol协议
+/// Read real-time sport data
+/// @param entity device entity
+/// The callback of this command is delivered through the JLWearSyncProtocol protocol
 -(void)w_requireRealTimeSportInfoWith:(JL_EntityM *)entity;
 
-/// 实时数据获取时间间隔设置
-/// @param interval 时间间隔，单位：ms
-/// @param entity 设备entity
+/// Set the time interval for getting real-time data
+/// @param interval time interval, unit: ms
+/// @param entity device entity
 -(void)pr_setTimeInterval:(UInt16)interval With:(JL_EntityM *)entity;
 
 @end

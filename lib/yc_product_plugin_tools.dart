@@ -3,7 +3,7 @@ import 'dart:ui';
 import 'package:flutter/foundation.dart';
 
 
-/// 工具类
+/// Helper class
 class YcProductPluginTools {
 
    static void test() {
@@ -11,7 +11,7 @@ class YcProductPluginTools {
    }
 
 
-   /// 普通RGB颜色转换为RGB565
+   /// Convert an ordinary RGB color to RGB565
    static int colorToRGB565(Color color) {
      int red = (color.red >> 3) & 0x1F;
      int green = (color.green >> 2) & 0x3F;
