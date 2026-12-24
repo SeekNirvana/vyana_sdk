@@ -1,0 +1,3 @@
+framework module JyBleSdk {
+  header "JyBleSdk-Swift.h"
+}

@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- The ring SDK caps this permission at Android 11, and manifest merging would
+         put that cap on the app's own entry: phone GPS would then silently stop
+         working on Android 12 and later. PRANA's libraries already declare the
+         permission without a cap, so this adds nothing new to the app. -->
+    <uses-permission
+        android:name="android.permission.ACCESS_FINE_LOCATION"
+        tools:remove="android:maxSdkVersion" />
+</manifest>

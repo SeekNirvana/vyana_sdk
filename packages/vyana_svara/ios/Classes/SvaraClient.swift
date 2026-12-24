@@ -1,0 +1,586 @@
+import Foundation
+import JyBleSdk
+
+typealias Values = [String: Any?]
+
+/// The numbers of BluetoothState in vyana_sdk.
+enum ConnectionCode: Int {
+    case off = 0, on, connected, connectFailed, disconnected
+}
+
+/// One life of the ring SDK. It exists only while SVARA rings are in use.
+@MainActor
+final class SvaraClient {
+    private let client = JyRingClient()
+    private let emit: @MainActor (Values) -> Void
+    private let hold: HoldToTalk
+
+    // Raw audio the ring SDK insists on writing. Never handed out.
+    private let rawFolder = FileManager.default.temporaryDirectory
+        .appendingPathComponent("vyana_svara", isDirectory: true)
+
+    private var listening: Task<Void, Never>?
+    private var isClosed = false
+
+    init(emit: @escaping @MainActor (Values) -> Void) {
+        self.emit = emit
+        try? FileManager.default.removeItem(at: rawFolder)
+        try? FileManager.default.createDirectory(at: rawFolder, withIntermediateDirectories: true)
+        let ring = client
+        hold = HoldToTalk(rawFolder: rawFolder, makeDecoder: { try ring.makeRecordingAudioDecoder() }) { event in
+            onMain { emit(event) }
+        }
+        let hold = hold
+        try? client.setRingMicSessionFactory { request in hold.session(for: request) }
+        let events = client.makeEventStream()
+        listening = Task { [weak self] in
+            for await event in events { self?.handle(event) }
+        }
+    }
+
+    func close() async {
+        isClosed = true
+        hold.disarm()
+        // The disconnect gets a moment to reach the ring; it must not hold up
+        // the switch to another ring.
+        await withCheckedContinuation { (done: CheckedContinuation<Void, Never>) in
+            var isDone = false
+            let finish = { @MainActor in
+                if isDone { return }
+                isDone = true
+                done.resume()
+            }
+            Task { @MainActor in
+                await client.disconnect()
+                finish()
+            }
+            Task { @MainActor in
+                try? await Task.sleep(nanoseconds: 3_000_000_000)
+                finish()
+            }
+        }
+        closeNow()
+    }
+
+    func closeNow() {
+        isClosed = true
+        hold.disarm()
+        client.dispose()
+        listening?.cancel()
+        try? FileManager.default.removeItem(at: rawFolder)
+    }
+
+    // MARK: Connection
+
+    private var devices: [UUID: RingDevice] = [:]
+    private var current: UUID?
+    private var isConnected = false
+    private var lastReported = ConnectionCode.on
+    private var scanNumber = 0
+    private var isScanning = false
+    private var isConnecting = false
+
+    /// Cheap: asked several times a second.
+    var connection: ConnectionCode {
+        switch client.bluetoothAvailability() {
+        case .poweredOff, .permissionDenied, .unsupported: return .off
+        default: return lastReported == .off ? .on : lastReported
+        }
+    }
+
+    private func report(_ code: ConnectionCode) {
+        if code == lastReported { return }
+        lastReported = code
+        var event: Values = ["type": "connection", "state": code.rawValue]
+        if code == .connected, let current {
+            event["device"] = devices[current].map(values) ?? ["id": current.uuidString]
+        }
+        emit(event)
+    }
+
+    private func handle(_ event: RingEvent) {
+        switch event {
+        case .bluetoothAvailabilityChanged(let availability):
+            switch availability {
+            case .available:
+                if lastReported == .off { report(.on) }
+            case .poweredOff:
+                isConnected = false
+                report(.off)
+            default: break
+            }
+        case .connectionStateChanged(let state): handle(state)
+        case .discovered(let device): devices[device.id] = device
+        case .recordingFileCountChanged(let count):
+            emit(["type": "recordingCount", "count": count])
+        case .liveHealthReading(let reading): handle(reading)
+        case .liveMeasurementStateChanged(let state): handle(state)
+        case .longPressVoice(let event): hold.button(event)
+        default: break
+        }
+    }
+
+    private func handle(_ state: RingConnectionState) {
+        switch state {
+        case .connected(let id):
+            current = id
+            isConnected = true
+            report(.connected)
+        case .idle, .disconnected, .failed:
+            guard isConnected else { return }
+            isConnected = false
+            hold.connectionLost()
+            report(.disconnected)
+        default: break
+        }
+    }
+
+    func scan(millis: Int) async throws -> [Values] {
+        // A connected ring does not advertise, and a scan would only disturb it.
+        if isConnected, let current, let device = devices[current] { return [values(device)] }
+        devices.removeAll()
+        try await search(millis: millis) { false }
+        return devices.values.filter(\.isRing).map(values)
+    }
+
+    /// Scans until `isFound`, `stopScan` or the end of the time.
+    private func search(millis: Int, isFound: () -> Bool) async throws {
+        stopScan()
+        scanNumber += 1
+        let number = scanNumber
+        // Right after the start, iOS has not yet said whether Bluetooth is on.
+        for _ in 0..<30 where client.bluetoothAvailability() == .unknown {
+            try await pause(millis: 100)
+        }
+        guard number == scanNumber, !isClosed else { return }
+        try client.startScanning()
+        isScanning = true
+        let end = Date().addingTimeInterval(Double(millis) / 1000)
+        while number == scanNumber, isScanning, !isClosed, !isFound(), Date() < end {
+            try await pause(millis: 100)
+        }
+        // Not if it was stopped already: a newer scan may be running.
+        if number == scanNumber { stopScan() }
+    }
+
+    private func pause(millis: UInt64) async throws {
+        try await Task.sleep(nanoseconds: millis * 1_000_000)
+    }
+
+    func stopScan() {
+        guard isScanning else { return }
+        isScanning = false
+        client.stopScanning()
+    }
+
+    func connect(id: String) async throws {
+        guard let uuid = UUID(uuidString: id) else {
+            throw RingError(.unsupportedDevice, "Not a ring identifier")
+        }
+        stopScan()
+        try await connecting {
+            do {
+                try await client.connect(to: uuid)
+            } catch {
+                report(.connectFailed)
+                throw error
+            }
+            handle(.connected(uuid))
+        }
+    }
+
+    func reconnect(id: String, macAddress: String, millis: Int) async throws -> Bool {
+        func isSaved(_ device: RingDevice) -> Bool {
+            device.id.uuidString.caseInsensitiveCompare(id) == .orderedSame
+                || (!macAddress.isEmpty
+                    && device.protocolMacAddress.caseInsensitiveCompare(macAddress) == .orderedSame)
+        }
+        stopScan()
+        do {
+            return try await connecting {
+                if case .connected(let connected) = client.currentConnectionState() {
+                    let isOther = devices[connected].map { !isSaved($0) }
+                        ?? (connected.uuidString.caseInsensitiveCompare(id) != .orderedSame)
+                    if !isOther {
+                        handle(.connected(connected))
+                        return true
+                    }
+                    await client.disconnect()
+                }
+                devices.removeAll()
+                try await search(millis: millis) { devices.values.contains(where: isSaved) }
+                guard let device = devices.values.first(where: isSaved), !isClosed else { return false }
+                try await client.connect(to: device.id)
+                handle(.connected(device.id))
+                return true
+            }
+        } catch is RingError {
+            return false
+        }
+    }
+
+    private func connecting<T>(_ action: () async throws -> T) async throws -> T {
+        if isConnecting { throw RingError(.busy, "A connection is already being made") }
+        isConnecting = true
+        defer { isConnecting = false }
+        return try await action()
+    }
+
+    func disconnect() async { await client.disconnect() }
+
+    /// Returns whether the user has to forget the ring in system settings. iOS
+    /// gives apps no way to do that.
+    func unpair() async throws -> Bool {
+        let isPairedWithPhone = client.hasCurrentHIDGattService()
+        if isPairedWithPhone {
+            do {
+                _ = try await client.clearSystemBluetoothBindingInfo()
+            } catch let error as RingError {
+                // A ring that is out of reach cannot be told, but can be let go of.
+                // One that refuses because it has no pairing needs nothing.
+                switch error.category {
+                case .notConnected, .connectionLost, .bluetoothUnavailable, .unsupportedOperation: break
+                default: throw error
+                }
+            }
+        }
+        await client.disconnect()
+        current = nil
+        return isPairedWithPhone
+    }
+
+    // MARK: Commands
+
+    // One command at a time; the SDK answers a second one with "busy".
+    private var lastCommand: Task<Void, Never>?
+
+    private func command<T>(_ action: @escaping @MainActor () async throws -> T) async throws -> T {
+        let previous = lastCommand
+        let task = Task { @MainActor in
+            await previous?.value
+            return try await action()
+        }
+        lastCommand = Task { @MainActor in _ = try? await task.value }
+        return try await task.value
+    }
+
+    func summary() async throws -> Values {
+        try await command { [client] in
+            let summary = try await client.readDeviceSummary()
+            let can = summary.capabilities
+            return [
+                "batteryPercent": summary.battery.percent,
+                "charging": summary.battery.charging,
+                "firmwareVersion": summary.deviceInfo.firmwareVersion,
+                "macAddress": summary.deviceInfo.macAddress,
+                "features": [
+                    "heartRate": can.heartRate,
+                    "bloodOxygen": can.bloodOxygen,
+                    "temperature": can.temperature,
+                    "stress": can.pressure,
+                    "hrv": can.hrv,
+                    "history": can.healthData,
+                    "holdToTalk": can.longPressRingMicrophone,
+                    "ringRecordings": can.localOfflineRecording && can.offlineRecordingUpload,
+                    "factoryReset": can.supportsMaintenance(.factoryResetAndReboot),
+                ],
+            ]
+        }
+    }
+
+    func factoryReset() async throws {
+        try await command { [client] in
+            let result = try await client.performMaintenance(.factoryResetAndReboot)
+            if !result.deviceConfirmed {
+                throw RingError(.protocolViolation, "The ring did not confirm the reset")
+            }
+        }
+    }
+
+    func history(days: Int) async throws -> [Values] {
+        try await command { [client] in
+            var samples: [Values] = []
+            for day in 0..<min(max(days, 1), 7) {
+                samples += try await client.readCombinedHealthHistory(dayOffset: day).samples.map(values)
+            }
+            return samples
+        }
+    }
+
+    func activity() async throws -> Values {
+        try await command { [client] in
+            let step = try await client.readCurrentStep()
+            return [
+                "t": Int(step.deviceLocalSeconds),
+                "steps": Int(step.steps),
+                "calories": Int(step.caloriesKilocalories),
+                "distance": Int(step.distanceMeters),
+            ]
+        }
+    }
+
+    func setMonitoring(metric: String, enabled: Bool, interval: Int) async throws -> Values {
+        guard let metric = RingAutoMeasurementMetric(rawValue: metric) else { throw unknown(metric) }
+        return try await command { [client] in
+            let stored = try await client.setAutoMeasurement(
+                metric,
+                schedule: RingAutoMeasurementSchedule(
+                    startHour: 0, startMinute: 0, endHour: 23, endMinute: 59,
+                    enabled: enabled, intervalMinutes: UInt8(clamping: interval)))
+            return ["enabled": stored.enabled, "interval": Int(stored.intervalMinutes)]
+        }
+    }
+
+    private func unknown(_ name: String) -> RingError {
+        RingError(.unsupportedOperation, "Unknown name \(name)")
+    }
+
+    // MARK: Live readings
+
+    func startMeasurement(_ name: String) async throws {
+        guard let kind = RingLiveMeasurementKind(rawValue: name) else { throw unknown(name) }
+        try await command { [client] in
+            switch kind {
+            case .heartRate: try await client.startHeartRateMeasurement()
+            case .bloodOxygen: try await client.startBloodOxygenMeasurement()
+            case .temperature: try await client.startTemperatureMeasurement()
+            case .stress: try await client.startStressMeasurement()
+            @unknown default: throw RingError(.unsupportedOperation, "Unknown measurement")
+            }
+        }
+    }
+
+    func stopMeasurement(_ name: String) async throws {
+        guard let kind = RingLiveMeasurementKind(rawValue: name) else { throw unknown(name) }
+        try await command { [client] in
+            switch kind {
+            case .heartRate: try await client.stopHeartRateMeasurement()
+            case .bloodOxygen: try await client.stopBloodOxygenMeasurement()
+            case .temperature: try await client.stopTemperatureMeasurement()
+            case .stress: try await client.stopStressMeasurement()
+            @unknown default: throw RingError(.unsupportedOperation, "Unknown measurement")
+            }
+        }
+    }
+
+    private func handle(_ reading: RingLiveHealthReading) {
+        let kind: String
+        let value: Any
+        let seconds: UInt64
+        switch reading {
+        case .heartRate(let reading):
+            (kind, value, seconds) = ("heartRate", Int(reading.bpm), reading.deviceLocalSeconds)
+        case .bloodOxygen(let reading):
+            (kind, value, seconds) = ("bloodOxygen", Int(reading.percent), reading.deviceLocalSeconds)
+        case .temperature(let reading):
+            (kind, value, seconds) = ("temperature", reading.celsius, reading.deviceLocalSeconds)
+        case .healthData(let reading):
+            // Only the stress index. The blood pressure and glucose in the same
+            // message are not measured by this ring.
+            (kind, value, seconds) = ("stress", Int(reading.pressure), reading.deviceLocalSeconds)
+        @unknown default: return
+        }
+        emit(["type": "reading", "kind": kind, "value": value, "t": Int(seconds)])
+    }
+
+    private var phases: [RingLiveMeasurementKind: String] = [:]
+
+    private func handle(_ state: RingLiveMeasurementState) {
+        let name: String
+        switch state.phase {
+        case .starting, .measuring: name = "measuring"
+        case .finished: name = "completed"
+        case .stopped: name = "stopped"
+        case .failed: name = "failed"
+        case .idle:
+            phases[state.kind] = nil
+            return
+        default: return
+        }
+        if phases.updateValue(name, forKey: state.kind) == name { return }
+        emit(["type": "measurement", "kind": state.kind.rawValue, "state": name])
+    }
+
+    // MARK: Hold to talk
+
+    func arm(destination: String, directory: String, streamsAudio: Bool) throws {
+        let folder = URL(fileURLWithPath: directory, isDirectory: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        hold.arm(.init(destination: destination, folder: folder, streamsAudio: streamsAudio))
+    }
+
+    func disarm() { hold.disarm() }
+
+    // Never .translation: it makes the ring paste into whatever has the focus.
+    func voiceHandled(destination: String) async throws {
+        try await command { [client] in
+            try await client.notifyVoiceProcessingCompleted(destination == "assistant" ? .ai : .recording)
+        }
+    }
+
+    // MARK: Recordings on the ring
+
+    func recordings() async throws -> Values {
+        try await command { [client] in
+            let state = try await client.queryRecordingState()
+            let count = try await client.queryOfflineRecordingFileCount()
+            return ["count": count, "recording": state.recording]
+        }
+    }
+
+    /// Saves the ring's oldest recording. The SDK deletes it from the ring as soon
+    /// as the listener accepts the complete audio, so to keep it there the listener
+    /// refuses after saving.
+    func downloadOldest(directory: String, delete: Bool) async throws -> Values {
+        let folder = URL(fileURLWithPath: directory, isDirectory: true)
+        let decoder = try client.makeRecordingAudioDecoder()
+        let wav = WavRecording(
+            target: folder.appendingPathComponent(wavName("ring", UUID())),
+            decode: { try decoder.decode(packet: $0) })
+        let saved = Box<SavedAudio?>(nil)
+        defer {
+            wav.abort()
+            decoder.dispose()
+        }
+        var isDeleted = false
+        do {
+            isDeleted = try await transfer { event in
+                switch event {
+                case .started(let descriptor):
+                    try wav.start(runUp: descriptor.initialPlaybackTrimSamples48k / 3)
+                case .packet(let packet): try wav.append(packet.bytes)
+                case .completed(let completion):
+                    saved.value = try wav.finish(
+                        samples: completion.totalSamplesPerChannel,
+                        deviceSeconds: Int(completion.firstDeviceTimestamp ?? 0),
+                        id: completion.recordingID)
+                    if !delete { throw KeepOnRing() }
+                default: break
+                }
+            }
+        } catch {
+            // Whatever happened after the file was saved, the file is good.
+            if saved.value == nil { throw error }
+        }
+        guard let audio = saved.value else {
+            throw RingError(.storageFailed, "The recording was not saved")
+        }
+        return [
+            "path": audio.url.path,
+            "millis": audio.millis,
+            "t": audio.deviceSeconds,
+            "id": audio.id,
+            "deleted": isDeleted,
+        ]
+    }
+
+    /// Deletes the ring's oldest recording if it is the one called `id`. The ring
+    /// can only delete at the end of a transfer, so it is received once more.
+    func deleteOldest(id: String) async throws -> Bool {
+        let isOther = Box(false)
+        do {
+            return try await transfer { event in
+                if case .completed(let completion) = event, completion.recordingID != id {
+                    isOther.value = true
+                    throw KeepOnRing()
+                }
+            }
+        } catch {
+            if isOther.value { return false }
+            throw error
+        }
+    }
+
+    private func transfer(_ listener: @escaping RecordingAudioProcessingListener) async throws -> Bool {
+        let raw = rawFolder.appendingPathComponent("\(UUID().uuidString).raw.opus")
+        defer { try? FileManager.default.removeItem(at: raw) }
+        let lastProgress = Box(Date.distantPast)
+        let result = try await client.downloadOldestRecording(
+            processedRawDestination: raw,
+            onProgress: { [weak self] progress in
+                // Often enough for a progress bar.
+                let now = Date()
+                if now.timeIntervalSince(lastProgress.value) < 0.1 { return }
+                lastProgress.value = now
+                onMain {
+                    self?.emit([
+                        "type": "download",
+                        "received": progress.receivedPacketCount,
+                        "total": progress.totalPacketCount,
+                    ])
+                }
+            },
+            listener: listener)
+        if case .acknowledged = result.ack { return true }
+        return false
+    }
+
+    func cancelDownload() async throws { try await client.cancelOfflineRecordingUpload() }
+}
+
+/// Thrown to the SDK so that it does not delete the recording from the ring.
+private struct KeepOnRing: Error {}
+
+/// A value that callbacks from other threads may set.
+final class Box<Value>: @unchecked Sendable {
+    private let lock = NSLock()
+    private var stored: Value
+
+    init(_ value: Value) { stored = value }
+
+    var value: Value {
+        get {
+            lock.lock()
+            defer { lock.unlock() }
+            return stored
+        }
+        set {
+            lock.lock()
+            defer { lock.unlock() }
+            stored = newValue
+        }
+    }
+}
+
+/// Runs on the main thread, in the order of the calls.
+private func onMain(_ action: @escaping @MainActor () -> Void) {
+    DispatchQueue.main.async { MainActor.assumeIsolated(action) }
+}
+
+func wavName(_ prefix: String, _ session: UUID) -> String {
+    let format = DateFormatter()
+    format.locale = Locale(identifier: "en_US_POSIX")
+    format.dateFormat = "yyyyMMdd-HHmmss"
+    return "svara-\(prefix)-\(format.string(from: Date()))-\(session.uuidString.prefix(8).lowercased()).wav"
+}
+
+private extension RingDevice {
+    // The type can still be unknown (0) for a ring that iOS lists as connected.
+    var isRing: Bool { productType <= 1 }
+}
+
+private func values(_ device: RingDevice) -> Values {
+    [
+        "id": device.id.uuidString,
+        "name": device.displayName,
+        "macAddress": device.protocolMacAddress,
+        "rssi": device.rssi,
+        "firmwareVersion": device.firmwareVersion,
+    ]
+}
+
+private func values(_ sample: RingHealthHistorySample) -> Values {
+    [
+        "t": Int(sample.deviceLocalSeconds),
+        "steps": Int(sample.steps),
+        "calories": Int(sample.caloriesKilocalories),
+        "distance": Int(sample.distanceMeters),
+        "sleep": sample.sleepQuality,
+        "hr": sample.heartRate,
+        "spo2": sample.bloodOxygen,
+        "temp": sample.temperatureCelsius,
+        // The raw value, as on Android. Dart turns it into milliseconds for both.
+        "hrv": sample.hrv,
+        "stress": sample.pressure,
+    ]
+}
