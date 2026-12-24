@@ -17,6 +17,7 @@ import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.Looper;
 import android.provider.CalendarContract;
 import android.text.TextUtils;
 import android.util.Log;
@@ -54,6 +55,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 
@@ -135,6 +137,59 @@ public class YcProductPluginDevice {
         } else {
             result.success(false);
         }
+    }
+
+    // The SDK gives one connect attempt 10 s and may retry; past this, answer and
+    // let the caller fall back to a scan.
+    private static final long RECONNECT_TIMEOUT_MS = 15000;
+
+    /**
+     * Reconnects to a saved ring by its MAC address, without a scan.
+     * Answers exactly once: true when that ring is connected, false otherwise.
+     *
+     * YCBTClient.reconnectDevice is not used: it starts a scan of its own and may
+     * answer more than once or not at all. This is the SDK's own auto-reconnect
+     * path instead (BluetoothAdapter.getRemoteDevice, then connectBleDevice).
+     */
+    public static void reconnectDevice(Context context, Object arguments, @NonNull MethodChannel.Result result) {
+        final Handler main = new Handler(Looper.getMainLooper());
+        final OneAnswer answer = new OneAnswer(value -> main.post(() -> result.success(value)));
+
+        final String mac = arguments instanceof String
+                ? ((String) arguments).trim().toUpperCase(Locale.ROOT) : "";
+        BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
+        if (!BluetoothAdapter.checkBluetoothAddress(mac) || adapter == null
+                || !hasPermission(context) || !adapter.isEnabled()) {
+            answer.give(false);
+            return;
+        }
+        if (isConnectedTo(mac)) {
+            answer.give(true);
+            return;
+        }
+
+        stopNamelessRingScan();
+        BluetoothDevice device = null;
+        for (Map<String, BluetoothDevice> scanned : deviceList) {
+            if (scanned.containsKey(mac)) device = scanned.get(mac);
+        }
+        try {
+            if (device == null) device = adapter.getRemoteDevice(mac);
+            main.postDelayed(() -> answer.give(isConnectedTo(mac)), RECONNECT_TIMEOUT_MS);
+            // false means the SDK did not start and will not call back: another
+            // ring is connected or connecting, or a permission is missing.
+            boolean started = YCBTClient.connectBleDevice(device,
+                    code -> answer.give(0 == code || isConnectedTo(mac)));
+            if (!started) answer.give(isConnectedTo(mac));
+        } catch (RuntimeException e) { // a permission revoked meanwhile, or an SDK failure
+            Log.d("LHY", "reconnectDevice failed: " + e);
+            answer.give(false);
+        }
+    }
+
+    private static boolean isConnectedTo(String mac) {
+        return YCBTClient.connectState() == Constants.BLEState.ReadWriteOK
+                && mac.equalsIgnoreCase(YCBTClient.getBindDeviceMac());
     }
 
     /**

@@ -34,6 +34,70 @@ extension YcProductPlugin {
         }
     }
     
+    /// Reconnects to a saved ring by its CoreBluetooth identifier, without a scan.
+    /// Answers exactly once: true when that ring is connected, false otherwise.
+    /// - Parameters:
+    ///   - arguments: the saved identifier (UUID string)
+    ///   - result: true or false
+    public func reconnectDevice(_ arguments: Any?, result: @escaping FlutterResult) {
+        
+        // The SDK can report more than one state for one attempt, or none.
+        var answered = false
+        func answer(_ connected: Bool) {
+            DispatchQueue.main.async {
+                if answered { return }
+                answered = true
+                result(connected)
+            }
+        }
+        
+        guard let text = arguments as? String,
+              let saved = UUID(uuidString: text) else {
+            answer(false)
+            return
+        }
+        
+        func isConnected() -> Bool {
+            guard let current = YCProduct.shared.currentPeripheral else { return false }
+            return current.identifier == saved && current.state == .connected
+        }
+        
+        func connect() {
+            if isConnected() {
+                answer(true)
+                return
+            }
+            // One ring at a time: never take over from another connected ring.
+            if YCProduct.shared.currentPeripheral?.state == .connected {
+                answer(false)
+                return
+            }
+            guard let device = YCProduct.getDeviceByUUID(saved.uuidString) else {
+                answer(false)
+                return
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 15) { answer(isConnected()) }
+            YCProduct.connectDevice(device) { state, _ in
+                if state == .connected {
+                    answer(true)
+                } else if state != .poweredOn {
+                    answer(isConnected())
+                }
+            }
+        }
+        
+        // Right after the app starts, Bluetooth has not reported its state yet and
+        // iOS returns no saved device; give it up to 3 seconds.
+        func connectWhenReady(_ triesLeft: Int) {
+            if YCProduct.shared.centralManagerState == .unknow && triesLeft > 0 {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { connectWhenReady(triesLeft - 1) }
+                return
+            }
+            connect()
+        }
+        connectWhenReady(12)
+    }
+    
     /// 断开连接
     /// - Parameters:
     ///   - arguments: <#arguments description#>

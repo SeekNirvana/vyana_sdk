@@ -73,6 +73,11 @@ abstract class YcProductPluginPlatform extends PlatformInterface {
     throw UnimplementedError('connectDevice has not been implemented.');
   }
 
+  /// Reconnects to a saved ring without a scan.
+  Future<bool> reconnectDevice({String? deviceIdentifier, String? macAddress}) {
+    throw UnimplementedError('reconnectDevice has not been implemented.');
+  }
+
   // 断开连接
   Future<bool?> disconnectDevice({String deviceIdentifier = ""}) {
     throw UnimplementedError('disconnectDevice has not been implemented.');

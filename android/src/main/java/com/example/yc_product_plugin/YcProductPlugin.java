@@ -164,6 +164,10 @@ public class YcProductPlugin implements FlutterPlugin, ActivityAware, MethodCall
         YcProductPluginDevice.connectDevice(arguments, result);
         break;
 
+      case "reconnectDevice":
+        YcProductPluginDevice.reconnectDevice(context, arguments, result);
+        break;
+
       case "disconnectDevice":
         YcProductPluginDevice.disConnectDevice(arguments, result);
         break;

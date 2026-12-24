@@ -220,6 +220,41 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
         "connectDevice", deviceIdentifier);
   }
 
+  static final RegExp _macPattern =
+      RegExp(r'^[0-9A-Fa-f]{2}(:[0-9A-Fa-f]{2}){5}$');
+
+  /// The address the platform reconnects by, or null when nothing usable was
+  /// saved: a MAC address on Android, the CoreBluetooth identifier on iOS.
+  @visibleForTesting
+  static String? reconnectAddress(
+      {String? deviceIdentifier, String? macAddress, required bool isAndroid}) {
+    final saved = [macAddress, deviceIdentifier]
+        .whereType<String>()
+        .map((value) => value.trim())
+        .where((value) => value.isNotEmpty);
+    for (final value in saved) {
+      if (_macPattern.hasMatch(value) == isAndroid) return value;
+    }
+    return null;
+  }
+
+  @override
+  Future<bool> reconnectDevice(
+      {String? deviceIdentifier, String? macAddress}) async {
+    final address = reconnectAddress(
+        deviceIdentifier: deviceIdentifier,
+        macAddress: macAddress,
+        isAndroid: Platform.isAndroid);
+    if (address == null) return false;
+    try {
+      return await methodChannel.invokeMethod<bool>(
+              "reconnectDevice", address) ??
+          false;
+    } on PlatformException {
+      return false;
+    }
+  }
+
   @override
   Future<bool?> disconnectDevice({String deviceIdentifier = ""}) async {
     return await methodChannel.invokeMethod<bool>(

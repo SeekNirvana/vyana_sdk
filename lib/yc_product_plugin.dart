@@ -110,6 +110,22 @@ extension BleInit on YcProductPlugin {
     return result;
   }
 
+  /// Reconnects to a saved ring without a scan.
+  ///
+  /// Pass what was saved when the ring was paired: [deviceIdentifier]
+  /// (iOS identifier, or the MAC address on Android) and [macAddress].
+  /// Android uses the MAC address, iOS the identifier.
+  ///
+  /// Completes once, within about 18 seconds. `true` means that ring is
+  /// connected. `false` means it is not (out of range, Bluetooth off, no
+  /// permission, unknown to this phone, or another ring is connected); fall
+  /// back to [scanDevice] and [connectDevice].
+  Future<bool> reconnectDevice(
+      {String? deviceIdentifier, String? macAddress}) {
+    return YcProductPluginPlatform.instance.reconnectDevice(
+        deviceIdentifier: deviceIdentifier, macAddress: macAddress);
+  }
+
   /// 断开连接
   Future<bool?> disconnectDevice() async {
     final result = await YcProductPluginPlatform.instance

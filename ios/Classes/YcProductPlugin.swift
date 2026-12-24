@@ -165,6 +165,9 @@ extension YcProductPlugin {
         case "connectDevice":
             connectDevice(call.arguments, result: result)
             
+        case "reconnectDevice":
+            reconnectDevice(call.arguments, result: result)
+            
         case "disconnectDevice":
             disConnectDevice(call.arguments, result: result)
             
