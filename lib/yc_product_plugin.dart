@@ -2,16 +2,16 @@ import 'yc_product_plugin_platform_interface.dart';
 
 import 'dart:io';
 
-// 导入数据类型
+// Export the data types
 import 'yc_product_plugin_data_type.dart';
 export 'yc_product_plugin_data_type.dart';
 export 'yc_product_plugin_tools.dart';
 
-/*版本号*/
+/* Version */
 const String PLUGIN_VERION = "0.0.2";
 
 class YcProductPlugin {
-  /// 连接设备
+  /// Connect a device
   BluetoothDevice? connectedDevice;
 
   // Future<BluetoothDevice?> get con async {
@@ -22,44 +22,44 @@ class YcProductPlugin {
   //   return connectedDevice;
   // }
 
-  /// 实列化
+  /// Instance
   static final YcProductPlugin _instance = YcProductPlugin._init();
 
-  /// 工厂构造蓝牙类
+  /// Factory constructor
   factory YcProductPlugin() {
     return _instance;
   }
 
-  /// 私有化命名构造
+  /// Private named constructor
   YcProductPlugin._init();
 }
 
-/*基本信息*/
+/* Basic information */
 extension PluginInfo on YcProductPlugin {
-  /*获取当前插件的版本*/
+  /* Get the plugin's version */
   String getPluginVersion() {
     return PLUGIN_VERION;
   }
 
-  /*当前手机系统版本*/
+  /* The phone's system version */
   Future<String?> getPlatformVersion() {
     return YcProductPluginPlatform.instance.getPlatformVersion();
   }
 }
 
-// MARK: - 蓝牙操作
+// MARK: - Bluetooth
 extension BleInit on YcProductPlugin {
-  /// 插件初始化
-  /// isReconnectEnable 是否设置回连
-  /// isLogEnable 是否开启回连
+  /// Initialize the plugin
+  /// isReconnectEnable whether to reconnect
+  /// isLogEnable whether to write logs
   Future<void> initPlugin(
       {bool isReconnectEnable = true, bool isLogEnable = false}) {
     return YcProductPluginPlatform.instance.initPlugin(
         isReconnectEnable: isReconnectEnable, isLogEnable: isLogEnable);
   }
 
-  /// 设置回连是否有效
-  /// 此方法暂进只能在iOS中使用
+  /// Set whether reconnecting is on
+  /// For now this method works on iOS only
   Future<void> setReconnectEnabled({bool isReconnectEnable = true}) {
     // if (Platform.isAndroid) {
     //   throw ("Android Not Support");
@@ -69,22 +69,22 @@ extension BleInit on YcProductPlugin {
         .setReconnectEnabled(isReconnectEnable);
   }
 
-  /// 开启监听
+  /// Start listening
   void onListening(void Function(dynamic event) onData) {
     return YcProductPluginPlatform.instance.onListening(onData);
   }
 
-  /// 停止监听
+  /// Stop listening
   void cancelListening() {
     return YcProductPluginPlatform.instance.cancelListening();
   }
 
-  /// 清除队列
+  /// Clear the queue
   Future<void> clearQueue() {
     return YcProductPluginPlatform.instance.clearQueue();
   }
 
-  ///重置配对过程
+  /// Reset pairing
   Future<void> resetBond() {
     return YcProductPluginPlatform.instance.resetBond();
   }
@@ -93,24 +93,40 @@ extension BleInit on YcProductPlugin {
     return YcProductPluginPlatform.instance.exitScanDevice();
   }
 
-  /// 扫描设备
+  /// Scan for devices
   Future<List<BluetoothDevice>?> scanDevice({int time = 6}) {
     return YcProductPluginPlatform.instance.scanDevice(time: time);
   }
 
-  /// 停止扫描设备
+  /// Stop scanning for devices
   Future<void> stopScanDevice() {
     return YcProductPluginPlatform.instance.stopScanDevice();
   }
 
-  /// 连接设备
+  /// Connect a device
   Future<bool?> connectDevice(BluetoothDevice device) async {
     final result = await YcProductPluginPlatform.instance
         .connectDevice(device.deviceIdentifier);
     return result;
   }
 
-  /// 断开连接
+  /// Reconnects to a saved ring without a scan.
+  ///
+  /// Pass what was saved when the ring was paired: [deviceIdentifier]
+  /// (iOS identifier, or the MAC address on Android) and [macAddress].
+  /// Android uses the MAC address, iOS the identifier.
+  ///
+  /// Completes once, within about 18 seconds. `true` means that ring is
+  /// connected. `false` means it is not (out of range, Bluetooth off, no
+  /// permission, unknown to this phone, or another ring is connected); fall
+  /// back to [scanDevice] and [connectDevice].
+  Future<bool> reconnectDevice(
+      {String? deviceIdentifier, String? macAddress}) {
+    return YcProductPluginPlatform.instance.reconnectDevice(
+        deviceIdentifier: deviceIdentifier, macAddress: macAddress);
+  }
+
+  /// Disconnected
   Future<bool?> disconnectDevice() async {
     final result = await YcProductPluginPlatform.instance
         .disconnectDevice(deviceIdentifier: "");
@@ -122,12 +138,12 @@ extension BleInit on YcProductPlugin {
     return result;
   }
 
-  /// 获取蓝牙状态，返回值 使用  BluetoothState 来判断
+  /// Get the Bluetooth state. Compare the return value with BluetoothState
   Future<int?> getBluetoothState() {
     return YcProductPluginPlatform.instance.getBluetoothState();
   }
 
-  /// 获取设备功能列表
+  /// Get the device's feature list
   Future<DeviceFeature?> getDeviceFeature({BluetoothDevice? device}) async {
     final currentDeviceFeature =
         await YcProductPluginPlatform.instance.getDeviceFeature();
@@ -136,33 +152,33 @@ extension BleInit on YcProductPlugin {
   }
 }
 
-// MARK: - 健康数据
+// MARK: - Health data
 extension HealthData on YcProductPlugin {
-  /// 同步健康历史数据
-  /// healthDataType - HealthDataType 数据类型
-  /// 回值类型  Map {"code": PluginState, "data": list }
+  /// Sync the health history
+  /// healthDataType - a HealthDataType value
+  /// Returns a Map {"code": PluginState, "data": list }
   Future<PluginResponse<List>?> queryDeviceHealthData(int healthDataType) {
     return YcProductPluginPlatform.instance
         .queryDeviceHealthData(healthDataType);
   }
 
-  /// 删除健康历史数据
-  /// healthDataType - HealthDataType 数据类型
-  /// 返回值类型       -  PluginState 数据类型
+  /// Delete the health history
+  /// healthDataType - a HealthDataType value
+  /// Returns a PluginState value
   Future<PluginResponse?> deleteDeviceHealthData(int healthDataType) {
     return YcProductPluginPlatform.instance
         .deleteDeviceHealthData(healthDataType);
   }
 }
 
-// MARK: - 查询设备信息
+// MARK: - Device information
 extension QueryDeviceData on YcProductPlugin {
-  /// 查询设备的基本信息
+  /// Query the device's basic information
   Future<PluginResponse<DeviceBasicInfo>?> queryDeviceBasicInfo() {
     return YcProductPluginPlatform.instance.queryDeviceBasicInfo();
   }
 
-  /// 查询设备mac地址
+  /// Query the device's MAC address
   Future<PluginResponse<String>?> queryDeviceMacAddress() async {
     final value =
         await YcProductPluginPlatform.instance.queryDeviceMacAddress();
@@ -172,7 +188,7 @@ extension QueryDeviceData on YcProductPlugin {
     return value;
   }
 
-  /// 查询设备型号
+  /// Query the device model
   Future<PluginResponse<String>?> queryDeviceModel(
       {BluetoothDevice? device}) async {
     final value = await YcProductPluginPlatform.instance.queryDeviceModel();
@@ -182,7 +198,7 @@ extension QueryDeviceData on YcProductPlugin {
     return value;
   }
 
-  /// 查询设备平台
+  /// Query the device's platform
   Future<PluginResponse<DeviceMcuPlatform>?> queryDeviceMCU(
       {BluetoothDevice? device}) async {
     final value = await YcProductPluginPlatform.instance.queryDeviceMCU();
@@ -193,37 +209,37 @@ extension QueryDeviceData on YcProductPlugin {
   }
 }
 
-// MARK: - 设置设备
+// MARK: - Device settings
 extension SetDeviceData on YcProductPlugin {
-  /// 设置时间(同步手机时间)
+  /// Set the time (to the phone's time)
   Future<PluginResponse?> setDeviceSyncPhoneTime() {
     return YcProductPluginPlatform.instance.setDeviceSyncPhoneTime();
   }
 
-  /// 设置运动步数目标
+  /// Set the step goal
   Future<PluginResponse?> setDeviceStepGoal(int step) {
     return YcProductPluginPlatform.instance.setDeviceStepGoal(step);
   }
 
-  /// 设置睡眠目标
+  /// Set the sleep goal
   Future<PluginResponse?> setDeviceSleepGoal(int hour, int minute) {
     return YcProductPluginPlatform.instance.setDeviceSleepGoal(hour, minute);
   }
 
-  /// 设置用户信息
+  /// Set the user information
   Future<PluginResponse?> setDeviceUserInfo(
       int height, int weight, int age, DeviceUserGender gender) {
     return YcProductPluginPlatform.instance
         .setDeviceUserInfo(height, weight, age, gender);
   }
 
-  /// 肤色设置
+  /// Skin color setting
   Future<PluginResponse?> setDeviceSkinColor(
       {DeviceSkinColorLevel level = DeviceSkinColorLevel.yellow}) {
     return YcProductPluginPlatform.instance.setDeviceSkinColor(level: level);
   }
 
-  /// 设置单位
+  /// Set the units
   Future<PluginResponse?> setDeviceUnit(
       {DeviceDistanceUnit distance = DeviceDistanceUnit.km,
       DeviceWeightUnit weight = DeviceWeightUnit.kg,
@@ -241,30 +257,30 @@ extension SetDeviceData on YcProductPlugin {
         uricAcid: uricAcid);
   }
 
-  /// 防丢设置
+  /// Anti-loss setting
   Future<PluginResponse?> setDeviceAntiLost(bool isEnable) {
     return YcProductPluginPlatform.instance.setDeviceAntiLost(isEnable);
   }
 
-  /// 设置勿扰
+  /// Set do not disturb
   Future<PluginResponse?> setDeviceNotDisturb(bool isEnable, int startHour,
       int startMinute, int endHour, int endMinute) {
     return YcProductPluginPlatform.instance.setDeviceNotDisturb(
         isEnable, startHour, startMinute, endHour, endMinute);
   }
 
-  /// 设置语言
+  /// Set the language
   /// language - DeviceLanguageType
   Future<PluginResponse?> setDeviceLanguage(int language) {
     return YcProductPluginPlatform.instance.setDeviceLanguage(language);
   }
 
-  /// 久坐提醒
-  /// isEnable 是否开启
-  /// startXXX 开始时间
-  /// endXXX  结束时间
-  /// interval 15 ~ 60 分钟，其它值不可以使用
-  /// repeat 重复，星期设置 DeviceWeekDay
+  /// Sedentary reminder
+  /// isEnable whether it is on
+  /// startXXX start time
+  /// endXXX  end time
+  /// interval 15 to 60 minutes; other values cannot be used
+  /// repeat the days of the week, as DeviceWeekDay
   Future<PluginResponse?> setDeviceSedentary(
       bool isEnable,
       int startHour1,
@@ -291,27 +307,27 @@ extension SetDeviceData on YcProductPlugin {
         repeat);
   }
 
-  /// 左右手设置
+  /// Left or right hand
   Future<PluginResponse?> setDeviceWearingPosition(
       DeviceWearingPositionType wearingPosition) {
     return YcProductPluginPlatform.instance
         .setDeviceWearingPosition(wearingPosition);
   }
 
-  /// 手机系统设置
+  /// The phone's system
   Future<PluginResponse?> setPhoneSystemInfo() {
     return YcProductPluginPlatform.instance.setPhoneSystemInfo();
   }
 
-  /// 通知开关(ANCS)
-  /// items - DeviceInfoPushType 成员
+  /// Notification switch (ANCS)
+  /// items - DeviceInfoPushType members
   Future<PluginResponse?> setDeviceInfoPush(
       bool isEnable, Set<DeviceInfoPushType> items) {
     return YcProductPluginPlatform.instance.setDeviceInfoPush(isEnable, items);
   }
 
-  /// 健康监测(心率监测)
-  /// isEnable - 开关
+  /// Health monitoring (heart rate monitoring)
+  /// isEnable - on or off
   /// interval - 1 ~ 60 min
   Future<PluginResponse?> setDeviceHealthMonitoringMode(
       {bool isEnable = true, int interval = 60}) {
@@ -321,14 +337,14 @@ extension SetDeviceData on YcProductPlugin {
 
   @Deprecated("Use setDeviceHealthMonitoringMode")
 
-  /// 温度监测
+  /// Temperature monitoring
   Future<PluginResponse?> setDeviceTemperatureMonitoringMode(
       {bool isEnable = true, int interval = 60}) {
     return YcProductPluginPlatform.instance.setDeviceTemperatureMonitoringMode(
         isEnable: isEnable, interval: interval);
   }
 
-  /// 心率报警
+  /// Heart rate alarm
   Future<PluginResponse?> setDeviceHeartRateAlarm(
       {bool isEnable = true, int maxHeartRate = 100, int minHeartRate = 30}) {
     return YcProductPluginPlatform.instance.setDeviceHeartRateAlarm(
@@ -337,7 +353,7 @@ extension SetDeviceData on YcProductPlugin {
         minHeartRate: minHeartRate);
   }
 
-  /// 血压报警
+  /// Blood pressure alarm
   Future<PluginResponse?> setDeviceBloodPressureAlarm(
       bool isEnable,
       int maximumSystolicBloodPressure,
@@ -352,57 +368,57 @@ extension SetDeviceData on YcProductPlugin {
         minimumDiastolicBloodPressure);
   }
 
-  /// 血氧报警
+  /// Blood oxygen alarm
   Future<PluginResponse?> setDeviceBloodOxygenAlarm(
       {bool isEnable = true, int minimum = 90}) {
     return YcProductPluginPlatform.instance
         .setDeviceBloodOxygenAlarm(isEnable: isEnable, minimum: minimum);
   }
 
-  /// 呼吸率报警
+  /// Respiratory rate alarm
   Future<PluginResponse?> setDeviceRespirationRateAlarm(
       bool isEnable, int maximum, int minimum) {
     return YcProductPluginPlatform.instance
         .setDeviceRespirationRateAlarm(isEnable, maximum, minimum);
   }
 
-  /// 温度报警
+  /// Temperature alarm
   Future<PluginResponse?> setDeviceTemperatureAlarm(
       bool isEnable, String maximumTemperature, String minimumTemperature) {
     return YcProductPluginPlatform.instance.setDeviceTemperatureAlarm(
         isEnable, maximumTemperature, minimumTemperature);
   }
 
-  /// 获取主题
+  /// Get the theme
   Future<PluginResponse<DeviceThemeInfo>?> queryDeviceTheme() {
     return YcProductPluginPlatform.instance.queryDeviceTheme();
   }
 
-  /// 设置主题
+  /// Set the theme
   Future<PluginResponse?> setDeviceTheme(int index) {
     return YcProductPluginPlatform.instance.setDeviceTheme(index);
   }
 
-  /// 设置睡眠提醒时间
+  /// Set the time of the sleep reminder
   Future<PluginResponse?> setDeviceSleepReminder(
       bool isEnable, int hour, int minute, Set<int> repeat) {
     return YcProductPluginPlatform.instance
         .setDeviceSleepReminder(isEnable, hour, minute, repeat);
   }
 
-  /// 抬腕亮屏
+  /// Raise the wrist to wake the screen
   Future<PluginResponse?> setDeviceWristBrightScreen(bool isEnable) {
     return YcProductPluginPlatform.instance
         .setDeviceWristBrightScreen(isEnable);
   }
 
-  /// 亮度设置
+  /// Brightness setting
   Future<PluginResponse?> setDeviceDisplayBrightness(
       DeviceDisplayBrightnessLevel level) {
     return YcProductPluginPlatform.instance.setDeviceDisplayBrightness(level);
   }
 
-  /// 设置定时任务
+  /// Set a timed task
   Future<PluginResponse?> setDevicePeriodicReminderTask(
       DevicePeriodicReminderType reminderType,
       bool isEnable,
@@ -425,63 +441,63 @@ extension SetDeviceData on YcProductPlugin {
         content);
   }
 
-  /// 生理周期
-  /// time - 开始时间 秒
-  /// duration - 经期持续天数
-  /// cycle - 经期周期
+  /// Menstrual cycle
+  /// time - start time, in seconds
+  /// duration - length of the period, in days
+  /// cycle - length of the cycle
   Future<PluginResponse?> sendDeviceMenstrualCycle(
       int time, int duration, int cycle) {
     return YcProductPluginPlatform.instance
         .sendDeviceMenstrualCycle(time, duration, cycle);
   }
 
-  /// 发送手机的UUID唯一识别码
+  /// Send the phone's unique UUID
   Future<PluginResponse?> sendPhoneUUIDToDevice(String content) {
     return YcProductPluginPlatform.instance.sendPhoneUUIDToDevice(content);
   }
 
-  /// 闹钟
+  /// Alarms
 
-  /// 恢复出厂设置
+  /// Restore the factory settings
   Future<PluginResponse?> restoreFactorySettings() {
     return YcProductPluginPlatform.instance.restoreFactorySettings();
   }
 }
 
-// MARK: - App 控制
+// MARK: - App control
 extension AppControl on YcProductPlugin {
-  /// 找设备
+  /// Find the device
   Future<PluginResponse?> findDevice(
       {int remindCount = 5, int remindInterval = 1}) {
     return YcProductPluginPlatform.instance
         .findDevice(remindCount: remindCount, remindInterval: remindInterval);
   }
 
-  /// 关机、复位、重启
+  /// Shut down, reset, restart
   Future<PluginResponse?> deviceSystemOperator(DeviceSystemOperator operator) {
     return YcProductPluginPlatform.instance.deviceSystemOperator(operator);
   }
 
-  /// 血压校准
+  /// Blood pressure calibration
   Future<PluginResponse?> bloodPressureCalibration(
       int systolicBloodPressure, int diastolicBloodPressure) {
     return YcProductPluginPlatform.instance.bloodPressureCalibration(
         systolicBloodPressure, diastolicBloodPressure);
   }
 
-  /// 温度校准
+  /// Temperature calibration
   Future<PluginResponse?> temperatureCalibration() {
     return YcProductPluginPlatform.instance.temperatureCalibration();
   }
 
-  /// 血糖标定
+  /// Blood glucose calibration
   Future<PluginResponse?> bloodGlucoseCalibration(
       DeviceBloodGlucoseCalibrationaMode mode, String value) {
     return YcProductPluginPlatform.instance
         .bloodGlucoseCalibration(mode, value);
   }
 
-  /// 发送天气
+  /// Send the weather
   Future<PluginResponse?> sendTodayWeather(DeviceWeatherType weatherType,
       int lowestTemperature, int highestTemperature, int realTimeTemperature) {
     return YcProductPluginPlatform.instance.sendTodayWeather(weatherType,
@@ -493,166 +509,166 @@ extension AppControl on YcProductPlugin {
     return YcProductPluginPlatform.instance.waveDataUpload(state, dataType);
   }
 
-  /// 发送明日天气
+  /// Send tomorrow's weather
   Future<PluginResponse?> sendTomorrowWeather(DeviceWeatherType weatherType,
       int lowestTemperature, int highestTemperature, int realTimeTemperature) {
     return YcProductPluginPlatform.instance.sendTomorrowWeather(weatherType,
         lowestTemperature, highestTemperature, realTimeTemperature);
   }
 
-  /// 尿酸标定
+  /// Uric acid calibration
   /// uricAcid - umol/L
   Future<PluginResponse?> uricAcidCalibration(int uricAcid) {
     return YcProductPluginPlatform.instance.uricAcidCalibration(uricAcid);
   }
 
-  /// 血脂校准
-  /// cholesterol 胆固醇 - mmol/L
+  /// Blood lipid calibration
+  /// cholesterol - in mmol/L
   Future<PluginResponse?> bloodFatCalibration(String cholesterol) {
     return YcProductPluginPlatform.instance.bloodFatCalibration(cholesterol);
   }
 
-  /// 消息推送
+  /// Message push
   Future<PluginResponse?> appPushNotifications(
       AndroidDevicePushNotificationType type, String title, String contents) {
     return YcProductPluginPlatform.instance
         .appPushNotifications(type, title, contents);
   }
 
-  /// 名片下发
+  /// Send a business card
   /// type - DeviceBusinessCardType
   Future<PluginResponse?> sendBusinessCard(int type, String contents) {
     return YcProductPluginPlatform.instance.sendBusinessCard(type, contents);
   }
 
-  /// 设备退出睡眠
+  /// The device leaves sleep
   Future<PluginResponse?> sendDeviceQuiteSleep() {
     return YcProductPluginPlatform.instance.sendDeviceQuiteSleep();
   }
 
-  /// 查询名片
+  /// Query a business card
   /// type - DeviceBusinessCardType
   Future<PluginResponse?> queryBusinessCard(int type) {
     return YcProductPluginPlatform.instance.queryBusinessCard(type);
   }
 
-  /// 控制设备进入或退出拍照
+  /// Make the device enter or leave photo mode
   Future<PluginResponse?> appControlTakePhoto(bool isEnable) {
     return YcProductPluginPlatform.instance.appControlTakePhoto(isEnable);
   }
 
-  /// 控制运动
+  /// Control a sport
   Future<PluginResponse?> appControlSport(
       DeviceSportState state, int sportType) {
     return YcProductPluginPlatform.instance.appControlSport(state, sportType);
   }
 
-  /// 测量类型
+  /// Measurement type
   Future<PluginResponse?> appControlMeasureHealthData(
       bool isEnable, DeviceAppControlMeasureHealthDataType healthDataType) {
     return YcProductPluginPlatform.instance
         .appControlMeasureHealthData(isEnable, healthDataType);
   }
 
-  /// 开启ECG测量
+  /// Start an ECG measurement
   Future<PluginResponse?> startECGMeasurement() {
     return YcProductPluginPlatform.instance.startECGMeasurement();
   }
 
-  /// 结束ECG测量
+  /// End the ECG measurement
   Future<PluginResponse?> stopECGMeasurement() {
     return YcProductPluginPlatform.instance.stopECGMeasurement();
   }
 
-  /// 获取ECG的结果
+  /// Get the ECG result
   Future<PluginResponse<DeviceECGResult>?> getECGResult() {
     return YcProductPluginPlatform.instance.getECGResult();
   }
 
-  /// 控制实时数据上传
+  /// Control the upload of real-time data
   Future<PluginResponse?> realTimeDataUpload(bool isEnable,
       {DeviceRealTimeDataType dataType = DeviceRealTimeDataType.step}) {
     return YcProductPluginPlatform.instance
         .realTimeDataUpload(isEnable, dataType);
   }
 
-  /// 配置实时采样率
+  /// Set the real-time sample rate
   Future<PluginResponse?> appConfigureSampleRate(
       int dataType, int samplingRate) {
     return YcProductPluginPlatform.instance
         .appConfigureSampleRate(dataType, samplingRate);
   }
 
-  /// 配置实时PPG参数
+  /// Set the real-time PPG parameters
   Future<PluginResponse?> appConfigureRealTimePpg(
-      List<int> ledCombination, // 1. LED组合列表（YCUsedLedCombinationType的rawValue）
-      //    类型：case usedLedGreen   = 1  // 使用的LED-绿光
-      //         case usedLedRed     = 2  // 使用的LED-红光
-      //         case usedLedInfrared = 4  // 使用的LED-红外光
-      int proximityLed, // 2. 接近检测LED（YCProximityDetectionLedType的rawValue）
-      //    类型：case proximityLedGreen   = 1  // 接近检测LED-绿光
-      //         case proximityLedRed     = 2  // 接近检测LED-红光
-      //         case proximityLedInfrared = 4  // 接近检测LED-红外光
+      List<int> ledCombination, // 1. List of LED combinations (rawValue of YCUsedLedCombinationType)
+      //    Types: case usedLedGreen   = 1  // LED used: green
+      //         case usedLedRed     = 2  // LED used: red
+      //         case usedLedInfrared = 4  // LED used: infrared
+      int proximityLed, // 2. Proximity detection LED (rawValue of YCProximityDetectionLedType)
+      //    Types: case proximityLedGreen   = 1  // Proximity detection LED: green
+      //         case proximityLedRed     = 2  // Proximity detection LED: red
+      //         case proximityLedInfrared = 4  // Proximity detection LED: infrared
       List<int>
-          redPdCombination, // 3. 红光通道PD组合列表（YCRedChannelPdCombinationType的rawValue）
-      //    类型：case redChannelPd0 = 1    // 红光通道-PD0
-      //         case redChannelPd1 = 2    // 红光通道-PD1
-      //         case redChannelPd2 = 4    // 红光通道-PD2
-      //         case redChannelPd3 = 8    // 红光通道-PD3
-      //         case redChannelPd4 = 16   // 红光通道-PD4
-      //         case redChannelPd5 = 32   // 红光通道-PD5
-      //         case redChannelPd6 = 64   // 红光通道-PD6
-      //         case redChannelPd7 = 128  // 红光通道-PD7
+          redPdCombination, // 3. List of PD combinations for the red channel (rawValue of YCRedChannelPdCombinationType)
+      //    Types: case redChannelPd0 = 1    // Red channel, PD0
+      //         case redChannelPd1 = 2    // Red channel, PD1
+      //         case redChannelPd2 = 4    // Red channel, PD2
+      //         case redChannelPd3 = 8    // Red channel, PD3
+      //         case redChannelPd4 = 16   // Red channel, PD4
+      //         case redChannelPd5 = 32   // Red channel, PD5
+      //         case redChannelPd6 = 64   // Red channel, PD6
+      //         case redChannelPd7 = 128  // Red channel, PD7
       List<int>
-          infraredPdCombination, // 4. 红外光通道PD组合列表（YCInfraredChannelPdCombinationType的rawValue）
-      //    类型：case infraredChannelPd0 = 1    // 红外通道-PD0
-      //         case infraredChannelPd1 = 2    // 红外通道-PD1
-      //         case infraredChannelPd2 = 4    // 红外通道-PD2
-      //         case infraredChannelPd3 = 8    // 红外通道-PD3
-      //         case infraredChannelPd4 = 16   // 红外通道-PD4
-      //         case infraredChannelPd5 = 32   // 红外通道-PD5
-      //         case infraredChannelPd6 = 64   // 红外通道-PD6
-      //         case infraredChannelPd7 = 128  // 红外通道-PD7
+          infraredPdCombination, // 4. List of PD combinations for the infrared channel (rawValue of YCInfraredChannelPdCombinationType)
+      //    Types: case infraredChannelPd0 = 1    // Infrared channel, PD0
+      //         case infraredChannelPd1 = 2    // Infrared channel, PD1
+      //         case infraredChannelPd2 = 4    // Infrared channel, PD2
+      //         case infraredChannelPd3 = 8    // Infrared channel, PD3
+      //         case infraredChannelPd4 = 16   // Infrared channel, PD4
+      //         case infraredChannelPd5 = 32   // Infrared channel, PD5
+      //         case infraredChannelPd6 = 64   // Infrared channel, PD6
+      //         case infraredChannelPd7 = 128  // Infrared channel, PD7
       List<int>
-          greenPdCombination, // 5. 绿光通道PD组合列表（YCGreenChannelPdCombinationType的rawValue）
-      //    类型：case greenChannelPd0 = 1    // 绿光通道-PD0
-      //         case greenChannelPd1 = 2    // 绿光通道-PD1
-      //         case greenChannelPd2 = 4    // 绿光通道-PD2
-      //         case greenChannelPd3 = 8    // 绿光通道-PD3
-      //         case greenChannelPd4 = 16   // 绿光通道-PD4
-      //         case greenChannelPd5 = 32   // 绿光通道-PD5
-      //         case greenChannelPd6 = 64   // 绿光通道-PD6
-      //         case greenChannelPd7 = 128  // 绿光通道-PD7
+          greenPdCombination, // 5. List of PD combinations for the green channel (rawValue of YCGreenChannelPdCombinationType)
+      //    Types: case greenChannelPd0 = 1    // Green channel, PD0
+      //         case greenChannelPd1 = 2    // Green channel, PD1
+      //         case greenChannelPd2 = 4    // Green channel, PD2
+      //         case greenChannelPd3 = 8    // Green channel, PD3
+      //         case greenChannelPd4 = 16   // Green channel, PD4
+      //         case greenChannelPd5 = 32   // Green channel, PD5
+      //         case greenChannelPd6 = 64   // Green channel, PD6
+      //         case greenChannelPd7 = 128  // Green channel, PD7
       List<int>
-          redLedCombination, // 6. 红光通道LED组合列表（YCRedChannelLedCombinationType的rawValue）
-      //    类型：case redChannelLed0 = 1    // 红光通道-LED0
-      //         case redChannelLed1 = 2    // 红光通道-LED1
-      //         case redChannelLed2 = 4    // 红光通道-LED2
-      //         case redChannelLed3 = 8    // 红光通道-LED3
-      //         case redChannelLed4 = 16   // 红光通道-LED4
-      //         case redChannelLed5 = 32   // 红光通道-LED5
-      //         case redChannelLed6 = 64   // 红光通道-LED6
-      //         case redChannelLed7 = 128  // 红光通道-LED7
+          redLedCombination, // 6. List of LED combinations for the red channel (rawValue of YCRedChannelLedCombinationType)
+      //    Types: case redChannelLed0 = 1    // Red channel, LED0
+      //         case redChannelLed1 = 2    // Red channel, LED1
+      //         case redChannelLed2 = 4    // Red channel, LED2
+      //         case redChannelLed3 = 8    // Red channel, LED3
+      //         case redChannelLed4 = 16   // Red channel, LED4
+      //         case redChannelLed5 = 32   // Red channel, LED5
+      //         case redChannelLed6 = 64   // Red channel, LED6
+      //         case redChannelLed7 = 128  // Red channel, LED7
       List<int>
-          infraredLedCombination, // 7. 红外光通道LED组合列表（YCInfraredChannelLedCombinationType的rawValue）
-      //    类型：case infraredChannelLed0 = 1    // 红外光通道-LED0
-      //         case infraredChannelLed1 = 2    // 红外光通道-LED1
-      //         case infraredChannelLed2 = 4    // 红外光通道-LED2
-      //         case infraredChannelLed3 = 8    // 红外光通道-LED3
-      //         case infraredChannelLed4 = 16   // 红外光通道-LED4
-      //         case infraredChannelLed5 = 32   // 红外光通道-LED5
-      //         case infraredChannelLed6 = 64   // 红外光通道-LED6
-      //         case infraredChannelLed7 = 128  // 红外光通道-LED7
+          infraredLedCombination, // 7. List of LED combinations for the infrared channel (rawValue of YCInfraredChannelLedCombinationType)
+      //    Types: case infraredChannelLed0 = 1    // Infrared channel, LED0
+      //         case infraredChannelLed1 = 2    // Infrared channel, LED1
+      //         case infraredChannelLed2 = 4    // Infrared channel, LED2
+      //         case infraredChannelLed3 = 8    // Infrared channel, LED3
+      //         case infraredChannelLed4 = 16   // Infrared channel, LED4
+      //         case infraredChannelLed5 = 32   // Infrared channel, LED5
+      //         case infraredChannelLed6 = 64   // Infrared channel, LED6
+      //         case infraredChannelLed7 = 128  // Infrared channel, LED7
       List<int>
-          greenLedCombination // 8. 绿光通道LED组合列表（YCGreenChannelLedCombinationType的rawValue）
-      //    类型：case greenChannelLed0 = 1    // 绿光通道-LED0
-      //         case greenChannelLed1 = 2    // 绿光通道-LED1
-      //         case greenChannelLed2 = 4    // 绿光通道-LED2
-      //         case greenChannelLed3 = 8    // 绿光通道-LED3
-      //         case greenChannelLed4 = 16   // 绿光通道-LED4
-      //         case greenChannelLed5 = 32   // 绿光通道-LED5
-      //         case greenChannelLed6 = 64   // 绿光通道-LED6
-      //         case greenChannelLed7 = 128  // 绿光通道-LED7
+          greenLedCombination // 8. List of LED combinations for the green channel (rawValue of YCGreenChannelLedCombinationType)
+      //    Types: case greenChannelLed0 = 1    // Green channel, LED0
+      //         case greenChannelLed1 = 2    // Green channel, LED1
+      //         case greenChannelLed2 = 4    // Green channel, LED2
+      //         case greenChannelLed3 = 8    // Green channel, LED3
+      //         case greenChannelLed4 = 16   // Green channel, LED4
+      //         case greenChannelLed5 = 32   // Green channel, LED5
+      //         case greenChannelLed6 = 64   // Green channel, LED6
+      //         case greenChannelLed7 = 128  // Green channel, LED7
       ) {
     return YcProductPluginPlatform.instance.appConfigureRealTimePpg(
         ledCombination,
@@ -665,35 +681,35 @@ extension AppControl on YcProductPlugin {
         greenLedCombination);
   }
 
-  /// 查询MEMS传感器配置
+  /// Query the MEMS sensor configuration
   Future<PluginResponse?> appQueryMems() {
     return YcProductPluginPlatform.instance.appQueryMems();
   }
 
-  /// MEMS开关控制 (type: YCMEMSSensorType的rawValue) MEMS传感器类型
-  // case accelerometer3Axis = 1  //  BIT0: 3轴加速度
-  // case gyroscope3Axis     = 2  //  BIT1: 3轴陀螺仪
-  // case magnetometer3Axis  = 4  //  BIT2: 3轴磁力计
+  /// Turn MEMS sensors on or off (type: rawValue of YCMEMSSensorType, the MEMS sensor type)
+  // case accelerometer3Axis = 1  //  BIT0: 3-axis accelerometer
+  // case gyroscope3Axis     = 2  //  BIT1: 3-axis gyroscope
+  // case magnetometer3Axis  = 4  //  BIT2: 3-axis magnetometer
   Future<PluginResponse?> appMemsSwitch(List<int> type, bool isEnable) {
     return YcProductPluginPlatform.instance.appMemsSwitch(isEnable, type);
   }
 }
 
-/// 查询历史采集数据
+/// Query the collected history
 extension CollectData on YcProductPlugin {
-  /// 查询基本信息
+  /// Query the basic information
   Future<PluginResponse?> queryCollectDataBasicInfo(
       DeviceCollectDataType type) {
     return YcProductPluginPlatform.instance.queryCollectDataBasicInfo(type);
   }
 
-  /// 查询历史记录
+  /// Query the history
   Future<PluginResponse?> queryCollectDataInfo(
       DeviceCollectDataType type, int index) {
     return YcProductPluginPlatform.instance.queryCollectDataInfo(type, index);
   }
 
-  /// 删除历史记录
+  /// Delete the history
   Future<PluginResponse?> deleteCollectData(
       DeviceCollectDataType type, int index) {
     return YcProductPluginPlatform.instance.deleteCollectData(type, index);
@@ -701,13 +717,13 @@ extension CollectData on YcProductPlugin {
 }
 /// jlvideo
 extension JlVideo on YcProductPlugin {
-  /// 开始语音识别
+  /// Start speech recognition
   Future<PluginResponse?> startSpeechRecognition(
       ) {
     return YcProductPluginPlatform.instance.startSpeechRecognition();
   }
 
-  // 结束语音识别
+  // End speech recognition
   Future<PluginResponse?> stopSpeechRecognition(
       ) {
     return YcProductPluginPlatform.instance.stopSpeechRecognition();
@@ -722,24 +738,24 @@ extension DeviceOta on YcProductPlugin {
   }
 }
 
-/// 表盘文件
+/// Watch face files
 extension WatchFace on YcProductPlugin {
-  /// 查询表盘信息
+  /// Query the watch faces
   Future<PluginResponse<List<DeviceWatchInfo>>?> queryWatchFaceInfo() {
     return YcProductPluginPlatform.instance.queryWatchFaceInfo();
   }
 
-  /// 切换表盘
+  /// Switch the watch face
   Future<PluginResponse?> changeWatchFace(int dialID) {
     return YcProductPluginPlatform.instance.changeWatchFace(dialID);
   }
 
-  /// 删除表盘
+  /// Delete a watch face
   Future<PluginResponse?> deleteWatchFace(int dialID) {
     return YcProductPluginPlatform.instance.deleteWatchFace(dialID);
   }
 
-  /// 下载表盘
+  /// Download a watch face
   Future<PluginResponse?> installWatchFace(
       bool isEnable,
       int dialID,
@@ -751,14 +767,14 @@ extension WatchFace on YcProductPlugin {
         isEnable, dialID, blockCount, dialVersion, filePath, processCallback);
   }
 
-  /// 获取自定义表盘的参数
+  /// Get the parameters of a custom watch face
   Future<PluginResponse<DeviceCustomWatchFaceDataInfo>?>
       queryDeviceCustomWatchFaceInfo(String filePath) {
     return YcProductPluginPlatform.instance
         .queryDeviceCustomWatchFaceInfo(filePath);
   }
 
-  /// 下载自定义表盘
+  /// Download a custom watch face
   Future<PluginResponse>? installCustomWatchFace(
       int dialID,
       String filePath,
@@ -783,38 +799,38 @@ extension WatchFace on YcProductPlugin {
         processCallback);
   }
 
-  /// 切换杰理表盘
+  /// Switch the JieLi watch face
   Future<PluginResponse?> changeJieLiWatchFace(String watchName) {
     return YcProductPluginPlatform.instance.changeJieLiWatchFace(watchName);
   }
 
-  /// 删除杰理表盘
+  /// Delete a JieLi watch face
   Future<PluginResponse?> deleteJieLiWatchFace(String watchName) {
     return YcProductPluginPlatform.instance.deleteJieLiWatchFace(watchName);
   }
 
-  /// 安装杰理表盘
+  /// Install a JieLi watch face
   Future<PluginResponse?> installJieLiWatchFace(
       String watchName, String filePath, ProcessCallback processCallback) {
     return YcProductPluginPlatform.instance
         .installJieLiWatchFace(watchName, filePath, processCallback);
   }
 
-  /// 查询设备信息
+  /// Query the device's information
   Future<PluginResponse<DeviceDisplayParametersInfo>?>
       queryDeviceDisplayParametersInfo() {
     return YcProductPluginPlatform.instance.queryDeviceDisplayParametersInfo();
   }
 
-  /// 下载杰理自定义表盘
-  /// watchName 表盘名称 如 watch900
-  /// backgroundPath 背景图片的绝对路径
-  /// backgroundImageWidth/backgroundImageHeight 背景图片的宽/高
-  /// thumbnailPath 缩略图的绝对路径
-  /// thumbnailWidth/thumbnailHeight 缩略图的大小
-  /// DeviceWatchFaceTimePosition - 时间显示位置
-  /// timeTextColor 时间文字颜色 - RGB565
-  /// processCallback 安装进度条
+  /// Download a custom JieLi watch face
+  /// watchName name of the watch face, such as watch900
+  /// backgroundPath absolute path of the background image
+  /// backgroundImageWidth/backgroundImageHeight width/height of the background image
+  /// thumbnailPath absolute path of the thumbnail
+  /// thumbnailWidth/thumbnailHeight size of the thumbnail
+  /// DeviceWatchFaceTimePosition - where the time is shown
+  /// timeTextColor color of the time text - RGB565
+  /// processCallback progress of the installation
   Future<PluginResponse?> installJieLiCustomWatchFace(
       String watchName,
       String backgroundPath,
@@ -833,28 +849,28 @@ extension WatchFace on YcProductPlugin {
         processCallback);
   }
 
-  /// 查询杰理通讯录
+  /// Query the JieLi contacts
   Future<PluginResponse<List<DeviceContactInfo>>?> queryJieLiDeviceContacts() {
     return YcProductPluginPlatform.instance.queryJieLiDeviceContacts();
   }
 
-  /// 更新杰理通讯录
+  /// Update the JieLi contacts
   Future<PluginResponse?> updateJieLiDeviceContacts(
       List<DeviceContactInfo> items) {
     return YcProductPluginPlatform.instance.updateJieLiDeviceContacts(items);
   }
 
-  /// 更新通讯录列表
+  /// Update the contact list
   Future<PluginResponse?> updateDeviceContacts(List<DeviceContactInfo> items) {
     return YcProductPluginPlatform.instance.updateDeviceContacts(items);
   }
 
-  ///获取日志文件
+  /// Get the log files
   Future<PluginResponse?> getLogFilePath(LoggerType logType) {
     return YcProductPluginPlatform.instance.getLogFilePath(logType);
   }
 
-  ///清除SDK日志
+  /// Clear the SDK logs
   Future<PluginResponse?> clearSDKLog() {
     return YcProductPluginPlatform.instance.clearSDKLog();
   }
@@ -863,19 +879,19 @@ extension WatchFace on YcProductPlugin {
     return YcProductPluginPlatform.instance.shareLogFile();
   }
 
-  ///查询闹钟
+  /// Query the alarms
   Future<PluginResponse?> settingGetAllAlarm() {
     return YcProductPluginPlatform.instance.settingGetAllAlarm();
   }
 
-  ///添加闹钟
+  /// Add an alarm
   Future<PluginResponse?> settingAddAlarm(
       int type, int startHour, int startMin, String weekRepeat, int delayTime) {
     return YcProductPluginPlatform.instance
         .settingAddAlarm(type, startHour, startMin, weekRepeat, delayTime);
   }
 
-  ///修改闹钟
+  /// Change an alarm
   Future<PluginResponse?> settingModfiyAlarm(
       int startHour,
       int startMin,
@@ -894,7 +910,7 @@ extension WatchFace on YcProductPlugin {
         newDelayTime);
   }
 
-  ///来电提醒
+  /// Incoming call reminder
   Future<PluginResponse?> updateCallAlerts(bool isAlerts) {
     return YcProductPluginPlatform.instance.updateCallAlerts(isAlerts);
   }

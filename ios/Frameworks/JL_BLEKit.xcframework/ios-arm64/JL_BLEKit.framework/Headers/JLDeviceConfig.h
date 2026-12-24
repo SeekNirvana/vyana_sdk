@@ -18,17 +18,17 @@ typedef void(^JLConfigRsp)(JL_CMDStatus status, uint8_t sn, JLDeviceConfigModel*
 typedef void(^JLConfigTwsRsp)(JL_CMDStatus status, uint8_t sn, JLDeviceConfigTws* __nullable config);
 
 
-/// 固件设置配置回调协议
-/// 遵循时，可通过父类的- (void)addDelegate:(id)delegate方法添加遵循
+/// Firmware settings configuration callback protocol
+/// When conforming, you can add the conformance through the parent class's - (void)addDelegate:(id)delegate method
 @protocol JLConfigPtl <NSObject>
 
 @optional
-/// 监听回调协议
-/// - Parameter configModel: 固件设置配置回调
+/// Listen callback protocol
+/// - Parameter configModel: firmware settings configuration callback
 -(void)deviceConfigWith:(JLDeviceConfigModel *)configModel;
 
-/// TWS监听回调协议
-/// - Parameter configModel: 固件设置配置回调
+/// TWS listen callback protocol
+/// - Parameter configModel: firmware settings configuration callback
 -(void)deviceTwsConfigWith:(JLDeviceConfigTws *)configModel;
 
 @end
@@ -37,30 +37,30 @@ typedef void(^JLConfigTwsRsp)(JL_CMDStatus status, uint8_t sn, JLDeviceConfigTws
 
 +(instancetype)share;
 
-/// 手表查询设备当前固件配置内容
+/// Watch queries the device's current firmware configuration content
 /// - Parameters:
 ///   - manager: manager
-///   - result: 回调功能配置内容
+///   - result: callback of the function configuration content
 -(void)deviceGetConfig:(JL_ManagerM *)manager result:(JLConfigRsp)result;
 
-/// 手表多设备管理时，可通过对应的设备UUID 获取相关的设备配置
-/// - Parameter entity: 设备uuidStr
+/// When managing multiple watches, the related device configuration can be obtained by the corresponding device UUID
+/// - Parameter entity: device uuidStr
 -(JLDeviceConfigModel *_Nullable)deviceGetConfigWithUUID:(NSString *)uuidStr;
 
-/// TWS查询设备当前固件配置内容
+/// TWS queries the device's current firmware configuration content
 /// - Parameters:
 ///   - manager: manager
-///   - result: 回调功能配置内容
+///   - result: callback of the function configuration content
 -(void)deviceTwsGetConfig:(JL_ManagerM *)manager result:(JLConfigTwsRsp)result;
 
-/// Tws多设备管理时，可通过对应的设备UUID 获取相关的设备配置
-/// - Parameter entity: 设备uuidStr
+/// When managing multiple Tws devices, the related device configuration can be obtained by the corresponding device UUID
+/// - Parameter entity: device uuidStr
 -(JLDeviceConfigTws *)deviceGetTwsConfigWithUUID:(NSString *)uuidStr;
 
 
-/// 私有测试接口请勿使用
-/// - Parameter data: 用于测试数据
-/// - Parameter st: 是否开启测试模式
+/// Private test interface, do not use
+/// - Parameter data: used for test data
+/// - Parameter st: whether to turn on test mode
 -(void)pDeviceTest:(NSData *)data Status:(BOOL)st;
 
 @end

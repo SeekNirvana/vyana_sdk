@@ -12,7 +12,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface NSData (CRC16)
 
-// 实际返回的是16bit XOR校验码
+// What is actually returned is a 16bit XOR check code
 @property (nonatomic, readonly) uint16_t crc16Value;
 
 @end

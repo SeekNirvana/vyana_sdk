@@ -14,11 +14,11 @@ import RTKLEFoundation
 import RTKOTASDK
 import iOSDFULibrary
 
-// MARK: - 初始化相关
+// MARK: - Initialization
 extension YcProductPlugin {
     
     
-    /// 获取log日志文件
+    /// Get the log file
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -27,12 +27,12 @@ extension YcProductPlugin {
         result: @escaping FlutterResult
     ) {
 
-        //获取日志文件
+        // Get the log files
         let filePath = YCProductLogManager.shared.logFilePath
         result(["code": PluginState.succeed, "data": filePath])
     }
 
-    /// 获取杰理设备log日志文件
+    /// Get the JieLi device's log file
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -65,7 +65,7 @@ extension YcProductPlugin {
     }
       
     
-    /// 获取设备log日志文件
+    /// Get the device's log file
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -75,10 +75,10 @@ extension YcProductPlugin {
     ) {
         
 
-        //获取设备日志文件
+        // Get the device's log file
         YCProduct.queryDeviceLog {state,response in
             guard state == YCProductState.succeed,let data = response as? String else {
-                print("日志:\(response)")
+                print("Log: \(response)")
                 result(["code": PluginState.failed, "data": ""])
                 return
             }
@@ -87,7 +87,7 @@ extension YcProductPlugin {
     }
 
 
-        /// 清除log日志文件
+        /// Clear the log file
         /// - Parameters:
         ///   - arguments: <#arguments description#>
         ///   - result: <#result description#>

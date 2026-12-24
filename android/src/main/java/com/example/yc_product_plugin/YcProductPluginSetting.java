@@ -15,7 +15,7 @@ import io.flutter.plugin.common.MethodChannel;
 
 public class YcProductPluginSetting {
 
-    /// 设置时间
+    /// Set the time
     public static void setDeviceSyncPhoneTime(Object arguments, @NonNull MethodChannel.Result result) {
 
         YCBTClient.settingTime(new BleDataResponse() {
@@ -30,7 +30,7 @@ public class YcProductPluginSetting {
         });
     }
 
-    /// 设置步数
+    /// Set the steps
     public static void setDeviceStepGoal(Object arguments, @NonNull MethodChannel.Result result) {
 
         int step = (int)arguments;
@@ -46,7 +46,7 @@ public class YcProductPluginSetting {
         });
     }
 
-    /// 设置睡眠目标
+    /// Set the sleep goal
     public static void setDeviceSleepGoal(Object arguments, @NonNull MethodChannel.Result result) {
 
         ArrayList args = (ArrayList) arguments;
@@ -74,7 +74,7 @@ public class YcProductPluginSetting {
         });
     }
 
-    /// 设置用户信息
+    /// Set the user information
     public static void setDeviceUserInfo(Object arguments, @NonNull MethodChannel.Result result) {
 
         ArrayList args = (ArrayList) arguments;
@@ -104,7 +104,7 @@ public class YcProductPluginSetting {
         });
     }
 
-    /// 设置肤色
+    /// Set the skin color
     public static void setDeviceSkinColor(Object arguments, @NonNull MethodChannel.Result result) {
         int level = (int) arguments;
         YCBTClient.settingSkin(level, new BleDataResponse() {
@@ -119,7 +119,7 @@ public class YcProductPluginSetting {
         });
     }
 
-    /// 设置单位
+    /// Set the units
     public static void setDeviceUnit(Object arguments, @NonNull MethodChannel.Result result) {
 
         ArrayList args = (ArrayList) arguments;
@@ -151,7 +151,7 @@ public class YcProductPluginSetting {
         });
     }
 
-    /// 设置防丢
+    /// Set the anti-loss reminder
     public static void setDeviceAntiLost(Object arguments, @NonNull MethodChannel.Result result) {
 
         Boolean flag = (Boolean) arguments;
@@ -168,7 +168,7 @@ public class YcProductPluginSetting {
         });
     }
 
-    /// 设置勿扰
+    /// Set do not disturb
     public static void setDeviceNotDisturb(Object arguments, @NonNull MethodChannel.Result result) {
 
         ArrayList args = (ArrayList) arguments;
@@ -200,7 +200,7 @@ public class YcProductPluginSetting {
     }
 
 
-    /// 设置语言
+    /// Set the language
     public static void setDeviceLanguage(Object arguments, @NonNull MethodChannel.Result result) {
         int lan = (int)arguments;
         YCBTClient.settingLanguage(lan, new BleDataResponse() {
@@ -215,7 +215,7 @@ public class YcProductPluginSetting {
         });
     }
 
-    /// 设置久坐提醒
+    /// Set the sedentary reminder
     public static void setDeviceSedentary(Object arguments, @NonNull MethodChannel.Result result) {
 
         ArrayList args = (ArrayList) arguments;
@@ -253,7 +253,7 @@ public class YcProductPluginSetting {
         });
     }
 
-    /// 设置左右手佩戴
+    /// Set the hand it is worn on
     public  static void setDeviceWearingPosition(Object arguments, @NonNull MethodChannel.Result result) {
         int position = (int) arguments;
 
@@ -269,7 +269,7 @@ public class YcProductPluginSetting {
         });
     }
 
-    /// 设置手机系统信息
+    /// Set the phone's system information
     public static void setPhoneSystemInfo(Object arguments, @NonNull MethodChannel.Result result) {
 
         YCBTClient.settingAppSystem(0, Build.VERSION.RELEASE, new BleDataResponse() {
@@ -285,7 +285,7 @@ public class YcProductPluginSetting {
     }
 
     /**
-     * 抬腕亮屏
+     * Raise the wrist to wake the screen
      * @param arguments
      * @param result
      */
@@ -305,7 +305,7 @@ public class YcProductPluginSetting {
     }
 
     /**
-     * 亮度设置
+     * Brightness setting
      * @param arguments
      * @param result
      */
@@ -326,7 +326,7 @@ public class YcProductPluginSetting {
     }
 
     /**
-     * 健康监测
+     * Health monitoring
      * @param arguments
      * @param result
      */
@@ -357,7 +357,7 @@ public class YcProductPluginSetting {
     }
 
     /**
-     * 温度监测
+     * Temperature monitoring
      * @param arguments
      * @param result
      */
@@ -389,7 +389,7 @@ public class YcProductPluginSetting {
     }
 
     /**
-     * 心率报警
+     * Heart rate alarm
      * @param arguments
      * @param result
      */
@@ -422,7 +422,7 @@ public class YcProductPluginSetting {
     }
 
     /**
-     * 血压报警
+     * Blood pressure alarm
      * @param arguments
      * @param result
      */
@@ -457,7 +457,7 @@ public class YcProductPluginSetting {
     }
 
     /**
-     * 血氧报警
+     * Blood oxygen alarm
      * @param arguments
      * @param result
      */
@@ -489,7 +489,7 @@ public class YcProductPluginSetting {
     }
 
     /**
-     * 呼吸率
+     * Respiratory rate
      * @param arguments
      * @param result
      */
@@ -522,7 +522,7 @@ public class YcProductPluginSetting {
     }
 
     /**
-     * 温度报警
+     * Temperature alarm
      * @param arguments
      * @param result
      */
@@ -557,7 +557,7 @@ public class YcProductPluginSetting {
     }
 
     /**
-     * 查询主题
+     * Query the theme
      * @param arguments
      * @param result
      */
@@ -589,7 +589,7 @@ public class YcProductPluginSetting {
     }
 
     /**
-     * 设置主题
+     * Set the theme
      * @param arguments
      * @param result
      */
@@ -609,7 +609,7 @@ public class YcProductPluginSetting {
     }
 
     /**
-     * 睡眠提醒
+     * Sleep reminder
      * @param arguments
      * @param result
      */
@@ -642,7 +642,7 @@ public class YcProductPluginSetting {
     }
 
     /**
-     * 设置消息推送
+     * Set message push
      * @param arguments
      * @param result
      */
@@ -675,7 +675,7 @@ public class YcProductPluginSetting {
         });
     }
 
-    /// 设置久坐提醒
+    /// Set the sedentary reminder
     public static void setDevicePeriodicReminderTask(Object arguments, @NonNull MethodChannel.Result result) {
 
         ArrayList args = (ArrayList) arguments;
@@ -712,7 +712,7 @@ public class YcProductPluginSetting {
 
     }
 
-    /// 恢复出厂设置
+    /// Restore the factory settings
     public static void restoreFactorySettings(Object arguments, @NonNull MethodChannel.Result result) {
 
         YCBTClient.settingRestoreFactory(new BleDataResponse() {
@@ -727,7 +727,7 @@ public class YcProductPluginSetting {
         });
     }
 
-    /// 查询闹钟
+    /// Query the alarms
     public static void settingGetAllAlarm(Object arguments, @NonNull MethodChannel.Result result) {
 
         YCBTClient.settingGetAllAlarm(new BleDataResponse() {
@@ -792,7 +792,7 @@ public class YcProductPluginSetting {
 
                     } catch (Exception e) {
 
-                        // 返回空值, 什么都不处理
+                        // Returned nothing; do nothing
                     }
                 }
 
@@ -805,7 +805,7 @@ public class YcProductPluginSetting {
         });
     }
 
-    /// 添加闹钟
+    /// Add an alarm
     public static void settingAddAlarm(Object arguments, @NonNull MethodChannel.Result result) {
         ArrayList args = (ArrayList) arguments;
 
@@ -837,7 +837,7 @@ public class YcProductPluginSetting {
         });
     }
 
-    /// 修改闹钟
+    /// Change an alarm
     public static void settingModfiyAlarm(Object arguments, @NonNull MethodChannel.Result result) {
         ArrayList args = (ArrayList) arguments;
 

@@ -16,7 +16,7 @@ import io.flutter.plugin.common.EventChannel;
 public class YcProductPluginRealData {
 
     /**
-     * 监听实时数据
+     * Listen for real-time data
      *
      * @param handler
      * @param eventSink
@@ -33,7 +33,7 @@ public class YcProductPluginRealData {
 
                 switch (dataType) {
 
-                    case Constants.DATATYPE.Real_UploadSport: // 实时计步
+                    case Constants.DATATYPE.Real_UploadSport: // Real-time steps
                         if (hashMap != null) {
 
                             Integer step = (Integer) hashMap.get("sportStep");
@@ -59,7 +59,7 @@ public class YcProductPluginRealData {
                             });
                         }
                         break;
-                    case Constants.DATATYPE.Real_UploadHeart: // 实时心率
+                    case Constants.DATATYPE.Real_UploadHeart: // Real-time heart rate
                         if (hashMap != null) {
                             Integer heartValue = (Integer) hashMap.get("heartValue");
 
@@ -169,7 +169,7 @@ public class YcProductPluginRealData {
                         }
                         break;
                     
-                        // 压力
+                        // Stress
                     case Constants.DATATYPE.Real_UploadBodyData:
                         if(hashMap != null){
                             int pressureInteger = (int) hashMap.get("pressureInteger");
@@ -194,7 +194,7 @@ public class YcProductPluginRealData {
                         
                         break;
 
-                        // 运动模式
+                        // Sport mode
                     case Constants.DATATYPE.Real_UploadOGA:
                     Log.d("LHY","sportMap2:"+hashMap);
                         if (hashMap != null) {
@@ -204,7 +204,7 @@ public class YcProductPluginRealData {
                             Integer step = (Integer)hashMap.get("sportsRealSteps");
                             Integer distance = (Integer)hashMap.get("sportsRealDistance");
                             Integer calories = (Integer)hashMap.get("sportsRealCalories");
-                            //最大摄氧量
+                            // Maximal oxygen uptake (VO2 max)
                             Integer maximalOxygenIntake = (int) hashMap.get("maximalOxygenIntake");
 
 

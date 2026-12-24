@@ -10,21 +10,21 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-/// 睡眠监测设置
+/// Sleep monitoring settings
 @interface JLSleepMonitorModel : JLwSettingModel
-///开关类型
+/// Switch type
 @property(nonatomic,assign)WatchSwitchType status;
-///开始时间
+/// Start time
 @property(nonatomic,strong)WatchTimer *start;
-/// 结束时间
+/// End time
 @property(nonatomic,strong)WatchTimer *end;
 
 -(instancetype)initWithData:(NSData *)data;
 
-/// 构建一个睡眠监测设置
-/// @param status 状态开关
-/// @param begin 开始时间
-/// @param end 结束时间
+/// Build a sleep monitoring setting
+/// @param status status switch
+/// @param begin start time
+/// @param end end time
 -(instancetype)initWithSwitchStatus:(WatchSwitchType)status Begin:(WatchTimer *)begin End:(WatchTimer *)end;
 
 

@@ -10,25 +10,25 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-///海拔高度相关
+/// Altitude related
 @interface JL_SDM_Altitude : JLSportDataModel
 
-/// 最大值
+/// Maximum
 @property(nonatomic,assign)float max;
-/// 最小值
+/// Minimum
 @property(nonatomic,assign)float min;
-/// 实时的
+/// Real-time
 @property(nonatomic,assign)float realTime;
 
-/// 处理回复数据内容
-/// @param value 数据内容
-/// @param submask 功能标记位
+/// Process reply data content
+/// @param value data content
+/// @param submask function flag bits
 +(JL_SDM_Altitude*)responseData:(NSData *)value subMask:(NSData *)submask;
 
-/// 请求海拔内容设置
-/// @param rt 是否需要实时海拔
-/// @param min 是否需要最小海拔
-/// @param max 是否需要最大海拔
+/// Request altitude content settings
+/// @param rt whether real-time altitude is needed
+/// @param min whether minimum altitude is needed
+/// @param max whether maximum altitude is needed
 +(JL_SDM_Altitude*)requireRealTime:(BOOL)rt min:(BOOL)min Max:(BOOL)max;
 
 

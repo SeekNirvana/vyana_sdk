@@ -10,24 +10,24 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-/// 压力实时
+/// Real-time pressure
 @interface JL_SDM_AirPressure : JLSportDataModel
-/// 实时
+/// Real-time
 @property(nonatomic,assign)int realTime;
-/// 最高
+/// Highest
 @property(nonatomic,assign)int max;
-/// 最低
+/// Lowest
 @property(nonatomic,assign)int min;
 
-/// 处理回复数据内容
-/// @param value 数据内容
-/// @param submask 功能标记位
+/// Process reply data content
+/// @param value data content
+/// @param submask function flag bits
 +(JL_SDM_AirPressure*)responseData:(NSData *)value subMask:(NSData *)submask;
 
-/// 请求内容设置
-/// @param rt 是否需要实时气压
-/// @param min 是否需要最小气压
-/// @param max 是否需要最大气压
+/// Request content settings
+/// @param rt whether real-time air pressure is needed
+/// @param min whether minimum air pressure is needed
+/// @param max whether maximum air pressure is needed
 +(JL_SDM_AirPressure*)requireRealTime:(BOOL)rt min:(BOOL)min Max:(BOOL)max;
 
 

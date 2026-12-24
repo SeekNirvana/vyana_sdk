@@ -1,6 +1,6 @@
 name: vyana_sdk
-description: Flutter SDK bridge for apps that discover and interface with PRANA smart rings from Seek Nirvana.
-version: 0.2.9
+description: Flutter SDK bridge for apps that discover and interface with PRANA and SVARA smart rings from Seek Nirvana.
+version: 3.0.0
 publish_to: none
 homepage: https://github.com/SeekNirvana/vyana_sdk
 
@@ -12,6 +12,9 @@ dependencies:
   flutter:
     sdk: flutter
   plugin_platform_interface: ^2.0.2
+  # SVARA ring support, nested in this repository.
+  vyana_svara:
+    path: packages/vyana_svara
 
 
 dev_dependencies:

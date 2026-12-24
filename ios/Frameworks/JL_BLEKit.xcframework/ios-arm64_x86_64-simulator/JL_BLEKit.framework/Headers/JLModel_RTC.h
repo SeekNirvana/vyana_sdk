@@ -2,7 +2,7 @@
 //  JLModel_RTC.h
 //  JL_BLEKit
 //
-//  Created by 杰理科技 on 2021/10/15.
+//  Created by JieLi Technology on 2021/10/15.
 //  Copyright © 2021 www.zh-jieli.com. All rights reserved.
 //
 
@@ -13,51 +13,51 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface JLModel_RTC : NSObject
 
-/// 年
+/// Year
 @property (assign,nonatomic) uint16_t       rtcYear;
 
-/// 月
+/// Month
 @property (assign,nonatomic) uint8_t        rtcMonth;
 
-/// 日
+/// Day
 @property (assign,nonatomic) uint8_t        rtcDay;
 
-/// 时
+/// Hour
 @property (assign,nonatomic) uint8_t        rtcHour;
 
-/// 分
+/// Minute
 @property (assign,nonatomic) uint8_t        rtcMin;
 
-/// 秒
+/// Second
 @property (assign,nonatomic) uint8_t        rtcSec;
 
-/// RTC使能
+/// RTC enable
 @property (assign,nonatomic) BOOL           rtcEnable;
 
-/// RTC循环模式
-/// mode: 值为 0 时只响一次
-/// bit0: 每天
-/// bit1: 周一
-/// bit2: 周二
-/// bit3: 周三
-/// bit4: 周四
-/// bit5: 周五
-/// bit6: 周六
-/// bit7: 周日
+/// RTC repeat mode
+/// mode: when the value is 0, it rings only once
+/// bit0: every day
+/// bit1: Monday
+/// bit2: Tuesday
+/// bit3: Wednesday
+/// bit4: Thursday
+/// bit5: Friday
+/// bit6: Saturday
+/// bit7: Sunday
 @property (assign,nonatomic) uint8_t        rtcMode;
 
 
-/// RTC索引
+/// RTC index
 @property (assign,nonatomic) uint8_t        rtcIndex;
 
-/// 名称
+/// Name
 @property (copy  ,nonatomic) NSString       *rtcName;
 
-/// 自定义闹铃内容
-/// 这部分内容取自设备音乐浏览所获得的句柄以及簇号
+/// Custom alarm ring content
+/// This content comes from the handle and cluster number obtained by browsing the device music
 @property (strong,nonatomic) RTC_RingInfo   *ringInfo;
 
-/// 闹铃数据
+/// Alarm ring data
 @property (strong,nonatomic) NSData         *RingData;
 @end
 

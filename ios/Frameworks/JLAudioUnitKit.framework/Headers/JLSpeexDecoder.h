@@ -12,41 +12,41 @@ NS_ASSUME_NONNULL_BEGIN
 
 @protocol JLSpeexDelegate <NSObject>
 
-/// Speex 数据解码
+/// Speex data decoding
 /// - Parameters:
-///   - decoder: 解码器
-///   - data: PCM 数据
-///   - error: 错误信息
+///   - decoder: the decoder
+///   - data: PCM data
+///   - error: error information
 - (void)speexDecoder:(JLSpeexDecoder *)decoder Data:(NSData* _Nullable)data error:(NSError* _Nullable)error;
 
 @end
 
 typedef void(^JLSpeexConvertBlock)(NSString *_Nullable pcmPath,NSError *_Nullable error);
 
-/// Speex 数据解码
+/// Speex data decoding
 @interface JLSpeexDecoder : NSObject
 
 -(instancetype)init NS_UNAVAILABLE;
 
-/// 初始化
-/// - Parameter delegate: 委托
+/// Initialize
+/// - Parameter delegate: delegate
 -(instancetype)initWithDelegate:(id<JLSpeexDelegate>)delegate;
 
-/// 委托
+/// Delegate
 @property (nonatomic, weak) id<JLSpeexDelegate> delegate;
 
-/// 输入 Speex 数据
-/// - Parameter data: Speex 数据
+/// Input Speex data
+/// - Parameter data: Speex data
 -(void)speexInputData:(NSData*)data;
 
-/// 将 Speex 转换为 PCM
+/// Convert Speex to PCM
 /// - Parameters:
-///   - filePath: Speex 路径
-///   - opPath: 输出路径
-///   - result: 结果回调
+///   - filePath: Speex path
+///   - opPath: output path
+///   - result: result callback
 -(void)speexConvertToPcm:(NSString *)filePath outPutFilePath:(NSString * _Nullable)opPath Result:(JLSpeexConvertBlock)result;
 
-/// 释放对象
+/// Release the object
 -(void)speexOnRelease;
 
 @end

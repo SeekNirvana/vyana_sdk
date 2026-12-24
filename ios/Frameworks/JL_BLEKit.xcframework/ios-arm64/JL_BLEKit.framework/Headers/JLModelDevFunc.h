@@ -12,53 +12,53 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface JLModelDevFunc : NSObject
 
-/// 当前模式
-/// 0x16代表低功耗模式)
+/// Current mode
+/// 0x16 means low power mode)
 @property (nonatomic, assign) uint8_t currentModel;
 
-/// 设备是否支持蓝牙（EDR）
+/// Whether the device supports Bluetooth (EDR)
 @property (nonatomic, assign) BOOL isSupportEDR;
 
-/// 设备是否支持音乐模式
+/// Whether the device supports music mode
 @property (nonatomic, assign) BOOL isSupportDevMusic;
 
-/// 设备是否支持 RTC
+/// Whether the device supports RTC
 @property (nonatomic, assign) BOOL isSupportDevRTC;
 
-/// 设备是否支持 LineIn
+/// Whether the device supports LineIn
 @property (nonatomic, assign) BOOL isSupportDevLineIn;
 
-/// 设备是否支持 FM
+/// Whether the device supports FM
 @property (nonatomic, assign) BOOL isSupportDevFm;
 
-/// 设备是否支持氛围灯
+/// Whether the device supports ambient light
 @property (nonatomic, assign) BOOL isSupportDevLight;
 
-/// 设备是否支持 FMTX
+/// Whether the device supports FMTX
 @property (nonatomic, assign) BOOL isSupportDevFMTX;
 
-/// 设备是否支持 EQ
+/// Whether the device supports EQ
 @property (nonatomic, assign) BOOL isSupportDevEQ;
 
-/// 设备是否支持 SPDIF
+/// Whether the device supports SPDIF
 @property (nonatomic, assign, readonly) BOOL isSupportSPDIF;
 
-/// 设备是否支持 PC Server
+/// Whether the device supports PC Server
 @property (nonatomic, assign, readonly) BOOL isSupportPCServer;
 
-/// 是否显示不在线的usb 、sd、linein功能
+/// Whether to show the usb, sd and linein functions that are offline
 @property (nonatomic, assign) BOOL isShowOfflineFunc;
 
-/// 设备是否持有 USB
+/// Whether the device has USB
 @property (nonatomic, assign) BOOL isSupportUSB;
 
-/// 设备是否持有 SD0
+/// Whether the device has SD0
 @property (nonatomic, assign) BOOL isSupportSD0;
 
-/// 设备是否持有 SD1
+/// Whether the device has SD1
 @property (nonatomic, assign) BOOL isSupportSD1;
 
-/// 设备是否支持网络电台
+/// Whether the device supports internet radio
 @property (nonatomic, assign) BOOL isSupportNetRadio;
 
 -(instancetype)initWithData:(NSData *)data;

@@ -13,24 +13,24 @@ NS_ASSUME_NONNULL_BEGIN
 typedef NS_ENUM(NSUInteger, JLSpdifAudioType) {
     /// HDMI
     JLSpdifAudioTypeHDMI = 0x00,
-    /// 光纤 Fiber Optics
+    /// Optical fiber, Fiber Optics
     JLSpdifAudioTypeFO = 0x01,
-    /// 同轴
+    /// Coaxial
     JLSpdifAudioTypeCoaxial = 0x02,
 };
 
 @interface JLModelSpdif : NSObject
 
-/// 是否正在播放
+/// Whether it is playing
 @property(nonatomic,assign)BOOL playStatus;
 
-/// 音源
+/// Audio source
 @property(nonatomic,assign)JLSpdifAudioType audioType;
 
 -(instancetype)initParseData:(NSData *)data;
 
-/// 更新数据
-/// - Parameter data: 数据
+/// Update data
+/// - Parameter data: data
 -(void)updateParseData:(NSData *)data;
 
 @end

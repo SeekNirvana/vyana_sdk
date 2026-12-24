@@ -16,12 +16,12 @@ import java.util.Map;
 
 import io.flutter.plugin.common.MethodChannel;
 
-// MARK: - 查询
+// MARK: - Queries
 public class YcProductPluginQuery {
 
     private static final String TAG = "YcProductPlugin";
 
-    /// 查询基本信息
+    /// Query the basic information
     public static void queryDeviceBasicInfo(Object arguments, @NonNull MethodChannel.Result result) {
 
         YCBTClient.getDeviceInfo(new BleDataResponse() {
@@ -86,7 +86,7 @@ public class YcProductPluginQuery {
         return 0;
     }
 
-    /// 查询mac地址
+    /// Query the MAC address
     public static void queryDeviceMacAddress(Object arguments, @NonNull MethodChannel.Result result) {
 
         String macAddress = YCBTClient.getBindDeviceMac();
@@ -103,7 +103,7 @@ public class YcProductPluginQuery {
         result.success(map);
     }
 
-    /// 查询设备型号
+    /// Query the device model
     public static void queryDeviceModel(Object arguments, @NonNull MethodChannel.Result result) {
 
         YCBTClient.getDeviceName(new BleDataResponse() {
@@ -125,7 +125,7 @@ public class YcProductPluginQuery {
         });
     }
 
-    /// 查询设备主控平台
+    /// Query the device's main chip platform
     public static void queryDeviceMCU(Object arguments, @NonNull MethodChannel.Result result) {
 
         YCBTClient.getChipScheme(new BleDataResponse() {
@@ -140,7 +140,7 @@ public class YcProductPluginQuery {
                     chipScheme = (int) hashMap.get("chipScheme");
                 }
 
-                // 兼容旧设备
+                // For older devices
                 if (state == YcProductPluginFlutterType.PluginState.unavailable) {
                     state = YcProductPluginFlutterType.PluginState.succeed;
                     chipScheme = 0;
@@ -155,7 +155,7 @@ public class YcProductPluginQuery {
     }
 
     /**
-     * 获取功能列表
+     * Get the feature list
      *
      * @param arguments
      * @param result
@@ -177,91 +177,91 @@ public class YcProductPluginQuery {
 
             HashMap deviceFeature = new HashMap();
 
-            /// 血压
+            /// Blood pressure
             deviceFeature.put("isSupportBloodPressure", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASBLOOD));
 
-            /// 语言设置
+            /// Language setting
             deviceFeature.put("isSupportLanguageSettings", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASMANYLANGUAGE));
 
-            /// 消息推送 (总开关)
+            /// Message push (master switch)
             deviceFeature.put("isSupportInformationPush", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASINFORMATION));
 
-            /// 心率
+            /// Heart rate
             deviceFeature.put("isSupportHeartRate", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASHEARTRATE));
 
-            /// OTA升级
+            /// OTA upgrade
             deviceFeature.put("isSupportOta", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASFIRMWAREUPDATE));
 
-            /// 实时数据上传
+            /// Real-time data upload
             deviceFeature.put("isSupportRealTimeDataUpload", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASREALDATA));
 
-            /// 睡眠
+            /// Sleep
             deviceFeature.put("isSupportSleep", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASSLEEP));
 
-            /// 计步
+            /// Steps
             deviceFeature.put("isSupportStep", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASSTEPCOUNT));
 
-            // MARK: - === 主要功能2 ===
+            // MARK: - === Main features 2 ===
 
-            /// 多运动
+            /// Multiple sports
             deviceFeature.put("isSupportSport", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASMORESPORT));
 
             /// HRV
             deviceFeature.put("isSupportHRV", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASHRV));
 
-            /// 呼吸率
+            /// Respiratory rate
             deviceFeature.put("isSupportRespirationRate", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASRESPIRATORYRATE));
 
-            /// 血氧
+            /// Blood oxygen
             deviceFeature.put("isSupportBloodOxygen", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASBLOODOXYGEN));
 
-            /// 历史ECG
+            /// ECG history
             deviceFeature.put("isSupportHistoricalECG", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASECGHISTORYUPLOAD));
 
-            /// 实时ECG
+            /// Real-time ECG
             deviceFeature.put("isSupportRealTimeECG", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASECGREALUPLOAD));
 
-            /// 血压告警
+            /// Blood pressure alert
             deviceFeature.put("isSupportBloodPressureAlarm", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASBLOODALARM));
 
-            /// 心率告警
+            /// Heart rate alert
             deviceFeature.put("isSupportHeartRateAlarm", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASHEARTALARM));
 
 
-            // MARK: - === 闹钟类型 ====
+            // MARK: - === Alarm types ====
 
-            /// 闹钟数量( alarmClockCount 0表示不支持闹钟)
+            /// Number of alarms (alarmClockCount 0 means alarms are not supported)
             int alarmClockCount = YCBTClient.getAlarmCount();
             deviceFeature.put("isSupportAlarm", alarmClockCount > 0);
 
-            /// 闹钟类型 起床
+            /// Alarm type: wake up
             deviceFeature.put("isSupportAlarmTypeWakeUp", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASGETUP));
 
-            /// 闹钟类型 起床
+            /// Alarm type: wake up
             deviceFeature.put("isSupportAlarmTypeSleep", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASTAKESLEEP));
 
-            /// 闹钟类型 锻炼
+            /// Alarm type: exercise
             deviceFeature.put("isSupportAlarmTypeExercise", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASTAKEEXERCISE));
 
-            /// 闹钟类型 吃药
+            /// Alarm type: take medicine
             deviceFeature.put("isSupportAlarmTypeMedicine", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASTAKEPILLS));
 
-            /// 闹钟类型 约会
+            /// Alarm type: appointment
             deviceFeature.put("isSupportAlarmTypeAppointment", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASAPPOINT));
 
-            /// 闹钟类型 聚会
+            /// Alarm type: party
             deviceFeature.put("isSupportAlarmTypeParty", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASPARTY));
 
-            /// 闹钟类型 会议
+            /// Alarm type: meeting
             deviceFeature.put("isSupportAlarmTypeMeeting", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASMEETING));
 
-            /// 闹钟类型 自定义
+            /// Alarm type: custom
             deviceFeature.put("isSupportAlarmTypeCustom", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASCUSTOM));
 
 
-            // MARK: - === 消息推送 ===
+            // MARK: - === Message push ===
 
-            // 第一组
+            // Group 1
             deviceFeature.put("isSupportInformationTypeTwitter", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASTWITTER));
             deviceFeature.put("isSupportInformationTypeFacebook", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASFACEBOOK));
             deviceFeature.put("isSupportInformationTypeWeiBo", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASSINA));
@@ -271,7 +271,7 @@ public class YcProductPluginQuery {
             deviceFeature.put("isSupportInformationTypeSMS", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASMESSAGE));
             deviceFeature.put("isSupportInformationTypeCall", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASCALLPHONE));
 
-            // 第二组
+            // Group 2
             deviceFeature.put("isSupportInformationTypeTelegram", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASOTHERMESSENGER));
             deviceFeature.put("isSupportInformationTypeSkype", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASSKYPE));
             deviceFeature.put("isSupportInformationTypeSnapchat", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASSNAPCHAT));
@@ -281,363 +281,363 @@ public class YcProductPluginQuery {
             deviceFeature.put("isSupportInformationTypeMessenger", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASMESSENGER));
             deviceFeature.put("isSupportInformationTypeWhatsApp", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASWHATSAPP));
 
-            // MARK: - === 其它功能1 ===
+            // MARK: - === Other features 1 ===
 
-            /// 翻腕亮屏
+            /// Turn the wrist to wake the screen
             deviceFeature.put("isSupportWristBrightScreen", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASLIFTBRIGHT));
 
-            /// 勿扰模式
+            /// Do not disturb
             deviceFeature.put("isSupportDoNotDisturbMode", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASNOTITOGGLE));
 
-            /// 血压水平设置
+            /// Blood pressure level setting
             deviceFeature.put("isSupportBloodPressureLevelSetting", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASBLOODLEVEL));
 
-            /// 出厂设置
+            /// Factory settings
             deviceFeature.put("isSupportFactorySettings", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASFACTORYSETTING));
 
-            /// 找设备
+            /// Find the device
             deviceFeature.put("isSupportFindDevice", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASFINDDEVICE));
 
-            /// 找手机
+            /// Find the phone
             deviceFeature.put("isSupportFindPhone", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASFINDPHONE));
 
-            /// 防丢提醒
+            /// Anti-loss reminder
             deviceFeature.put("isSupportAntiLostReminder", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASANTILOST));
 
-            /// 久坐提醒
+            /// Sedentary reminder
             deviceFeature.put("isSupportSedentaryReminder", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASLONGSITTING));
 
-            // MARK: - === 其它功能2 ===
+            // MARK: - === Other features 2 ===
 
-            /// 上传数据 加密
+            /// Encrypted data upload
             deviceFeature.put("isSupportUploadDataEncryption", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASENCRYPTION));
 
-            /// 通话
+            /// Calls
             deviceFeature.put("isSupportCall", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASPHONESUPPORT));
 
-            /// 心电诊断
+            /// ECG diagnosis
             deviceFeature.put("isSupportECGDiagnosis", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASECGDIAGNOSIS));
 
-            /// 明日天气
+            /// Tomorrow's weather
             deviceFeature.put("isSupportTomorrowWeather", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASTOMORROWWEATHER));
 
-            /// 今日天气
+            /// Today's weather
             deviceFeature.put("isSupportTodayWeather", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASTODAYWEATHER));
 
-            /// 搜周边
+            /// Search nearby
             deviceFeature.put("isSupportSearchAround", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASSEARCHAROUND));
 
-            /// 微信运动
+            /// WeChat Sport
             deviceFeature.put("isSupportWeChatSports", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASWECHATSPORT));
 
-            /// 肤色设置
+            /// Skin color setting
             deviceFeature.put("isSupportSkinColorSettings", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASSKINCOLOR));
 
 
-            // MARK: - === 其它功能3 ===
+            // MARK: - === Other features 3 ===
 
-            /// 温度
+            /// Temperature
             deviceFeature.put("isSupportTemperature", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASTEMP));
 
-            /// 压力
+            /// Stress
             deviceFeature.put("isSupportPressure", YCBTClient.isSupportFunction(Constants.FunctionConstant.IS_HAS_PRESSURE));
 
-            /// 最大摄氧量
+            /// Maximal oxygen uptake (VO2 max)
             deviceFeature.put("isSupportVo2max", YCBTClient.isSupportFunction(Constants.FunctionConstant.IS_HAS_MAXIMAL_OXYGEN_INTAKE));
 
-            /// 音乐控制
+            /// Music control
             deviceFeature.put("isSupportMusicControl", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASMUSIC));
 
-            /// 主题
+            /// Theme
             deviceFeature.put("isSupportTheme", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASTHEME));
 
-            /// 电极位置
+            /// Electrode position
             deviceFeature.put("isSupportElectrodePosition", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASECGRIGHTELECTRODE));
 
-            /// 血压校准
+            /// Blood pressure calibration
             deviceFeature.put("isSupportBloodPressureCalibration", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASBLOODPRESSURECALIBRATION));
 
             /// CVRR
             deviceFeature.put("isSupportCVRR", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASCVRR));
 
-            /// 腋温测量
+            /// Armpit temperature measurement
             deviceFeature.put("isSupportAxillaryTemperatureMeasurement", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASTEMPAXILLARYTEST));
 
-            /// 温度预警
+            /// Temperature warning
             deviceFeature.put("isSupportTemperatureAlarm", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASTEMPALARM));
 
-            // MARK: - === 其它功能4 ===
+            // MARK: - === Other features 4 ===
 
-            /// 温度校准
+            /// Temperature calibration
             deviceFeature.put("isSupportTemperatureCalibration", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASTEMPCALIBRATION));
 
-            /// 机主信息编辑
+            /// Edit the owner's information
             deviceFeature.put("isSupportHostInfomationEdit", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASSETINFO));
 
-            /// 手动拍照
+            /// Take a photo by hand
             deviceFeature.put("isSupportManualPhotographing", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASMANUALTAKEPHOTO));
 
-            /// 摇一摇拍照
+            /// Shake to take a photo
             deviceFeature.put("isSupportShakePhotographing", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASSHAKETAKEPHOTO));
 
-            /// 女性生理周期
+            /// Menstrual cycle
             deviceFeature.put("isSupportFemalePhysiologicalCycle", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASFEMALEPHYSIOLOGICALCYCLE));
 
-            /// 表盘功能
+            /// Watch faces
             deviceFeature.put("isSupportWatchFace", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASDIAL));
 
-            /// 通讯录
+            /// Contacts
             deviceFeature.put("isSupportAddressBook", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASCONTACTS));
 
-            /// ECG结果精准
+            /// Precise ECG result
             deviceFeature.put("isECGResultsAccurate", !YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASINACCURATEECG));
 
 
-            // MARK: - 运动模式
+            // MARK: - Sport modes
 
-            /// 登山
+            /// Mountain climbing
             deviceFeature.put("isSupportMountaineering", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASMOUNTAINCLIMBING));
 
-            /// 足球
+            /// Football
             deviceFeature.put("isSupportFootball", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASFOOTBALL));
 
-            /// 乒乓球
+            /// Table tennis
             deviceFeature.put("isSupportPingPang", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASPINGPONG));
 
-            /// 户外跑步
+            /// Outdoor running
             deviceFeature.put("isSupportOutdoorRunning", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASOUTDOORRUNING));
 
-            /// 室内跑步
+            /// Indoor running
             deviceFeature.put("isSupportIndoorRunning", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASINDOORRUNING));
 
-            /// 户外步行
+            /// Outdoor walking
             deviceFeature.put("isSupportOutdoorWalking", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASOUTDOORWALKING));
 
-            /// 室内步行
+            /// Indoor walking
             deviceFeature.put("isSupportIndoorWalking", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASINDOORWALKING));
 
-            /// 实时监护模式
+            /// Real-time monitoring mode
             deviceFeature.put("isSupportRealTimeMonitoring", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASREALTIMEMONITORINGMODE));
 
-            /// 羽毛球
+            /// Badminton
             deviceFeature.put("isSupportBadminton", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASBADMINTON));
 
-            /// 健走
+            /// Brisk walking
             deviceFeature.put("isSupportWalk", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASWALKING));
 
-            /// 游泳
+            /// Swimming
             deviceFeature.put("isSupportSwimming", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASSWIMMING));
 
-            /// 篮球
+            /// Basketball
             deviceFeature.put("isSupportPlayBall", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASBASKETBALL));
 
-            /// 跳绳
+            /// Rope skipping
             deviceFeature.put("isSupportRopeSkipping", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASROPESKIPPING));
 
-            /// 骑行
+            /// Cycling
             deviceFeature.put("isSupportRiding", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASRIDING));
 
-            /// 健身
+            /// Fitness
             deviceFeature.put("isSupportFitness", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASFITNESS));
 
-            /// 跑步
+            /// Running
             deviceFeature.put("isSupportRun", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASRUNNING));
 
-            /// 室内骑行
+            /// Indoor cycling
             deviceFeature.put("isSupportIndoorRiding", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASINDOORRIDING));
 
-            /// 踏步机
+            /// Stepper
             deviceFeature.put("isSupportStepper", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASSTEPPER));
 
-            /// 划船机
+            /// Rowing machine
             deviceFeature.put("isSupportRowingMachine", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASROWINGMACHINE));
 
-            /// 仰卧起坐
+            /// Sit-ups
             deviceFeature.put("isSupportSitUps", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASSITUPS));
 
-            /// 跳跃运动
+            /// Jumping
             deviceFeature.put("isSupportJumping", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASJUMPING));
 
-            /// 重量训练
+            /// Weight training
             deviceFeature.put("isSupportWeightTraining", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASWEIGHTTRAINING));
 
-            /// 瑜伽
+            /// Yoga
             deviceFeature.put("isSupportYoga", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASYOGA));
 
-            /// 徒步
+            /// Hiking
             deviceFeature.put("isSupportOnFoot", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASONFOOT));
 
-            // MARK: - === 扩充功能
+            // MARK: - === Additional features
 
-            /// 同步运动实时数据
+            /// Sync real-time sport data
             deviceFeature.put("isSupportSyncRealSportData", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASREALEXERCISEDATA));
 
-            /// 启动心率测量
+            /// Start a heart rate measurement
             deviceFeature.put("isSupportStartHeartRateMeasurement", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHATESTHEART));
 
-            /// 启动血压测量
+            /// Start a blood pressure measurement
             deviceFeature.put("isSupportStartBloodPressureMeasurement", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASTESTBLOOD));
 
-            /// 启动血氧测量
+            /// Start a blood oxygen measurement
             deviceFeature.put("isSupportStartBloodOxygenMeasurement", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASTESTSPO2));
 
-            /// 启动体温测量
+            /// Start a body temperature measurement
             deviceFeature.put("isSupportStartBodyTemperatureMeasurement", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASTESTTEMP));
 
-            /// 启动压力测量
+            /// Start a stress measurement
             deviceFeature.put("isSupportStartPressureMeasurement", YCBTClient.isSupportFunction(Constants.FunctionConstant.IS_HAS_PRESSURE_MEASUREMENT));
 
-            /// 启动呼吸率测量
+            /// Start a respiratory rate measurement
             deviceFeature.put("isSupportStartRespirationRateMeasurement", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASTESTRESPIRATIONRATE));
 
-            /// 启动血糖测量
+            /// Start a blood glucose measurement
             deviceFeature.put("isSupportStartBloodGlucoseMeasurement", YCBTClient.isSupportFunction(Constants.FunctionConstant.IS_HAS_BLOODSUGAR_MEASUREMENT));
 
-            /// 启动HRV测量
+            /// Start an HRV measurement
             deviceFeature.put("isSupportStartHRVMeasurement", YCBTClient.isSupportFunction(Constants.FunctionConstant.IS_HAS_HRV_MEASUREMENT));
 
-            //多种类型信息推送
+            // Push several types of message
 //        public static final String ISHASKINDSINFORMATIONPUSH = "isHasKindsInformationPush";
 
-            /// 自定义表盘
+            /// Custom watch face
             deviceFeature.put("isSupportCustomWatchface", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASCUSTOMDIAL));
 
             // =========
 
-            /// 精准血压测量
+            /// Precise blood pressure measurement
             deviceFeature.put("isSupportAccurateBloodPressureMeasurement", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASINFLATED));
 
-            /// SOS开关
+            /// SOS switch
             deviceFeature.put("isSupportSOS", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASSOS));
 
-            /// 血氧报警
+            /// Blood oxygen alarm
             deviceFeature.put("isSupportBloodOxygenAlarm", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASBLOODOXYGENALARM));
 
-            /// 精准血压实时数据上传
+            /// Upload precise blood pressure data in real time
             deviceFeature.put("isSupportAccurateBloodPressureRealTimeDataUpload", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASUPLOADINFLATEBLOOD));
 
-            /// Viber消息推送
+            /// Viber message push
             deviceFeature.put("isSupportInformationTypeViber", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASVIBERNOTIFY));
 
-            /// 其它消息推送
+            /// Other message push
             deviceFeature.put("isSupportInformationTypeOther", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASOTHRENOTIFY));
 
-            /// 自定义表盘颜色翻转
+            /// Swap the colors of a custom watch face
             deviceFeature.put("isFlipCustomDialColor", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISFLIPDIALIMAGE));
 
-            /// 手表亮度调节五档
+            /// Five levels of watch brightness
             deviceFeature.put("isSupportFiveSpeedBrightness", YCBTClient.isSupportFunction(Constants.FunctionConstant.WATCHSCREENBRIGHTNESS));
 
 
             // =============
 
-            /// 震动强度设置
+            /// Vibration strength setting
             deviceFeature.put("isSupportVibrationIntensitySetting", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASVIBRATIONINTENSITY));
 
-            /// 亮屏时间设置
+            /// Screen-on time setting
             deviceFeature.put("isSupportScreenTimeSetting", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASSETSCREENTIME));
 
-            /// 亮屏亮度调节
+            /// Screen brightness setting
             deviceFeature.put("isSupportScreenBrightnessAdjust", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASWATCHSCREENBRIGHTNESS));
 
-            /// 血糖测量
+            /// Blood glucose measurement
             deviceFeature.put("isSupportBloodGlucose", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASBLOODSUGAR));
 
-            /// 运动暂停
+            /// Pause a sport
             deviceFeature.put("isSupportSportPause", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASPAUSEEXERCISE));
 
-            /// 是否支持运动断开延迟
+            /// Whether a delay is supported when a sport disconnects
             deviceFeature.put("isSupportMotionDelayDisconnect", YCBTClient.isSupportFunction(Constants.FunctionConstant.IS_MOTION_DELAY_DISCONNECT));
 
-            /// 喝水提醒
+            /// Reminder to drink water
             deviceFeature.put("isSupportDrinkWaterReminder", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASDRINKWATERREMINDER));
 
-            /// 发送名片
+            /// Send a business card
             deviceFeature.put("isSupportBusinessCard", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASBUSINESSCARD));
 
-            /// 尿酸测量
+            /// Uric acid measurement
             deviceFeature.put("isSupportUricAcid", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASURICACIDMEASUREMENT));
 
 
-            // MARK: - 运动模式4
+            // MARK: - Sport modes 4
 
-            /// 网球
+            /// Tennis
             deviceFeature.put("isSupportVolleyball", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASVOLLEYBALL));
 
-            /// 皮划艇
+            /// Kayaking
             deviceFeature.put("isSupportKayak", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASKAYAK));
 
-            /// 轮滑
+            /// Roller skating
             deviceFeature.put("isSupportRollerSkating", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASROLLERSKATING));
 
-            /// 网球
+            /// Tennis
             deviceFeature.put("isSupportTennis", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASTENNIS));
 
-            /// 高尔夫
+            /// Golf
             deviceFeature.put("isSupportGolf", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASGOLF));
 
-            /// 椭圆机
+            /// Elliptical trainer
             deviceFeature.put("isSupportEllipticalMachine", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASELLIPTICALMACHINE));
 
-            /// 舞蹈
+            /// Dancing
             deviceFeature.put("isSupportDance", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASDANCE));
 
-            /// 攀岩
+            /// Rock climbing
             deviceFeature.put("isSupportRockClimbing", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASROCKCLIMBING));
 
 
-            /// 健身操
+            /// Aerobics
             deviceFeature.put("isSupportAerobics", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASAEROBICS));
 
-            /// 其它运动
+            /// Other sports
             deviceFeature.put("isSupportOtherSports", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASOTHERSPORTS));
 
-            /// 血酮测量
+            /// Blood ketone measurement
             deviceFeature.put("isSupportBloodKetone", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASBLOODKETONEMEASUREMENT));
 
-            /// 支持支付宝
+            /// Supports Alipay
             deviceFeature.put("isSupportAliPay", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASALIIOT));
 
-            /// 安卓绑定
+            /// Android bonding
             deviceFeature.put("isSupportAndroidBind", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASCREATEBOND));
 
-            /// 呼吸率告警
+            /// Respiratory rate alert
             deviceFeature.put("isSupportRespirationRateAlarm", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASRESPIRATORYRATEALARM));
 
-            /// 血脂测量
+            /// Blood lipid measurement
             deviceFeature.put("isSupportBloodFat", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASIMPRECISEBLOODFAT));
 
-            /// 独立监测时间(E200测量)
+            /// Separate monitoring times (E200 measurement)
             deviceFeature.put("isSupportIndependentMonitoringTime", YCBTClient.isSupportFunction(Constants.FunctionConstant.IS_HAS_INDEPENDENT_AUTOMATIC_TIME_MEASUREMENT));
 
-            /// 本地录音上传
+            /// Upload of local recordings
             deviceFeature.put("isSupportLocalRecordingFileUpload", YCBTClient.isSupportFunction(Constants.FunctionConstant.IS_HAS_RECORDING_FILE));
 
-            /// 理疗记录
+            /// Physiotherapy records
             deviceFeature.put("isSupportPhysiotherapyRecords", YCBTClient.isSupportFunction(Constants.FunctionConstant.IS_HAS_PHYSIOTHERAPY));
 
-            /// 是否支持消息推送 Zoom
+            /// Whether Zoom message push is supported
             deviceFeature.put("isSupportInformationTypeZoom", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASZOOMNOTIFY));
 
-            /// 是否支持消息推送 TikTok
+            /// Whether TikTok message push is supported
             deviceFeature.put("isSupportInformationTypeTikTok", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASTIKTOKNOTIFY));
 
-            /// 是否支持消息推送 KakaoTalk
+            /// Whether KakaoTalk message push is supported
             deviceFeature.put("isSupportInformationTypeKaKaoTalk", YCBTClient.isSupportFunction(Constants.FunctionConstant.ISHASKAKAOTALKNOTIFY));
 
 
             // MARK: -
 
-            /// 是否支持睡眠提醒
+            /// Whether sleep reminders are supported
             deviceFeature.put("isSupportSleepReminder", YCBTClient.isSupportFunction(Constants.FunctionConstant.IS_HAS_SLEEP_REMIND));
 
-            /// 是否支持设备规格设置
+            /// Whether device specification settings are supported
             deviceFeature.put("isSupportDeviceSpecificationsSetting", YCBTClient.isSupportFunction(Constants.FunctionConstant.IS_HAS_DEVICE_SPEC));
 
-            /// 是否支持设备本地运动上传
+            /// Whether uploading sports recorded on the device is supported
             deviceFeature.put("isSupportLocalSportDataUpload", YCBTClient.isSupportFunction(Constants.FunctionConstant.IS_HAS_LOCAL_SPORT_DATA));
 
-            /// 是否支持零星小睡
+            /// Whether naps are supported
             deviceFeature.put("isSupportFewSleep", YCBTClient.isSupportFunction(Constants.FunctionConstant.IS_HAS_Sporadic_Naps));
 
             HashMap map = new HashMap();

@@ -9,11 +9,11 @@ import Flutter
 import UIKit
 import YCProductSDK
 
-// MARK: - 设备控制
+// MARK: - Device control
 extension YcProductPlugin {
     
     
-    /// 设置设备监听
+    /// Set the device listeners
     public func setupDeviceControlObserver() {
         
         NotificationCenter.default.addObserver(
@@ -23,7 +23,7 @@ extension YcProductPlugin {
             object: nil
         )
         
-        // 杰理手表切换
+        // JieLi watch face switched
         NotificationCenter.default.addObserver(
             self,
             selector: #selector(receiveJLWatchFaceChange(_:)),
@@ -32,7 +32,7 @@ extension YcProductPlugin {
         )
     }
     
-    /// 接收表盘改变
+    /// Receive a watch face change
     /// - Parameter ntf: ntf description
     @objc private func receiveJLWatchFaceChange(_ ntf: Notification) {
         
@@ -51,7 +51,7 @@ extension YcProductPlugin {
         )
     }
     
-    /// 收到找手机
+    /// Find-phone received
     @objc private func reciveDeviceReportData(_ notification: Notification) {
         
         guard let info = notification.userInfo as? [String: Any],
@@ -59,7 +59,7 @@ extension YcProductPlugin {
             return
         }
         
-        // 找手机
+        // Find the phone
         if  currentDevice.supportItems.isSupportFindPhone,
             let response = info[YCDeviceControlType.findPhone.toString] as?
                 YCReceivedDeviceReportInfo,
@@ -71,7 +71,7 @@ extension YcProductPlugin {
             eventSink?([NativeEventType.deviceControlPhotoStateChange: state.rawValue])
         }
         
-        // 拍照
+        // Photo
         else if (currentDevice.supportItems.isSupportManualPhotographing ||
                  currentDevice.supportItems.isSupportShakePhotographing),
                 let response = info[YCDeviceControlType.photo.toString] as?
@@ -80,21 +80,21 @@ extension YcProductPlugin {
                 currentDevice.identifier.uuidString == device.identifier.uuidString,
                 let state = response.data as? YCDeviceControlPhotoState {
             
-            // 设备拍照状态
+            // The device's photo state
             eventSink?([NativeEventType.deviceControlPhotoStateChange: state.rawValue])
             
         }
         
-        // 一键测量
+        // One-tap measurement
         else if let result =
                     ((info[YCDeviceControlType.healthDataMeasurementResult.toString]) as?
                      YCReceivedDeviceReportInfo)?.data as?
                     YCDeviceControlMeasureHealthDataResultInfo {
             
-            // 测量状态
+            // Measurement state
             let state = result.state.rawValue
             
-            // 测量类型
+            // Measurement type
             let healthDataType = result.dataType.rawValue
             
             eventSink?(
@@ -108,16 +108,16 @@ extension YcProductPlugin {
             
         }
         
-        // 运动状态
+        // Sport state
         else if let info = notification.userInfo as? [String: Any],
                 let response = info[YCDeviceControlType.sportModeControl.toString] as?
                     YCReceivedDeviceReportInfo,
                 let result = response.data as? YCDeviceControlSportModeControlInfo {
             
-            // 运动状态
+            // Sport state
             let state = result.state.rawValue
             
-            // 运动类型
+            // Sport type
             let sportType = result.sportType.rawValue
             
             eventSink?(
@@ -130,23 +130,23 @@ extension YcProductPlugin {
             )
         }
         
-        // 表盘切换
+        // Watch face switched
         else if let info = notification.userInfo as? [String: Any],
                  let dialID = ((info[YCDeviceControlType.switchWatchFace.toString]) as?
                                YCReceivedDeviceReportInfo)?.data as? UInt32 {
             
-            // 表盘切换
+            // Watch face switched
             eventSink?([
                 NativeEventType.deviceWatchFaceChange: dialID]
             )
             
         }
         
-        // ecg测量结束
+        // ECG measurement finished
         else if let info = notification.userInfo as? [String: Any],
                     let _ = info[YCDeviceControlType.stopRealTimeECGMeasurement.toString] as?
                         YCReceivedDeviceReportInfo  {
-            // 表盘切换
+            // Watch face switched
             eventSink?([
                 NativeEventType.deviceEndECG: 0]
             )
@@ -155,7 +155,7 @@ extension YcProductPlugin {
     }
     
     
-    /// App控制拍照
+    /// The app controls taking photos
     public func appControlTakePhoto(_ arguments: Any?, result: @escaping FlutterResult) {
         
         guard let isEnable = arguments as? Bool else {
@@ -174,7 +174,7 @@ extension YcProductPlugin {
     }
     
     
-    /// 控制运动
+    /// Control a sport
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -202,7 +202,7 @@ extension YcProductPlugin {
     }
     
     
-    /// 控制App测量
+    /// Control a measurement from the app
     /// - Parameters:
     ///   - call.arguments: <#call.arguments description#>
     ///   - result: <#result description#>
@@ -233,7 +233,7 @@ extension YcProductPlugin {
     }
     
     
-    /// 实时数据上传
+    /// Real-time data upload
     public func realTimeDataUpload(_ arguments: Any?, result: @escaping FlutterResult) {
         
         guard let list = arguments as? [Any],

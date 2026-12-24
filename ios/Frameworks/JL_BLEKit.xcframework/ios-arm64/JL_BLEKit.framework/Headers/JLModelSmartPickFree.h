@@ -20,72 +20,72 @@ NS_ASSUME_NONNULL_BEGIN
 
 @end
 
-/// 智能免摘的耳机管理类
+/// Manager class for earphones with smart hands-free (no removal needed)
 @interface JLModelSmartPickFree : NSObject
 
-/// 版本号
+/// Version number
 @property(nonatomic,assign)uint8_t version;
 
-/// 功能类型
-/// 0x00:仅设置开关
-/// 0x01:仅设置灵敏度
-/// 0x02:仅设置启动后关闭时间
-/// 0xff:仅获取全部参数
+/// Function type
+/// 0x00: set the switch only
+/// 0x01: set the sensitivity only
+/// 0x02: set the auto-off time after activation only
+/// 0xff: get all parameters only
 @property(nonatomic,assign)uint8_t funcType;
 
-/// 功能开关
-/// 当功能类型 funcType 为 0x00 时此属性需要对应设置
-/// 当功能类型 funcType 为 0xFF 时此属性为设备端功能开关状态
+/// Function switch
+/// This property must be set when the function type funcType is 0x00
+/// When the function type funcType is 0xFF, this property is the function switch state on the device
 @property(nonatomic,assign)BOOL funcStatus;
 
-/// 灵敏度
-/// 当功能类型 funcType 为 0x01 时此属性需要对应设置
-/// 当功能类型 funcType 为 0xFF 时此属性为设备端灵敏度
-/// 0x00:高灵敏度
-/// 0x01:低灵敏度
+/// Sensitivity
+/// This property must be set when the function type funcType is 0x01
+/// When the function type funcType is 0xFF, this property is the sensitivity on the device
+/// 0x00: high sensitivity
+/// 0x01: low sensitivity
 @property(nonatomic,assign)uint8_t senivitiy;
 
-///启动后关闭时间
-///当功能类型 funcType 为 0x02 时此属性需要对应设置的时间
-///当功能类型 funcType 为 0xFF 时此属性为设备端启动后关闭时间
-///0x00:不自动关闭;
-///0x01:短(5s);
-///0x02:标准(15s);
-///0x03:长(30s);
+/// Auto-off time after activation
+/// The time that must be set for this property when the function type funcType is 0x02
+/// When the function type funcType is 0xFF, this property is the auto-off time after activation on the device
+/// 0x00: do not turn off automatically;
+/// 0x01: short (5s);
+/// 0x02: standard (15s);
+/// 0x03: long (30s);
 @property(nonatomic,assign)uint8_t autoInterval;
 
 
 @property(nonatomic,weak)id<JLModelSmartPickFreeDelegate> delegate;
 
-/// 设置智能免摘功能开关
+/// Set the smart hands-free function switch
 /// - Parameters:
-///   - manager: 设备对象
-///   - status: 开关
-///   - result: 结果回调
+///   - manager: device object
+///   - status: switch
+///   - result: result callback
 -(void)smartPickFreeSetOn:(JL_ManagerM *)manager st:(BOOL)status Result:(JL_CMD_RESPOND)result;
 
-/// 设置智能免摘灵敏度
+/// Set the smart hands-free sensitivity
 /// - Parameters:
-///   - manager: 设备对象
-///   - senivitiy: 灵敏度
-///      0x00:高灵敏度
-///      0x01:低灵敏度
-///   - result: 结果回调
+///   - manager: device object
+///   - senivitiy: sensitivity
+///      0x00: high sensitivity
+///      0x01: low sensitivity
+///   - result: result callback
 -(void)smartPickFreeSetSenivitiy:(JL_ManagerM *)manager Senivitiy:(uint8_t)senivitiy Result:(JL_CMD_RESPOND)result;
 
-/// 设置智能免摘启动后关闭时间
+/// Set the smart hands-free auto-off time after activation
 /// - Parameters:
-///   - manager: 设备对象
-///   - interval: 启动后关闭时间
-///     0x01:短(5s);
-///     0x02:标准(15s);
-///     0x03:长(30s);
-///   - result: 结果回调
+///   - manager: device object
+///   - interval: auto-off time after activation
+///     0x01: short (5s);
+///     0x02: standard (15s);
+///     0x03: long (30s);
+///   - result: result callback
 -(void)smartPickFreeSetAutoInterval:(JL_ManagerM *)manager Interval:(uint8_t)interval Result:(JL_CMD_RESPOND)result;
 
 
-/// 查询设备状态
-/// - Parameter manager: 设备对象
+/// Query the device status
+/// - Parameter manager: device object
 -(void)smartPickFreeGet:(JL_ManagerM *)manager;
 
 @end

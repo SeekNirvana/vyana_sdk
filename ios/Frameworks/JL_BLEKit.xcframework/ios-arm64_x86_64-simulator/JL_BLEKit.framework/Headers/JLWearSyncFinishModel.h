@@ -20,30 +20,30 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface JLWatchExerciseIntens:NSObject
 
-/// 运动强度类型
+/// Exercise intensity type
 @property(nonatomic,assign)WatchExerciseIntensityType type;
 
-/// 持续时间
+/// Duration
 @property(nonatomic,assign)UInt32 duration;
 
 @end
 
 @interface JLWearSyncFinishModel : JLWearSyncFinishDataModel
 
-/// 结束时间
+/// End time
 @property(nonatomic,strong)NSDate *endTime;
 
-/// 运动恢复时间
-/// 格式 ：hour : min
+/// Sport recovery time
+/// Format : hour : min
 @property(nonatomic,strong)NSString *recyleTime;
 
-/// 运动记录文件ID
+/// Sport record file ID
 @property(nonatomic,assign)UInt16 sportId;
 
-/// 运动记录文件大小
+/// Sport record file size
 @property(nonatomic,assign)UInt16 fileSize;
 
-/// 运动强度类型数组
+/// Exercise intensity type array
 @property(nonatomic,strong)NSArray <JLWatchExerciseIntens *> *durationArray;
 
 

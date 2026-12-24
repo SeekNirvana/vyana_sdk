@@ -15,10 +15,10 @@ import RTKOTASDK
 import iOSDFULibrary
 
 
-// MARK: - 健康数据
+// MARK: - Health data
 extension YcProductPlugin {
     
-    /// 删除健康数据
+    /// Delete health data
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -105,7 +105,7 @@ extension YcProductPlugin {
     }
     
     
-    /// 查询健康数据类型
+    /// Query a type of health data
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -154,7 +154,7 @@ extension YcProductPlugin {
                     
                     for item in items {
                         
-                        // 详细数据
+                        // Detailed data
                         var detailInfo = [[String: Any]]()
                         for detailItem in item.sleepDetailDatas {
                              
@@ -342,7 +342,7 @@ extension YcProductPlugin {
             }
         case HealthDataType.bodyIndexData:
             YCProduct.queryHealthData(dataType: .bodyIndexData) { state, response in
-                debugPrint(" === 加载状态指数数据 state=>\(state) type=>\(HealthDataType.bodyIndexData) response=>\(String(describing: response)) ")
+                debugPrint(" === Loading body index data state=>\(state) type=>\(HealthDataType.bodyIndexData) response=>\(String(describing: response)) ")
                 let code = self.convertFlutterState(state)
                 
                 if state == .succeed,
@@ -364,7 +364,7 @@ extension YcProductPlugin {
                         )
                     }
                 }
-                debugPrint(" === 加载状态指数返回的数据 code=>\(code) datas=>\(datas.count) ")
+                debugPrint(" === Body index data loaded code=>\(code) datas=>\(datas.count) ")
                 result(["code": code, "data": datas])
             }
 //       case HealthDataType.historyWearData:
@@ -372,17 +372,17 @@ extension YcProductPlugin {
 //                   let code = self.convertFlutterState(state)
 //                   var datas = [[String: Any]]()
 //                   
-//                   // 检查状态和数据类型是否有效
+//                   // Check that the state and data type are valid
 //                   if state == .succeed, let items = response as? [YCReceivedWearingStatusDataInfo] {
 //                       for item in items {
 //                           datas.append([
-//                               "startTimeStamp": "\(item.startTimeStamp)", // 确保字符串格式
+//                               "startTimeStamp": "\(item.startTimeStamp)", // Make sure this is a string
 //                               "YCWearingType": item.wearType.rawValue
 //                           ])
 //                       }
 //                   }
 //                   
-//                   debugPrint(" === 加载佩戴状态返回的数据 code=>\(code) datas=>\(datas.count) ")
+//                   debugPrint(" === Wearing data loaded code=>\(code) datas=>\(datas.count) ")
 //                   result(["code": code, "data": datas])
 //               }
         default:

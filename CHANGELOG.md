@@ -1,3 +1,27 @@
+## 3.0.0
+
+SVARA support: a second kind of ring, with a microphone. PRANA rings work as
+before.
+
+- New `RingManager`: one entry point for both kinds. It lists all rings in one
+  scan, keeps one ring active, and tells what the paired ring can do
+  (`capabilities`). It has the method names of `VyanaSdk`.
+- SVARA: pairing, reconnecting, battery, on-demand and repeated readings,
+  automatic monitoring, history (steps, sleep, heart rate, blood oxygen,
+  temperature, HRV) and unpairing, in PRANA's data types.
+- SVARA voice (`RingManager().voice`): hold to talk, and recordings stored on
+  the ring, saved as 16 kHz WAV files.
+- `readings`: live readings of either ring with the time they were taken.
+- PRANA: new `reconnectDevice` connects to a saved ring without a scan. It
+  answers once, with `false` after 15 seconds at most.
+- `VyanaSdk` is unchanged and still works on its own for PRANA rings. Rings
+  saved without a kind are PRANA rings.
+- `--dart-define=VYANA_SVARA=false` builds an app without SVARA.
+- **Requirements**: Android `compileSdk` 36 and Kotlin 2.2; iOS 15.0.
+- Comments and messages in the SDK's own code are now in English, and so are the
+  comments in the vendors' iOS header files.
+- Checks for pushes and pull requests on GitHub.
+
 ## 0.2.9
 
 - Android: PRANA rings are found on phones that have not cached the ring's

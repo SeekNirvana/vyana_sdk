@@ -12,35 +12,35 @@
 NS_ASSUME_NONNULL_BEGIN
 
 //MARK: - JLOpenPlatformInfo
-/// 平台接口认证信息
+/// Platform interface authentication information
 @interface JLOpenPlatformInfo : NSObject
-/// 版本号
+/// Version number
 @property(nonatomic,assign)uint8_t version;
-/// 平台 ID
+/// Platform ID
 @property(nonatomic,copy)NSString *appID;
 /// app key
 @property(nonatomic,copy)NSString *appKey;
-/// app 的密钥
+/// Secret key of the app
 @property(nonatomic,copy)NSString *appSecret;
-/// 原始数据
+/// Raw data
 @property(nonatomic,copy)NSData *basicData;
 
 -(instancetype)initData:(NSData *)data;
 
 @end
 
-/// 平台接口认证信息
+/// Platform interface authentication information
 @interface JLOpenPlatformMessage : NSObject
-/// 版本号
+/// Version number
 @property(nonatomic,assign)uint8_t version;
-/// 支持平台信息
+/// Supported platform information
 @property(nonatomic,copy)NSArray <JLOpenPlatformInfo *>* infoArray;
 
 -(instancetype)initData:(NSData *)dt;
 
 @end
 
-/// 屏幕尺寸
+/// Screen size
 @interface JLDialSize : NSObject
 
 /// width
@@ -49,7 +49,7 @@ NS_ASSUME_NONNULL_BEGIN
 /// height
 @property(nonatomic,assign) uint16_t height;
 
-/// 初始化
+/// Initialize
 /// - Parameters:
 ///   - width: width
 ///   - height: height
@@ -63,14 +63,14 @@ NS_ASSUME_NONNULL_BEGIN
 
 @protocol JLAIManagerDelegate <NSObject>
 
-/// 设备回调/推送结果
+/// Device callback/pushed result
 /// - Parameter mgr: JLAiManager
 -(void)jlaiUpdateStatus:(JLAiManager *)mgr;
 
 @optional
-///  设备主动推送JLOpenPlatformInfo信息
+///  JLOpenPlatformInfo information actively pushed by the device
 /// - Parameters:
-///   - mgr: 设备
+///   - mgr: device
 ///   - infoArray: [JLOpenPlatformInfo]
 -(void)jlaiUpdateDevAiOpenPlatforms:(JLAiManager *)mgr Info:(JLOpenPlatformMessage *)info;
 
@@ -79,41 +79,41 @@ NS_ASSUME_NONNULL_BEGIN
 
 typedef void(^JLOpenPFBlock)(JLOpenPlatformMessage *message,JL_CMDStatus result);
 
-/// AI状态 管理类
-/// 当前接口适用于一些支持设备对讲的设备，在使用时需要先初始化当前类并接受代理：JLAIManagerDelegate
-/// 在初始化后需要主动获取状态才可以获得首次的状态内容
+/// AI state management class
+/// This interface applies to some devices that support device intercom; before use, initialize this class and adopt the delegate: JLAIManagerDelegate
+/// After initialization you must actively get the status to obtain the first status content
 ///
 @interface JLAiManager : NSObject
 
-/// 版本号
+/// Version number
 @property(assign,nonatomic)uint8_t version;
 
-/// 0x00:默认状态
-/// 0x01:进入AI界面
-/// 0x02:退出AI界面
+/// 0x00: default state
+/// 0x01: enter the AI screen
+/// 0x02: exit the AI screen
 @property(assign,nonatomic)uint8_t status;
 
-/// 回调代理
+/// Callback delegate
 @property(weak,nonatomic)id<JLAIManagerDelegate> delegate;
 
-/// 获取AI 的状态
+/// Get the AI status
 ///- Parameters:
-///   - manager: 设备对象
+///   - manager: device object
 -(void)getStatus:(JL_ManagerM *)manager;
 
-/// 设置设备的状态
+/// Set the status of the device
 /// - Parameters:
-///   - manager: 设备对象
-///   - result: 回调结果
+///   - manager: device object
+///   - result: callback result
 -(void)setToDevice:(JL_ManagerM *)manager result:(JL_CMD_RESPOND _Nullable)result;
 
 
-/// 获取平台接口认证信息，此信息需要先获取 JLDeviceConfig
-/// 根据JLDeviceConfigModel 的 exportFunc 属性的
-/// spOpenInfo 判断是否支持平台开放接口信息获得
+/// Get the platform interface authentication information; this requires first getting JLDeviceConfig
+/// Based on the exportFunc property of JLDeviceConfigModel, its
+/// spOpenInfo determines whether getting platform open interface information is supported
 /// - Parameters:
-///   - manager: 设备对象
-///   - result: 回调结果
+///   - manager: device object
+///   - result: callback result
 -(void)getOpenPlatformInfo:(JL_ManagerM *)manager result:(JLOpenPFBlock _Nullable)result;
 
 @end

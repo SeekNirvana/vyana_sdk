@@ -2,7 +2,7 @@
 //  JLModel_AlarmSetting.h
 //  JL_BLEKit
 //
-//  Created by 杰理科技 on 2021/10/15.
+//  Created by JieLi Technology on 2021/10/15.
 //  Copyright © 2021 www.zh-jieli.com. All rights reserved.
 //
 
@@ -11,13 +11,13 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @interface JLModel_AlarmSetting : NSObject
-@property(assign,nonatomic)uint8_t index;       //闹钟索引
-@property(assign,nonatomic)uint8_t isCount;     //是否可以设置【闹铃次数】
-@property(assign,nonatomic)uint8_t count;       //闹铃次数
-@property(assign,nonatomic)uint8_t isInterval;  //是否可以设置【时间间隔】
-@property(assign,nonatomic)uint8_t interval;    //时间间隔
-@property(assign,nonatomic)uint8_t isTime;      //是否可以设置【时间长度】
-@property(assign,nonatomic)uint8_t time;        //时间长度
+@property(assign,nonatomic)uint8_t index;       // Alarm index
+@property(assign,nonatomic)uint8_t isCount;     // Whether [alarm ring count] can be set
+@property(assign,nonatomic)uint8_t count;       // Alarm ring count
+@property(assign,nonatomic)uint8_t isInterval;  // Whether [time interval] can be set
+@property(assign,nonatomic)uint8_t interval;    // Time interval
+@property(assign,nonatomic)uint8_t isTime;      // Whether [time length] can be set
+@property(assign,nonatomic)uint8_t time;        // Time length
 -(NSData*)dataModel;
 @end
 

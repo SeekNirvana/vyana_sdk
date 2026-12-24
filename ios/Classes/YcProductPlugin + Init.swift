@@ -14,11 +14,11 @@ import RTKLEFoundation
 import RTKOTASDK
 import iOSDFULibrary
 
-// MARK: - 初始化相关
+// MARK: - Initialization
 extension YcProductPlugin {
     
     
-    /// 初始化SDK
+    /// Initialize the SDK
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -26,7 +26,7 @@ extension YcProductPlugin {
         
         _ = YCProduct.shared
         
-        // 获取参数
+        // Read the arguments
         if let args = arguments as? [Bool],
            let isReconnectEnable = args.first,
            let isLogEnable = args.last {
@@ -44,7 +44,7 @@ extension YcProductPlugin {
     }
     
     
-    /// 设置回连是否有效
+    /// Set whether reconnecting is on
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -57,7 +57,7 @@ extension YcProductPlugin {
         result(nil)
     }
     
-    /// 清除队列
+    /// Clear the queue
     /// - Parameter result: <#result description#>
     public func clearQueue(result: @escaping FlutterResult) {
         YCProduct.shared.clearQueue()

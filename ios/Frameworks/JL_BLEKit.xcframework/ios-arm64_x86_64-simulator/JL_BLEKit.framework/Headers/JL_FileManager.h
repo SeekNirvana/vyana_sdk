@@ -2,7 +2,7 @@
 //  JL_FileManager.h
 //  JL_BLEKit
 //
-//  Created by 凌煊峰 on 2021/12/13.
+//  Created by Ling Xuanfeng on 2021/12/13.
 //  Copyright © 2021 www.zh-jieli.com. All rights reserved.
 //
 
@@ -12,64 +12,64 @@
 #import <JL_BLEKit/JL_Tools.h>
 
 NS_ASSUME_NONNULL_BEGIN
-//MARK: - 枚举
+// MARK: - Enums
 typedef NS_ENUM(UInt8, JL_FileOperationEnvironmentType) {
-    JL_FileOperationEnvironmentTypeBigFileTransmission      = 0x00, //大文件传输
-    JL_FileOperationEnvironmentTypeDeleteFile               = 0x01, //删除文件
-    JL_FileOperationEnvironmentTypeFormatting               = 0x02, //格式化
-    JL_FileOperationEnvironmentTypeFatfsTransmission        = 0x03, //FAT文件传输
+    JL_FileOperationEnvironmentTypeBigFileTransmission      = 0x00, // Large file transfer
+    JL_FileOperationEnvironmentTypeDeleteFile               = 0x01, // Delete a file
+    JL_FileOperationEnvironmentTypeFormatting               = 0x02, // Format
+    JL_FileOperationEnvironmentTypeFatfsTransmission        = 0x03, // FAT file transfer
 };
 typedef NS_ENUM(UInt8, JL_DeleteFileLastType) {
-    JL_DeleteFileLastTypeIsNotLast                  = 0x00, //不是最后一个文件
-    JL_DeleteFileLastTypeIsLast                     = 0x01, //是最后一个文件
+    JL_DeleteFileLastTypeIsNotLast                  = 0x00, // Not the last file
+    JL_DeleteFileLastTypeIsLast                     = 0x01, // Is the last file
 };
 typedef NS_ENUM(UInt8, JL_BrowseReason) {
-    JL_BrowseReasonCommandEnd       = 0,    //读取完当前命令请求的文件
-    JL_BrowseReasonFolderEnd        = 1,    //读取完当前目录的文件
-    JL_BrowseReasonPlaySuccess      = 2,    //点播成功
-    JL_BrowseReasonBusy             = 3,    //设备繁忙
-    JL_BrowseReasonDataFail         = 4,    //目录数据发送失败
-    JL_BrowseReasonReading          = 0x0f, //正在读取中
-    JL_BrowseReasonUnknown,                 //未知原因
+    JL_BrowseReasonCommandEnd       = 0,    // Finished reading the file requested by the current command
+    JL_BrowseReasonFolderEnd        = 1,    // Finished reading the files of the current directory
+    JL_BrowseReasonPlaySuccess      = 2,    // Play request succeeded
+    JL_BrowseReasonBusy             = 3,    // Device busy
+    JL_BrowseReasonDataFail         = 4,    // Failed to send directory data
+    JL_BrowseReasonReading          = 0x0f, // Reading in progress
+    JL_BrowseReasonUnknown,                 // Unknown reason
 };
 typedef NS_ENUM(UInt8, JL_FileContentResult) {
-    JL_FileContentResultStart       = 0x00, //开始传输
-    JL_FileContentResultReading     = 0x01, //正在读取
-    JL_FileContentResultEnd         = 0x02, //读取结束
-    JL_FileContentResultCancel      = 0x03, //取消读取
-    JL_FileContentResultFail        = 0x04, //读取失败
-    JL_FileContentResultNull        = 0x05, //文件不存在
-    JL_FileContentResultDataError   = 0x06, //数据错误
-    JL_FileContentResultCrcFail     = 0x07, //crc校验失败
+    JL_FileContentResultStart       = 0x00, // Start transfer
+    JL_FileContentResultReading     = 0x01, // Reading
+    JL_FileContentResultEnd         = 0x02, // Reading finished
+    JL_FileContentResultCancel      = 0x03, // Cancel reading
+    JL_FileContentResultFail        = 0x04, // Reading failed
+    JL_FileContentResultNull        = 0x05, // File does not exist
+    JL_FileContentResultDataError   = 0x06, // Data error
+    JL_FileContentResultCrcFail     = 0x07, // CRC check failed
 };
 typedef NS_ENUM(UInt8, JL_FileDataType) {
-    JL_FileDataTypeDo               = 0,    //开始传输文件数据
-    JL_FileDataTypeDone             = 1,    //结束传输文件数据
-    JL_FileDataTypeDoing            = 2,    //正在传输文件数据
-    JL_FileDataTypeCancel           = 3,    //取消传输文件数据
-    JL_FileDataTypeError            = 4,    //传输文件数据出错
+    JL_FileDataTypeDo               = 0,    // Start transferring file data
+    JL_FileDataTypeDone             = 1,    // End transferring file data
+    JL_FileDataTypeDoing            = 2,    // Transferring file data
+    JL_FileDataTypeCancel           = 3,    // Cancel transferring file data
+    JL_FileDataTypeError            = 4,    // Error transferring file data
     JL_FileDataTypeUnknown,
 };
 typedef NS_ENUM(UInt8, JL_BigFileTransferCode) {
-    JL_BigFileTransferCodeSuccess       = 0x00, //成功
-    JL_BigFileTransferCodeFail          = 0x01, //写失败
-    JL_BigFileTransferCodeOutOfRange    = 0x02, //数据超出范围
-    JL_BigFileTransferCodeCrcFail       = 0x03, //crc校验失败
-    JL_BigFileTransferCodeOutOfMemory   = 0x04, //内存不足
+    JL_BigFileTransferCodeSuccess       = 0x00, // Success
+    JL_BigFileTransferCodeFail          = 0x01, // Write failed
+    JL_BigFileTransferCodeOutOfRange    = 0x02, // Data out of range
+    JL_BigFileTransferCodeCrcFail       = 0x03, // CRC check failed
+    JL_BigFileTransferCodeOutOfMemory   = 0x04, // Out of memory
 };
 typedef NS_ENUM(UInt8, JL_BigFileResult) {
-    JL_BigFileTransferStart         = 0x00, //开始大文件数据传输
-    JL_BigFileTransferDownload      = 0x01, //传输大文件有效数据
-    JL_BigFileTransferEnd           = 0x02, //结束大文件数据传输
-    JL_BigFileTransferOutOfRange    = 0x03, //大文件传输数据超范围
-    JL_BigFileTransferFail          = 0x04, //大文件传输失败
-    JL_BigFileCrcError              = 0x05, //大文件校验失败
-    JL_BigFileOutOfMemory           = 0x06, //空间不足
-    JL_BigFileTransferCancel        = 0x07, //取消传输
-    JL_BigFileTransferNoResponse    = 0xF1, //设备没有响应
+    JL_BigFileTransferStart         = 0x00, // Start large file data transfer
+    JL_BigFileTransferDownload      = 0x01, // Transfer large file payload data
+    JL_BigFileTransferEnd           = 0x02, // End large file data transfer
+    JL_BigFileTransferOutOfRange    = 0x03, // Large file transfer data out of range
+    JL_BigFileTransferFail          = 0x04, // Large file transfer failed
+    JL_BigFileCrcError              = 0x05, // Large file check failed
+    JL_BigFileOutOfMemory           = 0x06, // Insufficient space
+    JL_BigFileTransferCancel        = 0x07, // Cancel transfer
+    JL_BigFileTransferNoResponse    = 0xF1, // No response from the device
 };
 
-//MARK: - 回调
+// MARK: - Callbacks
 
 typedef void(^JL_FILE_BK)(NSArray* __nullable array,JL_BrowseReason reason);
 typedef void(^JL_FILE_CONTENT_BK)(JL_FileContentResult result, uint32_t size, NSData* __nullable data, float progress);
@@ -78,168 +78,168 @@ typedef void(^JL_BIGFILE_BK)(NSArray* __nullable array);
 typedef void(^JL_BIGFILE_RT)(JL_BigFileResult result, float progress);
 
 
-/// 文件浏览与下载、上载、删除等相关的操作类
+/// Operation class for file browsing, download, upload, deletion and related tasks
 @interface JL_FileManager : JL_FunctionBaseManager
 
-/// 超时时间
+/// Timeout duration
 @property(nonatomic,assign)NSInteger maxTimeout;
 
-///大文件名是否使用其他编码
-///Default：false
-///短文件名：GBK  CFStringConvertEncodingToNSStringEncoding(kCFStringEncodingGB_18030_2000)
-///长文件名：Unicode16L （NSUTF16LittleEndianStringEncoding）
+/// Whether the large file name uses another encoding
+/// Default: false
+/// Short file name: GBK  CFStringConvertEncodingToNSStringEncoding(kCFStringEncodingGB_18030_2000)
+/// Long file name: Unicode16L (NSUTF16LittleEndianStringEncoding)
 ///Other: true
-///需要设置encodeType属性的值，默认为Unicode16L
+/// The encodeType property value must be set; the default is Unicode16L
 @property(nonatomic,assign)BOOL isOtherEncode;
 
-/// 大文件名使用的编码
+/// Encoding used for large file names
 /// default :NSUTF16LittleEndianStringEncoding
 @property(nonatomic,assign)NSStringEncoding encodeType;
 
-/// 停止超时计算
+/// Stop timeout counting
 - (void)closeTimer;
 
 
-//MARK: - 浏览目录
+// MARK: - Browse directory
 
-/// 发起文件目录浏览
+/// Start browsing the file directory
 /// - Parameters:
-///   - model: 文件Model
-///   - number: 读取的数量 单次请求建议 ＜ 20 条
-///   - result: 回调操作结果
+///   - model: file Model
+///   - number: number to read; fewer than 20 entries per request is recommended
+///   - result: operation result callback
 -(void)cmdBrowseModel:(JLModel_File*)model
                Number:(uint8_t)number
                Result:(JL_CMD_RESPOND __nullable)result;
 
-/// 监听目录数据回调
-/// - Parameter result: 回调内容
+/// Listen for directory data callback
+/// - Parameter result: callback content
 -(void)cmdBrowseMonitorResult:(JL_FILE_BK __nullable)result;
 
 
 
-//MARK: -  删除文件
+// MARK: -  Delete files
 
-/// 删除文件(必须异步执行)
-/// @param array 文件Model数组
+/// Delete files (must be executed asynchronously)
+/// @param array array of file Models
 -(BOOL)cmdDeleteFileModels:(NSArray*)array;
 
-/// 删除单个JLModel_File文件
-/// @param model 文件对象 JLModel_File
-/// @param last 是否最后一个文件
-/// @param result 删除成功回调
+/// Delete a single JLModel_File file
+/// @param model file object JLModel_File
+/// @param last whether it is the last file
+/// @param result callback for successful deletion
 -(void)cmdDeleteFile:(JLModel_File*)model
              IsLast:(JL_DeleteFileLastType)last
              Result:(JL_CMD_RESPOND __nullable)result;
 
-/// 通过名字删除文件
-/// 仅部分设备支持（设备要求支持文件系统支持唯一文件名）
+/// Delete a file by name
+/// Supported by some devices only (the device's file system must support unique file names)
 /// - Parameters:
-///   - name: 文件名
-///   - result: 回调结果
+///   - name: file name
+///   - result: callback result
 -(void)cmdFileDeleteWithName:(NSString*)name Result:(JL_CMD_RESPOND __nullable)result;
 
 
 
-/// 设备格式化
-/// @param handle 设备句柄
-/// @param result 格式化回调
+/// Format the device
+/// @param handle device handle
+/// @param result format callback
 -(void)cmdDeviceFormat:(NSString*)handle Result:(JL_CMD_RESPOND __nullable)result;
 
-/// 清除设备音乐缓存记录
-/// @param type 卡的类型
+/// Clear the device music cache records
+/// @param type card type
 -(void)cmdCleanCacheType:(JL_CardType)type;
 
 
-//MARK: - 通讯文件句柄相关
+// MARK: - Communication file handle related
 
-/// 设置文件传输句柄
-/// 大文件传输，设置当前传输句柄
-/// - Parameter currentFileHandleType: 传输句柄
+/// Set the file transfer handle
+/// Large file transfer, set the current transfer handle
+/// - Parameter currentFileHandleType: transfer handle
 - (void)setCurrentFileHandleType:(JL_FileHandleType)currentFileHandleType;
 
-/// 获取当前的传输文件句柄
+/// Get the current transfer file handle
 - (JL_FileHandleType)getCurrentFileHandleType;
 
-/// 文件传输的句柄数据
+/// Handle data for file transfer
 - (NSData *)currentDeviceHandleData;
 
-/// 设置当前使用的存储设备
-/// @param devHandle 存储设备句柄
-/// 可参考JLModel_Device 中获取到的设备句柄内容
-/// @param result 命令回调结果
+/// Set the storage device currently in use
+/// @param devHandle storage device handle
+/// See the device handle content obtained from JLModel_Device
+/// @param result command result callback
 -(void)cmdSetDeviceStorage:(NSData *)devHandle Result:(JL_CMD_RESPOND)result;
 
 
-//MARK: - 文件传输 固件-->APP
+// MARK: - File transfer firmware-->APP
 
-/// 监听文件数据 固件-->APP
-/// - Parameter result: 数据内容监听回调
+/// Listen for file data firmware-->APP
+/// - Parameter result: callback listening for data content
 -(void)cmdFileDataMonitorResult:(JL_FILE_DATA_BK __nullable)result __attribute__((deprecated("This method is deprecated. Use newMethod cmdFileReadContentWithName:(NSString*)name Result:(JL_FILE_CONTENT_BK __nullable)result")));
 
-/// app 端回复设备的请求文件传输 固件-->APP
-/// 允许传输文件数据
+/// App replies to the device's file transfer request firmware-->APP
+/// Allow file data transfer
 -(void)cmdAllowFileData __attribute__((deprecated("This method is deprecated. Use newMethod cmdFileReadContentWithName:(NSString*)name Result:(JL_FILE_CONTENT_BK __nullable)result")));
 
-/// app 端回复设备的请求文件传输 固件-->APP
-/// 拒绝传输文件数据
+/// App replies to the device's file transfer request firmware-->APP
+/// Refuse file data transfer
 -(void)cmdRejectFileData __attribute__((deprecated("This method is deprecated. Use newMethod cmdFileReadContentWithName:(NSString*)name Result:(JL_FILE_CONTENT_BK __nullable)result")));
 
-/// 传输文件数据 固件-->APP
-/// 停止传输文件数据
+/// Transfer file data firmware-->APP
+/// Stop transferring file data
 -(void)cmdStopFileData __attribute__((deprecated("This method is deprecated. Use newMethod cmdFileReadContentCancel")));
 
-/// 读取外置卡的文件内容 固件-->APP
-/// 此方法针对部分设备（要求设备文件系统支持唯一文件名）
+/// Read file content from the external card firmware-->APP
+/// This method is for some devices (the device file system must support unique file names)
 /// - Parameters:
-///   - name: 文件名
-///   - result: 回调结果
+///   - name: file name
+///   - result: callback result
 -(void)cmdFileReadContentWithName:(NSString*)name Result:(JL_FILE_CONTENT_BK __nullable)result;
 
-/// 簇号方式读取外置卡的文件内容 固件-->APP
+/// Read file content from the external card by cluster number firmware-->APP
 /// - Parameters:
-///   - fileClus: 文件簇号
-///   - result: 回调
+///   - fileClus: file cluster number
+///   - result: callback
 - (void)cmdFileReadContentWithFileClus:(uint32_t)fileClus Result:(JL_FILE_CONTENT_BK __nullable)result;
 
-/// 取消读取外置卡的文件内容
+/// Cancel reading file content from the external card
 -(void)cmdFileReadContentCancel;
 
 
-//MARK: - 文件传输 APP-->固件
+// MARK: - File transfer APP-->firmware
 
-/// 请求传输文件给设备
+/// Request to transfer a file to the device
 /// - Parameters:
-///   - size: 文件大小
-///   - path: 存放路径
+///   - size: file size
+///   - path: storage path
 -(void)cmdFileDataSize:(uint8_t)size
               SavePath:(NSString*)path __attribute__((deprecated("This method is deprecated. Use newMethod cmdBigFileData:(NSString *)path WithFileName:(NSString *)fileName                                                                 Result:(JL_BIGFILE_RT __nullable)result")));
 
 
-/// 推送文件数据给设备
-/// - Parameter data:文件数据
+/// Push file data to the device
+/// - Parameter data: file data
 -(void)cmdPushFileData:(NSData*)data __attribute__((deprecated("This method is deprecated. Use newMethod cmdBigFileData:(NSString *)path WithFileName:(NSString *)fileName                                                               Result:(JL_BIGFILE_RT __nullable)result")));
 
 
-/// 大文件传输 App-->固件
+/// Large file transfer App-->firmware
 /// - Parameters:
-///   - path: 本地大文件下载文件路径
-///   - fileName: 目标文件路径
-///   如想指定文件夹路径，可以使用 Download/abc/def.txt
-///   否则可以直接添加 def.txt 由系统存放到默认的文件夹下
-///   - result: 回调结果
+///   - path: path of the local large file
+///   - fileName: target file path
+///   To specify a folder path, you can use Download/abc/def.txt
+///   Otherwise you can just add def.txt and the system stores it in the default folder
+///   - result: callback result
 -(void)cmdBigFileData:(NSString *)path WithFileName:(NSString *)fileName
                Result:(JL_BIGFILE_RT __nullable)result;
 
-/// 取消文件传输 App-->固件
+/// Cancel file transfer App-->firmware
 -(void)cmdStopBigFileData;
 
-/// 通知固件进行环境准备
+/// Notify the firmware to prepare the environment
 /// - Parameters:
 ///   - environment: 
-///   0:大文件传输
-///   1:删除文件
-///   2：格式化
-///   - result: 回调结果
+///   0: large file transfer
+///   1: delete file
+///   2: format
+///   - result: callback result
 -(void)cmdPreEnvironment:(JL_FileOperationEnvironmentType)environment Result:(JL_CMD_RESPOND __nullable)result;
 
 

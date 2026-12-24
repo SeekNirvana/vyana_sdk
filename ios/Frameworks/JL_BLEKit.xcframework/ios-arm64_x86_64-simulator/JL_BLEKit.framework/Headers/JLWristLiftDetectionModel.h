@@ -10,26 +10,26 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-/// 抬腕监测设置
+/// Wrist raise monitoring settings
 @interface JLWristLiftDetectionModel : JLwSettingModel
-///开关
+/// Switch
 @property(nonatomic,assign)WatchSwitchType status;
-/// 提醒模式
+/// Reminder mode
 @property(nonatomic,assign)WatchRemindType rType;
-/// 开始时间
+/// Start time
 @property(nonatomic,strong)WatchTimer *start;
 
-/// 结束时间
+/// End time
 @property(nonatomic,strong)WatchTimer *end;
 
 
 -(instancetype)initWithData:(NSData *)data;
 
-/// 构建一个抬腕提醒设置对象
-/// @param type 提醒类型
-/// @param status 开关类型
-/// @param begin 开始时间
-/// @param ed 结束时间
+/// Build a wrist raise reminder setting object
+/// @param type Reminder type
+/// @param status switch type
+/// @param begin start time
+/// @param ed end time
 - (instancetype)initWithModel:(WatchRemindType)type Status:(WatchSwitchType )status Begin:(WatchTimer *)begin End:(WatchTimer *)ed;
 
 @end

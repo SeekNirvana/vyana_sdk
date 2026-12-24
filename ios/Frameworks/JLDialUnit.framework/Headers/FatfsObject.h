@@ -2,7 +2,7 @@
 //  FatfsObject.h
 //  JLDialUnit
 //
-//  Created by 杰理科技 on 2021/7/20.
+//  Created by JieLi Technology on 2021/7/20.
 //
 
 #import <Foundation/Foundation.h>
@@ -15,74 +15,74 @@ NS_ASSUME_NONNULL_BEGIN
 @interface FatfsObject : NSObject
 
 #pragma mark ---> FATFS API
-/// 输入命令中心类，在JL_Entity内。
-/// @param manager 命令中心类
+/// Input the command center class, in JL_Entity.
+/// @param manager Command center class
 +(void)makeCmdManager:(JL_ManagerM*)manager;
 
-/// 返回 当前 JL_ManagerM
+/// Returns the current JL_ManagerM
 +(JL_ManagerM*)outputCmdManager;
 
-/// 设置外挂Flash的大小，FATFS的大小。
-/// @param flashSize Flash大小
-/// @param fatsSize FATFS的大小
+/// Set the size of the external Flash and the size of the FATFS.
+/// @param flashSize Flash size
+/// @param fatsSize Size of the FATFS
 +(BOOL)makeFlashSize:(uint32_t)flashSize
             FatsSize:(uint32_t)fatsSize;
 
-/// 获取Flash上的文件
-/// @param path 文件名数组，其中"JL"，“FONT”不能操作。
+/// Get the files on the Flash
+/// @param path Array of file names, in which "JL" and "FONT" cannot be operated on.
 +(NSArray*)makeListPath:(NSString*)path;
 
 typedef void(^FatfsCreateFile_BK)(float progress);
-/// 新增文件
-/// @param path “/文件名”
-/// @param data 文件数据内容
-/// @param result 进度
+/// Add a new file
+/// @param path "/file name"
+/// @param data File data content
+/// @param result Progress
 +(BOOL)makeCreateFile:(NSString*)path
               Content:(NSData* __nullable)data
                Result:(FatfsCreateFile_BK __nullable)result;
 
 typedef void(^FatfsReplaceFile_BK)(float progress);
-/// 替换文件
-/// @param path “/文件名”
-/// @param data 文件数据内容
+/// Replace a file
+/// @param path "/file name"
+/// @param data File data content
 +(BOOL)makeReplaceFile:(NSString*)path
                Content:(NSData* __nullable)data
                 Result:(FatfsReplaceFile_BK __nullable)result;
 
-/// 删除文件
-/// @param path “/文件名”
+/// Delete a file
+/// @param path "/file name"
 +(BOOL)makeRemoveFile:(NSString*)path;
 
 /*---------------------------------------------------------------------------------
- FatSize -- FAT文件系统认为自己的大小
- 因为小机的FAT项按4K对齐了大小，所以实际上会认为FAT系统占用的空间比FLASH实际大小还要大
- 用 f_getfree 获取的是 FAT文件系统认为自己剩余的空间的簇个数，其中有一部分是在Flash上实际不存在的
- 所以需要减掉这部分
- 计算方式如下：
+ FatSize -- the size the FAT file system considers itself to be
+ Because the device's FAT entries are size-aligned to 4K, the FAT system is considered to occupy more space than the actual FLASH size
+ f_getfree returns the number of clusters of free space that the FAT file system thinks it has, some of which do not actually exist on the Flash
+ So that part has to be subtracted
+ The calculation is as follows:
  FatUsed = FatSize - FreeSize
  FlashRemainSize = FlashSize - FatUsed
  ----------------------------------------------------------------------------------*/
-/// 获取FATFS系统剩余空间，“FreeSize”。
+/// Get the free space of the FATFS system, "FreeSize".
 +(uint32_t)makeGetFree;
 
-/// 查看watch本间版本
-/// @param path 文件路径
+/// View the watch's internal version
+/// @param path File path
 +(NSString*)makeVersionWatch:(NSString*)path;
 
-/// 获取文件前面512个字节
-/// @param path 文件路径
+/// Get the first 512 bytes of a file
+/// @param path File path
 +(NSData *)makeFileHead:(NSString*)path;
 
-/// 读文件
-/// @param path 文件路径
+/// Read a file
+/// @param path File path
 +(NSData*)makeFileContent:(NSString*)path;
 
-/// 解压资源文件
-/// @param path 文件路径
-/// @param aimDirection 存放的路径
+/// Decompress the resource file
+/// @param path File path
+/// @param aimDirection Destination path
 +(NSArray*)unzipFileAtPath:(NSString *)path toDestination:(NSString *)aimDirection;
 
-/// 重置外部flash
+/// Reset the external flash
 +(BOOL)makeResetFlash;
 
 @end

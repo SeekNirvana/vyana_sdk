@@ -10,29 +10,29 @@
 #import <JL_BLEKit/JLModel_SmallFile.h>
 
 typedef NS_ENUM(NSInteger, JL_BLEStatus) {
-    JL_BLEStatusFound,                      //发现设备，对应 kUI_JL_BLE_FOUND
-    JL_BLEStatusPaired,                     //已配对，  对应 kUI_JL_BLE_PAIRED
-    JL_BLEStatusDisconnected,               //断开连接，对应 kUI_JL_BLE_DISCONNECTED
-    JL_BLEStatusOn,                         //蓝牙开启，对应 kUI_JL_BLE_ON
-    JL_BLEStatusOff,                        //蓝牙关闭，对应 kUI_JL_BLE_OFF
-    JL_BLEStatusUnknown,                    //状态未知
+    JL_BLEStatusFound,                      // Device discovered, corresponds to kUI_JL_BLE_FOUND
+    JL_BLEStatusPaired,                     // Paired,  corresponds to kUI_JL_BLE_PAIRED
+    JL_BLEStatusDisconnected,               // Disconnected, corresponds to kUI_JL_BLE_DISCONNECTED
+    JL_BLEStatusOn,                         // Bluetooth on, corresponds to kUI_JL_BLE_ON
+    JL_BLEStatusOff,                        // Bluetooth off, corresponds to kUI_JL_BLE_OFF
+    JL_BLEStatusUnknown,                    // Unknown state
 };
 typedef NS_ENUM(NSInteger, JL_DeviceBTStatus) {
-    JL_DeviceBTStatusDisconnected   = 0,    //设备经典蓝牙已断开
-    JL_DeviceBTStatusConnected      = 1,    //设备经典蓝牙已连接
+    JL_DeviceBTStatusDisconnected   = 0,    // Device classic Bluetooth disconnected
+    JL_DeviceBTStatusConnected      = 1,    // Device classic Bluetooth connected
     JL_DeviceBTStatusUnknown,
 };
 typedef NS_ENUM(UInt8, JL_CMDStatus) {
-    JL_CMDStatusSuccess             = 0x00, //成功
-    JL_CMDStatusFail                = 0x01, //失败
-    JL_CMDStatusUnknownCmd          = 0x02, //未定义命令
-    JL_CMDStatusBusy                = 0x03, //忙碌
-    JL_CMDStatusNoResponse          = 0x04, //没有收到回复
-    JL_CMDStatusCrcErr              = 0x05, //CRC错误
-    JL_CMDStatusDataCrcErr          = 0x06, //数据CRC错误
-    JL_CMDStatusParamErr            = 0x07, //参数错误
-    JL_CMDStatusOverLimit           = 0x08, //数据溢出
-    JL_CMDStatusLrcError            = 0x09, //LRC获取出错
+    JL_CMDStatusSuccess             = 0x00, // Success
+    JL_CMDStatusFail                = 0x01, // Failure
+    JL_CMDStatusUnknownCmd          = 0x02, // Undefined command
+    JL_CMDStatusBusy                = 0x03, // Busy
+    JL_CMDStatusNoResponse          = 0x04, // No reply received
+    JL_CMDStatusCrcErr              = 0x05, // CRC error
+    JL_CMDStatusDataCrcErr          = 0x06, // Data CRC error
+    JL_CMDStatusParamErr            = 0x07, // Parameter error
+    JL_CMDStatusOverLimit           = 0x08, // Data overflow
+    JL_CMDStatusLrcError            = 0x09, // Error getting LRC
     JL_CMDStatusUnknown,
 };
 typedef void(^JL_CMD_RESPOND)(JL_CMDStatus status, uint8_t sn, NSData* __nullable data);
@@ -40,9 +40,9 @@ typedef void(^JL_CMD_RESPOND)(JL_CMDStatus status, uint8_t sn, NSData* __nullabl
 //---------------------------------------------------------//
 
 typedef NS_ENUM(UInt8,JLDevSpecialType) {
-    ///普通正常设备
+    /// Ordinary normal device
     JLDevSpecialType_Normal = 0x00,
-    ///回连设备
+    /// Reconnect device
     JLDevSpecialType_Reconnect = 0x01,
 };
 
@@ -74,10 +74,10 @@ typedef NS_ENUM(int64_t,JL_CLASS) {
 //---------------------------------------------------------//
 
 
-///命令发起者
+/// Command initiator
 typedef NS_ENUM(UInt8, JLCMDOriginator) {
-    ///SDK端发起
+    /// Initiated by the SDK
     JLCMDOriginatorApp = 0x00,
-    ///设备端发起
+    /// Initiated by the device
     JLCMDOriginatorDevice = 0x01
 };

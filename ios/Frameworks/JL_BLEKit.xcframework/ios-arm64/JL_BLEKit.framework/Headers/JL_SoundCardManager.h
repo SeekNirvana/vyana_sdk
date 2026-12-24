@@ -2,7 +2,7 @@
 //  JL_SoundCardManager.h
 //  JL_BLEKit
 //
-//  Created by 李放 on 2021/12/20.
+//  Created by Li Fang on 2021/12/20.
 //  Modify by EzioChan on 2023/09/25.
 //  Copyright © 2021 www.zh-jieli.com. All rights reserved.
 //
@@ -15,17 +15,17 @@ NS_ASSUME_NONNULL_BEGIN
 
 
 typedef NS_ENUM(uint8_t, JL_KalaoIndex) {
-    ///卡拉OK 混响
+    /// Karaoke reverb
     JL_KalaoIndexReverberation  = 0,
-    ///卡拉OK 延时
+    /// Karaoke delay
     JL_KalaoIndexDelayed        = 1,
-    ///卡拉OK 音量
+    /// Karaoke volume
     JL_KalaoIndexVolume         = 2,
 };
 
 @class JL_ManagerM;
 
-/// 声卡功能
+/// Sound card function
 @interface JLSoundCardIndexValue : NSObject
 
 @property (assign,nonatomic)uint8_t index;
@@ -36,60 +36,60 @@ typedef NS_ENUM(uint8_t, JL_KalaoIndex) {
 
 @protocol JLSoundCardMgrDelegate <NSObject>
 
-/// 声卡控制回调
+/// Sound card control callback
 /// - Parameters:
-///   - mask: 掩码
-///   - items: 掩码对应的值
+///   - mask: mask
+///   - items: values corresponding to the mask
 -(void)jlsoundCardMask:(uint64_t)mask values:(NSArray <JLSoundCardIndexValue *> *)items;
 
-/// 声卡控制回调
-/// - Parameter frequencyArray: 频率数组
+/// Sound card control callback
+/// - Parameter frequencyArray: frequency array
 -(void)jlsoundCardMicFrequency:(NSArray*)frequencyArray;
 
-/// 声卡控制回调
-/// - Parameter eqArray: EQ数组
+/// Sound card control callback
+/// - Parameter eqArray: EQ array
 -(void)jlsoundCardMicEQ:(NSArray*)eqArray;
 
 @end
 
 
-/// 卡拉OK（声卡控制相关）
+/// Karaoke (sound card control related)
 @interface JL_SoundCardManager : NSObject
 
-/// 卡拉OK 组件索引
+/// Karaoke component index
 @property (assign,nonatomic)long index;
 
-/// 卡拉OK 组件的值
+/// Karaoke component value
 @property (assign,nonatomic)long value;
 
-/// 卡拉OK 固件返回的掩码
+/// Karaoke mask returned by the firmware
 @property (assign,nonatomic)uint64_t mask;
 
-/// 声卡功能参数列表
+/// Sound card function parameter list
 @property (strong,nonatomic)NSArray <JLSoundCardIndexValue *>* iVitems;
 
-/// 卡拉OK 频率数组
+/// Karaoke frequency array
 @property (strong,nonatomic)NSArray *micFrequencyArray;
 
-/// 卡拉OK EQ数组
+/// Karaoke EQ array
 @property (strong,nonatomic)NSArray *micEQArray;
 
-/// 代理
+/// Delegate
 @property (weak,nonatomic)id<JLSoundCardMgrDelegate> delegate;
 
-/// 设置卡拉OK【index、value】
+/// Set karaoke [index, value]
 /// - Parameters:
-///  - manager: 设备对象
-///  - index: index 参数类型 JL_KalaoIndex 目前支持混响、延时、音量的设置。（具体可以看固件的json文件）
+///  - manager: device object
+///  - index: index parameter type JL_KalaoIndex, currently supports setting reverb, delay and volume. (See the firmware json file for details)
 ///  - value:  0-100
-///  - result: 设置结果
+///  - result: setting result
 -(void)cmdSetKalaok:(JL_ManagerM *)manager Index:(JL_KalaoIndex)index Value:(uint16_t)value result:(JL_CMD_RESPOND)result;
 
-/// 设置卡拉OK【MIC EQ增益】
+/// Set karaoke [MIC EQ gain]
 /// - Parameters:
-///  - manager: 设备对象
-///  - array:  @[@(0),@(0),@(0),@(0),@(0)]  单个取值范围 [-8.0 , +8.0]。
-///  - result: 设置结果
+///  - manager: device object
+///  - array:  @[@(0),@(0),@(0),@(0),@(0)]  each value ranges over [-8.0 , +8.0].
+///  - result: setting result
 -(void)cmdSetKaraoke:(JL_ManagerM *)manager micEQ:(NSArray*)array result:(JL_CMD_RESPOND)result;
 
 @end

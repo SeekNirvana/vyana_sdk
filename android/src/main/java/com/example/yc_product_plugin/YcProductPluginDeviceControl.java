@@ -20,7 +20,7 @@ import io.flutter.plugin.common.MethodChannel;
 public class YcProductPluginDeviceControl {
 
     /**
-     * 监听设备操作
+     * Listen for device actions
      *
      * @param handler
      * @param eventSink
@@ -41,7 +41,7 @@ public class YcProductPluginDeviceControl {
                     if (0 == i) {
                         int dataType = (int) hashMap.get("dataType");
                         switch (dataType) {
-                            case Constants.DATATYPE.DeviceTakePhoto://相机拍照控制
+                            case Constants.DATATYPE.DeviceTakePhoto:// Camera control
 
                                 int photoCode = (int) hashMap.get("data");
                                 HashMap photoMap = new HashMap();
@@ -56,7 +56,7 @@ public class YcProductPluginDeviceControl {
 
                                 break;
 
-                            case Constants.DATATYPE.DeviceFindMobile: // 找手机
+                            case Constants.DATATYPE.DeviceFindMobile: // Find the phone
                                 int findCode = (int) hashMap.get("data");
                                 HashMap findMap = new HashMap();
                                 findMap.put(YcProductPluginFlutterType.NativeEventType.deviceControlFindPhoneStateChange, findCode);
@@ -70,7 +70,7 @@ public class YcProductPluginDeviceControl {
 
                                 break;
 
-                            // 测量状态
+                            // Measurement state
                             case Constants.DATATYPE.DeviceMeasurementResult:
                                 byte[] data = (byte[]) hashMap.get("datas");
                                 int state = data[1];
@@ -94,7 +94,7 @@ public class YcProductPluginDeviceControl {
                                 });
                                 break;
 
-                            // 运动状态
+                            // Sport state
                             case Constants.DATATYPE.DeviceSportModeControl:
 
                                 byte[] datas = (byte[]) hashMap.get("datas");
@@ -179,7 +179,7 @@ public class YcProductPluginDeviceControl {
     }
 
     /**
-     * 控制拍照
+     * Control taking a photo
      *
      * @param arguments
      * @param result
@@ -201,7 +201,7 @@ public class YcProductPluginDeviceControl {
     }
 
     /**
-     * 运动控制
+     * Sport control
      *
      * @param arguments
      * @param result
@@ -235,7 +235,7 @@ public class YcProductPluginDeviceControl {
 
 
     /**
-     * 一键测量
+     * One-tap measurement
      *
      * @param arguments
      * @param result

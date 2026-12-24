@@ -2,7 +2,7 @@
 //  JLModel_Device.h
 //  JL_BLEKit
 //
-//  Created by 杰理科技 on 2021/10/15.
+//  Created by JieLi Technology on 2021/10/15.
 //  Modify by EzioChan on 2023/03/16
 //  Copyright © 2021 www.zh-jieli.com. All rights reserved.
 //
@@ -24,13 +24,13 @@
 NS_ASSUME_NONNULL_BEGIN
 
 typedef NS_ENUM(UInt8, JL_DevicePlatform) {
-    JL_DevicePlatformTuring         = 0,    //适用于【图灵】
-    JL_DevicePlatformDeepbrain      = 1,    //适用于【Deepbrain】
+    JL_DevicePlatformTuring         = 0,    // Applies to [Turing]
+    JL_DevicePlatformDeepbrain      = 1,    // Applies to [Deepbrain]
     JL_DevicePlatformUnknown,
 };
 typedef NS_ENUM(UInt8, JL_SDKType) {
     JL_SDKTypeAI                    = 0x0,    //AI SDK  AC692x
-    JL_SDKTypeST                    = 0x1,    //标准 SDK AC692x
+    JL_SDKTypeST                    = 0x1,    // Standard SDK AC692x
     JL_SDKType693xTWS               = 0x2,    //TWS
     JL_SDKType695xSDK               = 0x3,    //
     JL_SDKType697xTWS               = 0x4,    //TWS
@@ -41,146 +41,146 @@ typedef NS_ENUM(UInt8, JL_SDKType) {
     JL_SDKType701xWATCH             = 0x9,    //BR28 Watch
     JL_SDKTypeManifestEarphone      = 0x0A,   //ManifestEarphone
     JL_SDKTypeManifestSoundbox      = 0x0B,   //ManifestSoundbox
-    JL_SDKTypeChargingCase          = 0x0C,   //ChargingCase 彩屏充电仓
+    JL_SDKTypeChargingCase          = 0x0C,   // ChargingCase color screen charging case
     JL_SDKType707nWATCH             = 0x0D,   //707N Watch
     JL_SDKTypeUnknown,
 };
 typedef NS_ENUM(UInt8, JL_FunctionCode) {
     JL_FunctionCodeBT               = 0,    //BT
-    JL_FunctionCodeMUSIC            = 1,    //音乐
-    JL_FunctionCodeRTC              = 2,    //闹钟
+    JL_FunctionCodeMUSIC            = 1,    // Music
+    JL_FunctionCodeRTC              = 2,    // Alarm
     JL_FunctionCodeLINEIN           = 3,    //LineIn
     JL_FunctionCodeFM               = 4,    //FM
     JL_FunctionCodeLIGHT            = 5,    //LIGHT
-    JL_FunctionCodeFMTX             = 6,    //发射频点
+    JL_FunctionCodeFMTX             = 6,    // Transmit frequency point
     JL_FunctionCodeEQ               = 7,    //EQ
     JL_FunctionCodeSPDIF            = 8,    //SPDIF
     JL_FunctionCodePCServer         = 9,    //PCServer
-    JL_FunctionCodeCOMMON           = 0xff, //通用
+    JL_FunctionCodeCOMMON           = 0xff, // General
 };
 
 typedef NS_ENUM(UInt8, JL_FCmdMusic) {
-    JL_FCmdMusicPP                  = 0x01, //PP按钮
-    JL_FCmdMusicPREV                = 0x02, //上一曲
-    JL_FCmdMusicNEXT                = 0x03, //下一曲
-    JL_FCmdMusicMODE                = 0x04, //切换播放模式
+    JL_FCmdMusicPP                  = 0x01, // PP button
+    JL_FCmdMusicPREV                = 0x02, // Previous track
+    JL_FCmdMusicNEXT                = 0x03, // Next track
+    JL_FCmdMusicMODE                = 0x04, // Switch playback mode
     JL_FCmdMusicEQ                  = 0x05, //EQ
-    JL_FCmdMusicFastBack            = 0x06, //快退
-    JL_FCmdMusicFastPlay            = 0x07, //快进
+    JL_FCmdMusicFastBack            = 0x06, // Rewind
+    JL_FCmdMusicFastPlay            = 0x07, // Fast forward
 };
 
 typedef NS_ENUM(UInt8, JL_OtaBleAllowConnect) {
-    JL_OtaBleAllowConnectYES        = 0,    //OTA 允许BLE连接
-    JL_OtaBleAllowConnectNO         = 1,    //OTA 禁止BLE连接
-    JL_OtaBleAllowConnectUnknow     = 2,    //未定义
+    JL_OtaBleAllowConnectYES        = 0,    // OTA allows BLE connection
+    JL_OtaBleAllowConnectNO         = 1,    // OTA forbids BLE connection
+    JL_OtaBleAllowConnectUnknow     = 2,    // Undefined
 };
-typedef NS_ENUM(UInt8, JL_BLEOnly) {        //是否仅仅支持BLE
-    JL_BLEOnlyNO                    = 0,    //否
-    JL_BLEOnlyYES                   = 1,    //是
+typedef NS_ENUM(UInt8, JL_BLEOnly) {        // Whether only BLE is supported
+    JL_BLEOnlyNO                    = 0,    // No
+    JL_BLEOnlyYES                   = 1,    // Yes
 };
-typedef NS_ENUM(UInt8, JL_FasheEnable) {    //是否发射模式
-    JL_FasheEnableNO                = 0,    //否
-    JL_FasheEnableYES               = 1,    //是
+typedef NS_ENUM(UInt8, JL_FasheEnable) {    // Whether there is a transmit mode
+    JL_FasheEnableNO                = 0,    // No
+    JL_FasheEnableYES               = 1,    // Yes
 };
-typedef NS_ENUM(UInt8, JL_FasheType) {      //当前是否为发射模式
-    JL_FasheTypeNO                  = 0,    //否
-    JL_FasheTypeYES                 = 1,    //是
+typedef NS_ENUM(UInt8, JL_FasheType) {      // Whether it is currently in transmit mode
+    JL_FasheTypeNO                  = 0,    // No
+    JL_FasheTypeYES                 = 1,    // Yes
 };
-typedef NS_ENUM(UInt8, JL_MD5Type) {        //是否支持MD5校验
-    JL_MD5TypeNO                    = 0,    //否
-    JL_MD5TypeYES                   = 1,    //是
+typedef NS_ENUM(UInt8, JL_MD5Type) {        // Whether MD5 check is supported
+    JL_MD5TypeNO                    = 0,    // No
+    JL_MD5TypeYES                   = 1,    // Yes
 };
-typedef NS_ENUM(UInt8, JL_GameType) {       //是否为游戏模式
-    JL_GameTypeNO                   = 0,    //否
-    JL_GameTypeYES                  = 1,    //是
+typedef NS_ENUM(UInt8, JL_GameType) {       // Whether it is in game mode
+    JL_GameTypeNO                   = 0,    // No
+    JL_GameTypeYES                  = 1,    // Yes
 };
-typedef NS_ENUM(UInt8, JL_SearchType) {     //是否支持查找设备
-    JL_SearchTypeNO                 = 0,    //否
-    JL_SearchTypeYES                = 1,    //是
+typedef NS_ENUM(UInt8, JL_SearchType) {     // Whether find device is supported
+    JL_SearchTypeNO                 = 0,    // No
+    JL_SearchTypeYES                = 1,    // Yes
 };
-typedef NS_ENUM(UInt8, JL_KaraokeType) {    //是否支持卡拉OK
-    JL_KaraokeTypeNO                = 0,    //否
-    JL_KaraokeTypeYES               = 1,    //是
+typedef NS_ENUM(UInt8, JL_KaraokeType) {    // Whether karaoke is supported
+    JL_KaraokeTypeNO                = 0,    // No
+    JL_KaraokeTypeYES               = 1,    // Yes
 };
-typedef NS_ENUM(UInt8,JL_KaraokeEQType){    //是否禁止app调节设备音效
-    JL_KaraokeEQTypeNO              = 0,    //不禁止
-    JL_KaraokeEQTypeYES             = 1,    //禁止
+typedef NS_ENUM(UInt8,JL_KaraokeEQType){    // Whether the app is forbidden to adjust the device sound effects
+    JL_KaraokeEQTypeNO              = 0,    // Not forbidden
+    JL_KaraokeEQTypeYES             = 1,    // Forbidden
 };
-typedef NS_ENUM(UInt8,JL_FlashType){        //是否支持外挂Flash
-    JL_FlashTypeNO                  = 0,    //不支持
-    JL_FlashTypeYES                 = 1,    //支持
+typedef NS_ENUM(UInt8,JL_FlashType){        // Whether external Flash is supported
+    JL_FlashTypeNO                  = 0,    // Not supported
+    JL_FlashTypeYES                 = 1,    // Supported
 };
-typedef NS_ENUM(UInt8,JL_AncType){          //是否支持ANC
-    JL_AncTypeNO                    = 0,    //不支持
-    JL_AncTypeYES                   = 1,    //支持
+typedef NS_ENUM(UInt8,JL_AncType){          // Whether ANC is supported
+    JL_AncTypeNO                    = 0,    // Not supported
+    JL_AncTypeYES                   = 1,    // Supported
 };
-typedef NS_ENUM(UInt8, JL_AudioFileType) {  //是否支持音频文件传输
-    JL_AudioFileTypeNO              = 0,    //否
-    JL_AudioFileTypeYES             = 1,    //是
+typedef NS_ENUM(UInt8, JL_AudioFileType) {  // Whether audio file transfer is supported
+    JL_AudioFileTypeNO              = 0,    // No
+    JL_AudioFileTypeYES             = 1,    // Yes
 };
-typedef NS_ENUM(UInt8, JL_FileSubcontractTransferCrc16Type){//文件分包传输是否支持crc16方式
-    JL_FileSubcontractTransferCrc16TypeNO      = 0,    //不支持
-    JL_FileSubcontractTransferCrc16TypeYES     = 1,    //支持
+typedef NS_ENUM(UInt8, JL_FileSubcontractTransferCrc16Type){// Whether packetized file transfer supports the crc16 method
+    JL_FileSubcontractTransferCrc16TypeNO      = 0,    // Not supported
+    JL_FileSubcontractTransferCrc16TypeYES     = 1,    // Supported
 };
-typedef NS_ENUM(UInt8, JL_ReadFileInNewWayType){       //是否以新的方式读取固件文件
-    JL_ReadFileInNewWayTypeNO                  = 0,    //不支持
-    JL_ReadFileInNewWayTypeYES                 = 1,    //支持
+typedef NS_ENUM(UInt8, JL_ReadFileInNewWayType){       // Whether to read the firmware file in the new way
+    JL_ReadFileInNewWayTypeNO                  = 0,    // Not supported
+    JL_ReadFileInNewWayTypeYES                 = 1,    // Supported
 };
 
-typedef NS_ENUM(UInt8, JL_SmallFileWayType){           //是否支持小文件传输
-    JL_SmallFileWayTypeNO                      = 0,    //不支持
-    JL_SmallFileWayTypeYES                     = 1,    //支持
+typedef NS_ENUM(UInt8, JL_SmallFileWayType){           // Whether small file transfer is supported
+    JL_SmallFileWayTypeNO                      = 0,    // Not supported
+    JL_SmallFileWayTypeYES                     = 1,    // Supported
 };
 
 typedef NS_ENUM(UInt8,JL_CALLType) {
-    JL_CALLType_OFF                 = 0,    //空闲
-    JL_CALLType_ON                  = 1,    //通话中
+    JL_CALLType_OFF                 = 0,    // Idle
+    JL_CALLType_ON                  = 1,    // In a call
 };
 
 typedef NS_ENUM(UInt8, JL_LightState) {
-    JL_LightStateClose          = 0x00, //关闭
-    JL_LightStateOpen           = 0x01, //开启
-    JL_LightStateSetting        = 0x02, //设置模式
+    JL_LightStateClose          = 0x00, // Off
+    JL_LightStateOpen           = 0x01, // On
+    JL_LightStateSetting        = 0x02, // Setting mode
 };
 typedef NS_ENUM(UInt8, JL_LightMode) {
-    JL_LightModeNormal          = 0x00, //彩色模式
-    JL_LightModeFlash           = 0x01, //闪烁模式
-    JL_LightModeScene           = 0x02, //情景模式
+    JL_LightModeNormal          = 0x00, // Color mode
+    JL_LightModeFlash           = 0x01, // Blink mode
+    JL_LightModeScene           = 0x02, // Scene mode
 };
 typedef NS_ENUM(UInt8, JL_LightFlashModeIndex) {
-    JL_LightModeIndexColorfulFlash          = 0x00, //七彩闪烁
-    JL_LightModeIndexRedFlash               = 0x01, //红色闪烁
-    JL_LightModeIndexOrangeFlash            = 0x02, //橙色闪烁
-    JL_LightModeIndexYeallowFlash           = 0x03, //黄色闪烁
-    JL_LightModeIndexGreenFlash             = 0x04, //绿色闪烁
-    JL_LightModeIndexCyanFlash              = 0x05, //青色闪烁
-    JL_LightModeIndexBlueFlash              = 0x06, //蓝色闪烁
-    JL_LightModeIndexPurpleFlash            = 0x07, //紫色闪烁
+    JL_LightModeIndexColorfulFlash          = 0x00, // Seven-color blink
+    JL_LightModeIndexRedFlash               = 0x01, // Red blink
+    JL_LightModeIndexOrangeFlash            = 0x02, // Orange blink
+    JL_LightModeIndexYeallowFlash           = 0x03, // Yellow blink
+    JL_LightModeIndexGreenFlash             = 0x04, // Green blink
+    JL_LightModeIndexCyanFlash              = 0x05, // Cyan blink
+    JL_LightModeIndexBlueFlash              = 0x06, // Blue blink
+    JL_LightModeIndexPurpleFlash            = 0x07, // Purple blink
 };
 
 typedef NS_ENUM(UInt8, JL_LightFlashModeFrequency) {
-    JL_LightFlashModeFrequencyFast          = 0x00, //快闪
-    JL_LightFlashModeFrequencySlow          = 0x01, //慢闪
-    JL_LightFlashModeFrequencyNormal        = 0x02, //缓闪
-    JL_LightFlashModeFrequencyMusic         = 0x03, //音乐闪烁
+    JL_LightFlashModeFrequencyFast          = 0x00, // Fast blink
+    JL_LightFlashModeFrequencySlow          = 0x01, // Slow blink
+    JL_LightFlashModeFrequencyNormal        = 0x02, // Gentle blink
+    JL_LightFlashModeFrequencyMusic         = 0x03, // Music blink
 };
 
 typedef NS_ENUM(UInt8, JL_LightSceneMode) {
-    JL_LightSceneModeRainbow                = 0x00, //彩虹
-    JL_LightSceneModeHeartbeat              = 0x01, //心跳
-    JL_LightSceneModeCandlelight            = 0x02, //烛火
-    JL_LightSceneModeNightLight             = 0x03, //夜灯
-    JL_LightSceneModeStage                  = 0x04, //舞台
-    JL_LightSceneModeDiffuseColourBreathing = 0x05, //漫彩呼吸
-    JL_LightSceneModeDiffuseRedBreathing    = 0x06, //漫红呼吸
-    JL_LightSceneModeDiffuseGreenBreathing  = 0x07, //漫绿呼吸
-    JL_LightSceneModeDiffuseBlueBreathing   = 0x08, //漫蓝呼吸
-    JL_LightSceneModeGreenMood              = 0x09, //绿色心情
-    JL_LightSceneModeSettingSunView         = 0x10, //夕阳美景
-    JL_LightSceneModeMusicRhythm            = 0x11, //音乐律动
+    JL_LightSceneModeRainbow                = 0x00, // Rainbow
+    JL_LightSceneModeHeartbeat              = 0x01, // Heartbeat
+    JL_LightSceneModeCandlelight            = 0x02, // Candlelight
+    JL_LightSceneModeNightLight             = 0x03, // Night light
+    JL_LightSceneModeStage                  = 0x04, // Stage
+    JL_LightSceneModeDiffuseColourBreathing = 0x05, // Multicolor breathing
+    JL_LightSceneModeDiffuseRedBreathing    = 0x06, // Red breathing
+    JL_LightSceneModeDiffuseGreenBreathing  = 0x07, // Green breathing
+    JL_LightSceneModeDiffuseBlueBreathing   = 0x08, // Blue breathing
+    JL_LightSceneModeGreenMood              = 0x09, // Green mood
+    JL_LightSceneModeSettingSunView         = 0x10, // Sunset scenery
+    JL_LightSceneModeMusicRhythm            = 0x11, // Music rhythm
 };
 
-typedef NS_ENUM(UInt8, JL_FileHandleType) {     //文件句柄
+typedef NS_ENUM(UInt8, JL_FileHandleType) {     // File handle
     JL_FileHandleTypeSD_0                 = 0,    //SD_0
     JL_FileHandleTypeSD_1                 = 1,    //SD_1
     JL_FileHandleTypeFLASH                = 2,    //FLASH
@@ -192,42 +192,42 @@ typedef NS_ENUM(UInt8, JL_FileHandleType) {     //文件句柄
 };
 
 typedef NS_ENUM(UInt8, JL_MusicMode) {
-    JL_MusicModeLoopAll             = 0x01, //全部循环
-    JL_MusicModeLoopDevice          = 0x02, //单设备循环
-    JL_MusicModeLoopOne             = 0x03, //单曲循环
-    JL_MusicModeRandomDevice        = 0x04, //单设备随机
-    JL_MusicModeLoopFolder          = 0x05, //文件夹循环
+    JL_MusicModeLoopAll             = 0x01, // Repeat all
+    JL_MusicModeLoopDevice          = 0x02, // Repeat single device
+    JL_MusicModeLoopOne             = 0x03, // Repeat single track
+    JL_MusicModeRandomDevice        = 0x04, // Shuffle single device
+    JL_MusicModeLoopFolder          = 0x05, // Repeat folder
 };
 
 typedef NS_ENUM(UInt8, JL_MusicStatus) {
-    JL_MusicStatusPlay              = 0x01, //播放
-    JL_MusicStatusPause             = 0x00, //暂停
+    JL_MusicStatusPlay              = 0x01, // Play
+    JL_MusicStatusPause             = 0x00, // Pause
 };
 
-typedef NS_ENUM(UInt8, JL_EQType) {         //EQ段数类型
-    JL_EQType10                     = 0,    //固定10段式
-    JL_EQTypeMutable                = 1,    //动态EQ段
+typedef NS_ENUM(UInt8, JL_EQType) {         // EQ band count type
+    JL_EQType10                     = 0,    // Fixed 10-band
+    JL_EQTypeMutable                = 1,    // Dynamic EQ bands
 };
 
 //---------------------------------------------------------//
 #pragma mark - RTC
-typedef NS_ENUM(UInt8, JL_RTCAlarmType) {   //是否支持闹铃设置
-    JL_RTCAlarmTypeNO               = 0,    //不支持
-    JL_RTCAlarmTypeYES              = 1,    //支持
+typedef NS_ENUM(UInt8, JL_RTCAlarmType) {   // Whether alarm ring settings are supported
+    JL_RTCAlarmTypeNO               = 0,    // Not supported
+    JL_RTCAlarmTypeYES              = 1,    // Supported
 };
 //---------------------------------------------------------//
 #pragma mark - LINEIN
 typedef NS_ENUM(UInt8, JL_LineInStatus) {
-    JL_LineInStatusPause            = 0x00, //暂停
-    JL_LineInStatusPlay             = 0x01, //播放
+    JL_LineInStatusPause            = 0x00, // Pause
+    JL_LineInStatusPlay             = 0x01, // Play
     JL_LineInStatusUnknown,
 };
 //---------------------------------------------------------//
 #pragma mark - FM
 typedef NS_ENUM(UInt8, JL_FMStatus) {
-    JL_FMStatusPause                = 0x01, //播放
-    JL_FMStatusPlay                 = 0x02, //暂停
-    JL_FMStatusSearching            = 0x03, //搜索中
+    JL_FMStatusPause                = 0x01, // Play
+    JL_FMStatusPlay                 = 0x02, // Pause
+    JL_FMStatusSearching            = 0x03, // Searching
     JL_FMStatusUnknown,
 };
 typedef NS_ENUM(UInt8, JL_FMMode) {
@@ -237,199 +237,199 @@ typedef NS_ENUM(UInt8, JL_FMMode) {
 };
 
 typedef NS_ENUM(UInt8,JL_ReverberationType) {
-    JL_ReverberationTypeNormal      = 0,     //混响
-    JL_ReverberationTypeDynamic     = 1,     //限幅器
+    JL_ReverberationTypeNormal      = 0,     // Reverb
+    JL_ReverberationTypeDynamic     = 1,     // Limiter
 };
 
 
 @interface JLModel_Device : NSObject<NSCopying>
 
-///设备UUID
+/// Device UUID
 @property (copy,  nonatomic) NSString           *mBLE_UUID;
 
-///协议版本
+/// Protocol version
 @property (copy,  nonatomic) NSString           *versionProtocol;
 
-///固件版本
+/// Firmware version
 @property (copy,  nonatomic) NSString           *versionFirmware;
 
-/// 单包固件最大发送值，APP单次能收到最大的值
+/// Maximum send size of a single firmware packet, the maximum the APP can receive at once
 @property (assign,nonatomic) NSInteger          getMtu;
 
-/// 单包固件最大接收值（MaxMtu）APP单次可发送最大值
+/// Maximum receive size of a single firmware packet (MaxMtu), the maximum the APP can send at once
 @property (assign,nonatomic) NSInteger          sendMtu;
 
-///SDK类型
+/// SDK type
 @property (assign,nonatomic) JL_SDKType         sdkType;
 
-///电量0~9
+/// Battery level 0~9
 @property (assign,nonatomic) NSUInteger         battery;
 
-/// 是否支持音量同步
+/// Whether volume sync is supported
 @property (assign,nonatomic) BOOL               isSyncVoice;
 
-/// 最低允许升级资源/OTA电量
+/// Minimum battery level allowed for resource upgrade / OTA
 @property (assign,nonatomic) NSInteger          lowBattery;
 
-///当前音量
+/// Current volume
 @property (assign,nonatomic) NSUInteger         currentVol;
 
-///最大音量
+/// Maximum volume
 @property (assign,nonatomic) NSUInteger         maxVol;
 
-///经典蓝牙地址
+/// Classic Bluetooth address
 @property (copy,  nonatomic) NSString           *btAddr;
 
-///平台序列号
+/// Platform serial number
 @property (copy,  nonatomic) NSString           *license;
 
-///平台类型（图灵，Deepbrain）
+/// Platform type (Turing, Deepbrain)
 @property (assign,nonatomic) JL_DevicePlatform  platform;
 
-///经典蓝牙状态
+/// Classic Bluetooth status
 @property (assign,nonatomic) JL_DeviceBTStatus  btStatus;
 
 ///BIT(0):BT BIT(1):MUSIC BIT(2):RTC
-@property (assign,nonatomic) uint32_t           function __deprecated_msg("已过时，可使用deviceFuncs");
+@property (assign,nonatomic) uint32_t           function __deprecated_msg("Deprecated, use deviceFuncs instead");
 
-///当前处于的模式
+/// Current mode
 @property (assign,nonatomic) JL_FunctionCode    currentFunc;
 
-///USb,SD,LineIn,网络电台是否在线
+/// Whether USB, SD, LineIn and internet radio are online
 @property (assign,nonatomic) uint8_t            funcOnlineStatus;
 
-/// 设备功能模式支持
+/// Device function mode support
 @property (strong,nonatomic) JLModelDevFunc     *deviceFuncs;
 
-///uboot版本
+/// uboot version
 @property (copy,  nonatomic) NSString           *versionUBoot;
 
-///设备单、双备份
-@property (assign,nonatomic) JL_Partition       partitionType __deprecated_msg("已过时，可使用JL_OTAManager");
+/// Device single or dual backup
+@property (assign,nonatomic) JL_Partition       partitionType __deprecated_msg("Deprecated, use JL_OTAManager instead");
 
 
-/// 是否支持复用空间进行 OTA
-@property (assign,nonatomic) BOOL               isSupportReuseSpaceOTA __deprecated_msg("已过时，可使用JL_OTAManager");
+/// Whether OTA using multiplexed space is supported
+@property (assign,nonatomic) BOOL               isSupportReuseSpaceOTA __deprecated_msg("Deprecated, use JL_OTAManager instead");
 
 
-///OTA状态
-@property (assign,nonatomic) JL_OtaStatus       otaStatus __deprecated_msg("已过时，可使用JL_OTAManager");
+/// OTA status
+@property (assign,nonatomic) JL_OtaStatus       otaStatus __deprecated_msg("Deprecated, use JL_OTAManager instead");
 
-///耳机单备份 是否需要强制升级
-@property (assign,nonatomic) JL_OtaHeadset      otaHeadset __deprecated_msg("已过时，可使用JL_OTAManager");
+/// Earphone single backup: whether a forced upgrade is needed
+@property (assign,nonatomic) JL_OtaHeadset      otaHeadset __deprecated_msg("Deprecated, use JL_OTAManager instead");
 
-///手表资源 是否需要强制升级
-@property (assign,nonatomic) JL_OtaWatch        otaWatch __deprecated_msg("已过时，可使用JL_OTAManager");
+/// Watch resources: whether a forced upgrade is needed
+@property (assign,nonatomic) JL_OtaWatch        otaWatch __deprecated_msg("Deprecated, use JL_OTAManager instead");
 
-///资源是否需要强制升级
-@property (assign,nonatomic) JLOtaSourcesExtendMode   otaSourceMode __deprecated_msg("已过时，可使用JL_OTAManager");
+/// Whether resources need a forced upgrade
+@property (assign,nonatomic) JLOtaSourcesExtendMode   otaSourceMode __deprecated_msg("Deprecated, use JL_OTAManager instead");
 
 
-///厂商ID
+/// Vendor ID
 @property (copy,  nonatomic) NSString           *pidvid;
 
-///授权Key
+/// Authorization Key
 @property (copy,  nonatomic) NSString           *authKey;
 
-///授权Code
+/// Authorization Code
 @property (copy,  nonatomic) NSString           *proCode;
 
-///是否下载BootLoader
+/// Whether to download the BootLoader
 @property (assign,nonatomic) JL_BootLoader      bootLoaderType;
 
-///OTA是否允许BLE连接
+/// Whether OTA allows BLE connection
 @property (assign,nonatomic) JL_OtaBleAllowConnect otaBleAllowConnect;
 
-///是否仅仅支持BLE
+/// Whether only BLE is supported
 @property (assign,nonatomic) JL_BLEOnly         bleOnly;
 
-///ble蓝牙地址
+/// ble Bluetooth address
 @property (copy,  nonatomic) NSString           *bleAddr;
 
-///是否支持发射模式
+/// Whether transmit mode is supported
 @property (assign,nonatomic) JL_FasheEnable     fasheEnable;
 
-///当前是否为发射模式
+/// Whether it is currently in transmit mode
 @property (assign,nonatomic) JL_FasheType       fasheType;
 
-///是否支持MD5固件校验
+/// Whether MD5 firmware check is supported
 @property (assign,nonatomic) JL_MD5Type         md5Type;
 
-///是否为游戏模式
+/// Whether it is in game mode
 @property (assign,nonatomic) JL_GameType        gameType;
 
-///是否支持游戏模式
+/// Whether game mode is supported
 @property (assign,nonatomic) BOOL               isSupportGameModel;
 
-///是否支持查找设备
+/// Whether find device is supported
 @property (assign,nonatomic) JL_SearchType      searchType;
 
-///是否支持卡拉OK
+/// Whether karaoke is supported
 @property (assign,nonatomic) JL_KaraokeType     karaokeType;
 
-///是否禁止app调节设备音效
+/// Whether the app is forbidden to adjust the device sound effects
 @property (assign,nonatomic) JL_KaraokeEQType   karaokeEQType;
 
-///是否外挂flash
+/// Whether there is external flash
 @property (assign,nonatomic) JL_FlashType       flashType;
 
-///是否支持ANC
+/// Whether ANC is supported
 @property (assign,nonatomic) JL_AncType         ancType;
 
-///是否支持音频文件传输功能
+/// Whether audio file transfer is supported
 @property (assign,nonatomic) JL_AudioFileType   audioFileType;
 
-/// 是否支持日志获取
+/// Whether log retrieval is supported
 @property (assign,nonatomic) BOOL               isSupportLog;
 
-/// 是否支持辅听设置
+/// Whether hearing assist settings are supported
 @property (assign,nonatomic) BOOL               isSupportDhaFitting;
 
-///验配信息交互：版本、通道数、通道频率
+/// Fitting information exchange: version, channel count, channel frequencies
 ///Fitting information interaction: version, channel number, channel frequency
 @property (strong,nonatomic) DhaFittingInfo     *dhaFitInfo;
 
-/// 验配中断/开启的对象，仅限于监听
+/// Target of fitting interrupt/start, limited to monitoring only
 /// Fitting interrupted/opened object, only for listening
 @property (strong,nonatomic) DhaFittingSwitch   *dhaFitSwitch;
 
-/// 通道增益值数组,先左耳后右耳，个数和验配信息中返回的一致
+/// Channel gain value array, left ear first then right ear, count matches that returned in the fitting information
 /// Array of channel gain values, first left ear then right ear, the number is the same as the one returned in the fitting information
 @property (strong,nonatomic) NSArray<NSNumber *> *dhaFittingList;
 
-/// 是否支持获取设备配置信息
+/// Whether getting the device configuration information is supported
 @property (assign,nonatomic) BOOL               isSupportDevConfigInfo;
 
-/// 是否支持自适应ANC
+/// Whether adaptive ANC is supported
 @property (assign,nonatomic) BOOL               isSupportAutoANC;
 
-///低音
+/// Bass
 @property (assign,nonatomic) int                pitchLow;
 
-///高音
+/// Treble
 @property (assign,nonatomic) int                pitchHigh;
 
-///外挂flash信息
+/// External flash information
 @property (copy,  nonatomic) JLModel_Flash      *flashInfo;
 
-/// 设备信息中指明，外部SD卡/U盘引脚是否被复用
+/// Stated in the device information: whether the external SD card / USB drive pins are multiplexed
 /// Specify in the device information, whether the external SD card/U disk pins are multiplexed
 @property (assign,nonatomic) BOOL               devPinMultiplex;
 
 
 /*--- File INFO ---*/
-///当前文件传输句柄
+/// Current file transfer handle
 @property (assign,nonatomic) JL_FileHandleType        currentFileHandleType;
-///文件分包传输是否支持crc16方式
+/// Whether packetized file transfer supports the crc16 method
 @property (assign,nonatomic) JL_FileSubcontractTransferCrc16Type fileSubcontractTransferCrc16Type;
-///是否以新的方式读取固件文件
+/// Whether to read the firmware file in the new way
 @property (assign,nonatomic) JL_ReadFileInNewWayType readFileInNewWayType;
-///是否小文件方式传输
+/// Whether to transfer as a small file
 @property (assign,nonatomic) JL_SmallFileWayType smallFileWayType;
 
-/*--- 公用INFO ---*/
-//MARK: - 存储信息
-///卡的数组
+/*--- Common INFO ---*/
+// MARK: - Storage information
+/// Array of cards
 @property (copy,  nonatomic) NSArray            *cardArray __attribute__((deprecated ( "Use the instance property cardArray of the JLModelCardInfo class instead, this property is about to become invalid")));
 ///USB   handle
 @property (copy,  nonatomic) NSString           *handleUSB __attribute__((deprecated ( "Use the instance property usbHandle of the JLModelCardInfo class instead, this property is about to become invalid")));
@@ -459,86 +459,86 @@ typedef NS_ENUM(UInt8,JL_ReverberationType) {
 ///Flash3 handle Data
 @property (copy,  nonatomic) NSData             *handleFlash3Data __attribute__((deprecated ( "Use the instance property flash3Handle of the JLModelCardInfo class instead, this property is about to become invalid")));
 
-/// 设备存储信息（卡信息）
+/// Device storage information (card information)
 @property (strong, nonatomic)JLModelCardInfo    *cardInfo;
 
-/// 错误原因
+/// Error reason
 @property (copy,  nonatomic) NSString           *errReason;
 
-/// 发射频点
+/// Transmit frequency point
 @property (assign,nonatomic) uint16_t           fmtxPoint;
-/// 0x00:普通模式 0x01:发射模式
+/// 0x00: normal mode 0x01: transmit mode
 @property (assign,nonatomic) uint8_t            mTWS_Mode;
-/// 0x00:未连接   0x01:已连接
+/// 0x00: not connected   0x01: connected
 @property (assign,nonatomic) uint8_t            mTWS_Status;
-/// 发射模式中，连接的外设地址
+/// Address of the connected peripheral in transmit mode
 @property (copy  ,nonatomic) NSString           *mTWS_Addr;
-/// 当前ANC的模式
+/// Current ANC mode
 @property (copy  ,nonatomic) JLModel_ANC        *mAncModeCurrent;
-/// ANC模式数组
+/// ANC mode array
 @property (copy  ,nonatomic) NSMutableArray     *mAncModeArray;
-///通话状态
+/// Call status
 @property (assign,nonatomic) JL_CALLType        mCallType;
 
-/// 混响所支持的类型
+/// Supported reverb types
 @property (strong,nonatomic) NSArray            *reverberationTypes;
-/// 混响的开关
+/// Reverb switch
 @property (assign,nonatomic) int                reverberationSwitchState;
-/// 深度值
+/// Depth value
 @property (assign,nonatomic) int                depthValue;
-/// 混响度值
+/// Reverb amount value
 @property (assign,nonatomic) int                intensityValue;
-/// 混响幅值
+/// Reverb amplitude value
 @property (assign,nonatomic) int                dynamicLimiterValue;
 
-//MARK: - 卡拉OK
-///卡拉OK 固件返回的掩码
+// MARK: - Karaoke
+/// Karaoke mask returned by the firmware
 @property (assign,nonatomic)uint64_t kalaokMask __attribute__((deprecated ( "Use the instance property rtcVersion of the JL_SoundCardManager class instead, this property is about to become invalid")));
 
-///卡拉OK 频率数组
+/// Karaoke frequency array
 @property (strong,nonatomic)NSArray *mKaraokeMicFrequencyArray __attribute__((deprecated ( "Use the instance property rtcVersion of the JL_SoundCardManager class instead, this property is about to become invalid")));
 
-///卡拉OK EQ数组
+/// Karaoke EQ array
 @property (strong,nonatomic)NSArray *mKaraokeMicEQArray __attribute__((deprecated ( "Use the instance property rtcVersion of the JL_SoundCardManager class instead, this property is about to become invalid")));
 
-//MARK: - EQ 属性列表
-/// EQ模式
+// MARK: - EQ property list
+/// EQ mode
 @property (assign,nonatomic) JL_EQMode          eqMode __attribute__((deprecated ( "Use the instance property rtcVersion of the JL_SystemEQ class instead, this property is about to become invalid")));;
-/// EQ参数值（只适用于EQ Mode == CUSTOM情况）
+/// EQ parameter values (only applies when EQ Mode == CUSTOM)
 @property (copy,  nonatomic) NSArray            *eqArray __attribute__((deprecated ( "Use the instance property rtcVersion of the JL_SystemEQ class instead, this property is about to become invalid")));;
-///自定义EQ
+/// Custom EQ
 @property (copy,  nonatomic) NSArray            *eqCustomArray __attribute__((deprecated ( "Use the instance property rtcVersion of the JL_SystemEQ class instead, this property is about to become invalid")));;
 
-///EQ频率
+/// EQ frequencies
 @property (copy,  nonatomic) NSArray            *eqFrequencyArray __attribute__((deprecated ( "Use the instance property rtcVersion of the JL_SystemEQ class instead, this property is about to become invalid")));;
-///EQ段数类型
+/// EQ band count type
 @property (assign,nonatomic) JL_EQType          eqType __attribute__((deprecated ( "Use the instance property rtcVersion of the JL_SystemEQ class instead, this property is about to become invalid")));;
 
-///EQ的预设值数组 数组元素类型-->【JLEQModel】
+/// Array of EQ preset values, array element type-->[JLEQModel]
 @property (strong,nonatomic) NSArray            *eqDefaultArray __attribute__((deprecated ( "Use the instance property rtcVersion of the JL_SystemEQ class instead, this property is about to become invalid")));;
 
-//MARK: - 灯光属性列表
-/// 0:关闭 1：打开 2：设置模式(彩色/闪烁/情景)
+// MARK: - Light property list
+/// 0: off 1: on 2: setting mode (color/blink/scene)
 @property (assign,nonatomic) JL_LightState      lightState __attribute__((deprecated ( "Use the instance property rtcVersion of the JL_LightManager class instead, this property is about to become invalid")));
-/// 0：彩色 1:闪烁 2: 情景
+/// 0: color 1: blink 2: scene
 @property (assign,nonatomic) JL_LightMode       lightMode __attribute__((deprecated ( "Use the instance property rtcVersion of the JL_LightManager class instead, this property is about to become invalid")));
-/// 灯光红色
+/// Light red
 @property (assign,nonatomic) uint8_t            lightRed __attribute__((deprecated ( "Use the instance property rtcVersion of the JL_LightManager class instead, this property is about to become invalid")));
-/// 灯光绿色
+/// Light green
 @property (assign,nonatomic) uint8_t            lightGreen __attribute__((deprecated ( "Use the instance property rtcVersion of the JL_LightManager class instead, this property is about to become invalid")));
-/// 灯光蓝色
+/// Light blue
 @property (assign,nonatomic) uint8_t            lightBlue __attribute__((deprecated ( "Use the instance property rtcVersion of the JL_LightManager class instead, this property is about to become invalid")));
-/// 闪烁模式Index
+/// Blink mode Index
 @property (assign,nonatomic) JL_LightFlashModeIndex lightFlashIndex __attribute__((deprecated ( "Use the instance property rtcVersion of the JL_LightManager class instead, this property is about to become invalid")));
-/// 闪烁频率Index
+/// Blink frequency Index
 @property (assign,nonatomic) JL_LightFlashModeFrequency lightFrequencyIndex __attribute__((deprecated ( "Use the instance property rtcVersion of the JL_LightManager class instead, this property is about to become invalid")));
-/// 情景模式Index
+/// Scene mode Index
 @property (assign,nonatomic) JL_LightSceneMode  lightSceneIndex __attribute__((deprecated ( "Use the instance property rtcVersion of the JL_LightManager class instead, this property is about to become invalid")));
-/// 色调，范围0-360
+/// Hue, range 0-360
 @property (assign,nonatomic) uint16_t           lightHue __attribute__((deprecated ( "Use the instance property rtcVersion of the JL_LightManager class instead, this property is about to become invalid")));
-/// 饱和度，0-100
+/// Saturation, 0-100
 @property (assign,nonatomic) uint8_t            lightSat __attribute__((deprecated ( "Use the instance property rtcVersion of the JL_LightManager class instead, this property is about to become invalid")));
-/// 亮度，0-100
+/// Brightness, 0-100
 @property (assign,nonatomic) uint8_t            lightLightness __attribute__((deprecated ( "Use the instance property rtcVersion of the JL_LightManager class instead, this property is about to become invalid")));
 
 
@@ -550,76 +550,76 @@ typedef NS_ENUM(UInt8,JL_ReverberationType) {
 @property (assign,nonatomic) uint16_t           ID3_Total;
 @property (strong,nonatomic) NSString           *ID3_Genre;
 @property (assign,nonatomic) uint32_t           ID3_Time;
-/// 0x01:播放 0x00:暂停
+/// 0x01: play 0x00: pause
 @property (assign,nonatomic) uint8_t            ID3_Status;
 
 @property (assign,nonatomic) uint32_t           ID3_CurrentTime;
 
 //MARK: -  Music INFO
-///播放状态
+/// Playing state
 @property (assign,nonatomic) JL_MusicStatus     playStatus __attribute__((deprecated ( "Use the instance property rtcVersion of the JLDevPlayerCtrl class instead, this property is about to become invalid")));
 
-///播放模式
+/// Playback mode
 @property (assign,nonatomic) JL_MusicMode       playMode __attribute__((deprecated ( "Use the instance property rtcVersion of the JLDevPlayerCtrl class instead, this property is about to become invalid")));
 
-///当前播放文件的簇号
+/// Cluster number of the file currently playing
 @property (assign,nonatomic) uint32_t           currentClus __attribute__((deprecated ( "Use the instance property rtcVersion of the JLDevPlayerCtrl class instead, this property is about to become invalid")));
 
-///当前时间
+/// Current time
 @property (assign,nonatomic) uint32_t           currentTime __attribute__((deprecated ( "Use the instance property rtcVersion of the JLDevPlayerCtrl class instead, this property is about to become invalid")));
 
-///总时长
+/// Total duration
 @property (assign,nonatomic) uint32_t           tolalTime __attribute__((deprecated ( "Use the instance property rtcVersion of the JLDevPlayerCtrl class instead, this property is about to become invalid")));
 
-///当前卡
+/// Current card
 @property (assign,nonatomic) JL_CardType        currentCard __attribute__((deprecated ( "Use the instance property rtcVersion of the JLDevPlayerCtrl class instead, this property is about to become invalid")));
 
-///名字
+/// Name
 @property (copy,  nonatomic) NSString           *fileName __attribute__((deprecated ( "Use the instance property rtcVersion of the JLDevPlayerCtrl class instead, this property is about to become invalid")));
 
-///目录浏览文件类型(所支持解码音频格式）
+/// Directory browsing file types (supported decodable audio formats)
 @property (copy,  nonatomic) NSString           *typeSupport;
     
 //MARK: -  RTC INFO
 
-///RTC 版本
+/// RTC version
 @property (assign,nonatomic) uint8_t             rtcVersion __attribute__((deprecated ( "Use the instance property rtcVersion of the JL_AlarmClockManager class instead, this property is about to become invalid")));
 
-///是否支持闹铃设置
+/// Whether alarm ring settings are supported
 @property (assign,nonatomic) JL_RTCAlarmType     rtcAlarmType __attribute__((deprecated ( "Use the instance property rtcAlarmType of the JL_AlarmClockManager class instead, this property is about to become invalid")));
 
-///设备当前时间
+/// Device current time
 @property (strong,nonatomic) JLModel_RTC         *rtcModel __attribute__((deprecated ( "Use the instance property rtcModel of the JL_AlarmClockManager class instead, this property is about to become invalid")));
 
-///设备闹钟数组
+/// Device alarm array
 @property (strong,nonatomic) NSMutableArray      *rtcAlarms __attribute__((deprecated ( "Use the instance property rtcAlarms of the JL_AlarmClockManager class instead, this property is about to become invalid")));
 
-///默认铃声
+/// Default ringtones
 @property (strong,nonatomic) NSMutableArray      *rtcDfRings __attribute__((deprecated ( "Use the instance property rtcDfRings of the JL_AlarmClockManager class instead, this property is about to become invalid")));
 
 //MARK: -  LineIn INFO
 
-///LineIn状态
+/// LineIn status
 @property (assign,nonatomic) JL_LineInStatus    lineInStatus;
 
 
-//MARK: - Fm 模式
-///Fm状态
+// MARK: - Fm mode
+/// Fm status
 @property (assign,nonatomic) JL_FMStatus        fmStatus;
 
-///Fm 频段范围
+/// Fm frequency band range
 ///76.5-108.0Mhz
 ///87.5-108.0Mhz
 @property (assign,nonatomic) JL_FMMode          fmMode;
 
-///当前fm
+/// Current fm
 @property (strong,nonatomic) JLModel_FM          *currentFm;
 
-///Fm列表
+/// Fm list
 @property (strong,nonatomic) NSArray            *fmArray;
 
 //MARK: -  custom version info
-/// 自定义版本信息
+/// Custom version information
 @property(strong,nonatomic) NSData              *customizeInfo;
 
 
@@ -627,10 +627,10 @@ typedef NS_ENUM(UInt8,JL_ReverberationType) {
 +(void)observeModelProperty:(NSString*)prty Action:(SEL)action Own:(id)own __attribute__((deprecated("This method has been abandoned. You can use the system's KVO to monitor object changes.")));
 +(void)removeModelProperty:(NSString*)prty Own:(id)own __attribute__((deprecated("This method has been abandoned. You can use the system's KVO to monitor object changes.")));
 
-#pragma mark ---> 设备信息
+#pragma mark ---> Device information
 -(void)deviceInfoData:(NSData*)infoData;
 
-#pragma mark ---> 各个模式信息
+#pragma mark ---> Information for each mode
 -(void)deviceModeInfoData:(NSData*)infoData;
 
 

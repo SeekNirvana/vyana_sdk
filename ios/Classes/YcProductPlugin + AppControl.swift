@@ -13,7 +13,7 @@ import YCProductSDK
 extension YcProductPlugin {
 
     
-    /// 发送手机的UUID
+    /// Send the phone's UUID
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -38,7 +38,7 @@ extension YcProductPlugin {
         }
     }
     
-    /// 发送生理周期
+    /// Send the menstrual cycle
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -72,7 +72,7 @@ extension YcProductPlugin {
         }
     }
     
-    /// 找设备
+    /// Find the device
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -101,7 +101,7 @@ extension YcProductPlugin {
     
  
     
-    /// 关机操作
+    /// Shut down
     /// - Parameters:
     ///   - call.arguments: <#call.arguments description#>
     ///   - result: <#result description#>
@@ -125,7 +125,7 @@ extension YcProductPlugin {
     }
     
     
-    /// 血压校准
+    /// Blood pressure calibration
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -150,7 +150,7 @@ extension YcProductPlugin {
     }
     
     
-    /// 温度校准
+    /// Temperature calibration
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -164,7 +164,7 @@ extension YcProductPlugin {
     }
     
     
-    /// 血糖标定
+    /// Blood glucose calibration
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -201,7 +201,7 @@ extension YcProductPlugin {
     }
     
     
-    /// 发送今天天气
+    /// Send today's weather
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -235,7 +235,7 @@ extension YcProductPlugin {
         }
     }
     
-    /// 发送明天天气
+    /// Send tomorrow's weather
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -270,10 +270,10 @@ extension YcProductPlugin {
     }
     
     
-    /// 波形上传控制
+    /// Waveform upload control
     /// - Parameters:
-    ///   - state: 是否开关
-    ///   - dataType: 波形类型
+    ///   - state: on or off
+    ///   - dataType: type of waveform
     ///   - result: <#result description#>
     public func waveDataUpload(_ arguments: Any?, result: @escaping FlutterResult) {
         
@@ -301,7 +301,7 @@ extension YcProductPlugin {
     }
     
     
-    /// 尿酸标定
+    /// Uric acid calibration
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -324,7 +324,7 @@ extension YcProductPlugin {
     
     
     
-    /// 血酯标定
+    /// Blood lipid calibration
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -346,7 +346,7 @@ extension YcProductPlugin {
     }
     
     
-    /// 发送名片
+    /// Send a business card
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -373,7 +373,7 @@ extension YcProductPlugin {
     }
     
     
-    /// 查询名片
+    /// Query a business card
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -406,7 +406,7 @@ extension YcProductPlugin {
         
     }
     
-    /// APP通知手表/戒指退出睡眠
+    /// The app tells the watch or ring to leave sleep
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>

@@ -14,59 +14,59 @@ NS_ASSUME_NONNULL_BEGIN
 
 @protocol ECBDTManagerProtocol <NSObject>
 
-/// 大数据传输错误
+/// Large data transfer error
 /// - Parameters:
-///   - manager: 设备
-///   - type: 类型
-///   - error: 错误
+///   - manager: device
+///   - type: type
+///   - error: error
 -(void)ecBDTManagerError:(JL_ManagerM *)manager Type:(uint8_t) type  Error:(NSError *)error;
 
-/// 获取到设备端推送/ SDK 端读取的大数据内容
+/// Received large data content pushed by the device / read by the SDK
 /// - Parameters:
-///   - manager: 设备
-///   - type: 类型
-///   - data: 数据块
-///   - progress: 进度
+///   - manager: device
+///   - type: type
+///   - data: data block
+///   - progress: progress
 -(void)ecBDTManager:(JL_ManagerM *)manager Type:(uint8_t) type GetBigData:(NSData *)data Progress:(float) progress;
 
-/// 获取到设备端推送/ SDK 端读取的大数据内容 结束
+/// Finished receiving large data content pushed by the device / read by the SDK
 /// - Parameters:
-///   - manager: 设备
-///   - type: 类型
-///   - saveFilePath: 数据存放位置
+///   - manager: device
+///   - type: type
+///   - saveFilePath: where the data is stored
 -(void)ecBDTManager:(JL_ManagerM *)manager Type:(uint8_t) type  FinishBigData:(NSString *)saveFilePath;
 
 
 @optional
 
-///  App 端主动发起的向写入数据进度
+///  Progress of the data write actively initiated by the App
 /// - Parameters:
-///   - manager: 设备
-///   - progress: 数据
-///   - finish: 是否完成
+///   - manager: device
+///   - progress: data
+///   - finish: whether it is complete
 -(void)ecBDTManager:(JL_ManagerM *)manager SendBigDataPresent:(float )progress Finish:(BOOL)finish;
 
-///  设备端发起大数据写操作
-///  设备端主动发起的向 App 端写入数据
+///  Device initiates a large data write operation
+///  Data write to the App actively initiated by the device
 /// - Parameters:
-///   - manager: 设备
-///   - type: 类型
-///   - req: 请求写入的内容
+///   - manager: device
+///   - type: type
+///   - req: content requested to be written
 -(void)ecBDTManager:(JL_ManagerM *)manager StartBigData:(ECBDTWriteReq *)req Type:(uint8_t) type;
 
 
-/// 设备端发起大数据读取操作
-/// 开发者在这里需要对设备主动过来请求的内容进行回复
+/// Device initiates a large data read operation
+/// Here the developer needs to reply to the content actively requested by the device
 /// -(void)responseDev:(JL_ManagerM *)manager resp:(ECBDTReadReq *)req Data:(NSData *)data
 /// - Parameters:
-///   - manager: 设备
-///   - type: 类型
-///   - req: 请求内容
+///   - manager: device
+///   - type: type
+///   - req: request content
 -(void)ecBDTManager:(JL_ManagerM *)manager ReadBigData:(ECBDTReadReq *)req Type:(uint8_t) type;
 
-/// 发送大数据完毕
-/// - Parameter manager: 设备
-/// - Parameter type: 类型
+/// Large data sending complete
+/// - Parameter manager: device
+/// - Parameter type: type
 -(void)ecBDTManagerSendFinish:(JL_ManagerM *)manager  Type:(uint8_t) type;
 
 @end
@@ -75,44 +75,44 @@ NS_ASSUME_NONNULL_BEGIN
 
 +(instancetype)share;
 
-/// APP 读取设备数据
+/// APP reads device data
 /// - Parameters:
-///   - manager: 设备
-///   - type: 数据类型
-/// * 0 ：原始数据
-/// * 1 :  阿里云数据
-/// * 2：RTC数据
-/// * 3：AI云
-/// * 4：TTS语音合成
-/// * 5：平台接口认证信息
-/// * 6：esim 卡信息
-/// * 7:4G 模块升级数据
-/// * 8:提示音文件数据
+///   - manager: device
+///   - type: data type
+/// * 0: raw data
+/// * 1: Alibaba Cloud data
+/// * 2: RTC data
+/// * 3: AI cloud
+/// * 4: TTS speech synthesis
+/// * 5: platform interface authentication information
+/// * 6: esim card information
+/// * 7: 4G module upgrade data
+/// * 8: prompt tone file data
 -(void)readData:(JL_ManagerM *)manager Type:(uint8_t)type;
 
-/// APP 写入设备数据
+/// APP writes device data
 /// - Parameters:
-///   - manager: 设备
-///   - type: 数据类型
-/// * 0 ：原始数据
-/// * 1 :  阿里云数据
-/// * 2：RTC数据
-/// * 3：AI云
-/// * 4：TTS语音合成
-/// * 5：平台接口认证信息
-/// * 6：esim 卡信息
-/// * 7:4G 模块升级数据
-/// * 8:提示音文件数据
-///   - data: 大数据内容
+///   - manager: device
+///   - type: data type
+/// * 0: raw data
+/// * 1: Alibaba Cloud data
+/// * 2: RTC data
+/// * 3: AI cloud
+/// * 4: TTS speech synthesis
+/// * 5: platform interface authentication information
+/// * 6: esim card information
+/// * 7: 4G module upgrade data
+/// * 8: prompt tone file data
+///   - data: large data content
 -(void)writeData:(JL_ManagerM *)manager Type:(uint8_t) type Data:(NSData*)data;
 
-/// 回应设备主动读取内容
-/// 此方法需要配合使用
+/// Respond to content the device actively reads
+/// This method needs to be used together
 /// -(void)ecBDTManager:(JL_ManagerM *)manager ReadBigData:(ECBDTReadReq *)req
 /// - Parameters:
-///   - manager: 设备
-///   - req: 设备端请求的对象
-///   - data: 需要下发的数据内容
+///   - manager: device
+///   - req: the object requested by the device
+///   - data: data content to be sent
 -(void)responseDev:(JL_ManagerM *)manager resp:(ECBDTReadReq *)req Data:(NSData *)data;
 
 @end

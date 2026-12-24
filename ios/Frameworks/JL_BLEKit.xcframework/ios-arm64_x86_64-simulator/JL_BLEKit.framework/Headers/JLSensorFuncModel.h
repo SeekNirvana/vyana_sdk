@@ -12,32 +12,32 @@
 NS_ASSUME_NONNULL_BEGIN
 
 
-/// 传感器开关设置
+/// Sensor switch settings
 @interface JLSensorFuncModel : JLwSettingModel
 
-/// 计步器开关
+/// Pedometer switch
 @property(nonatomic,assign)BOOL pedometerStatus;
-/// 计步器记录开关
+/// Pedometer recording switch
 @property(nonatomic,assign)BOOL pedometerRecordStatus;
-/// 心率传感器开关
+/// Heart rate sensor switch
 @property(nonatomic,assign)BOOL heartRateStatus;
-/// 心率传感器记录开关
+/// Heart rate sensor recording switch
 @property(nonatomic,assign)BOOL heartRateRecordStatus;
-/// 血氧传感器开关
+/// Blood oxygen sensor switch
 @property(nonatomic,assign)BOOL bloodOxygenStatus;
-/// 血氧传感器记录开关
+/// Blood oxygen sensor recording switch
 @property(nonatomic,assign)BOOL bloodOxygenRecordStatus;
-///海拔气压传感器开关
+/// Altitude and air pressure sensor switch
 @property(nonatomic,assign)BOOL AltitudeAirPressureStatus;
-///海拔气压传感器记录开关
+/// Altitude and air pressure sensor recording switch
 @property(nonatomic,assign)BOOL AltitudeAirPressureRecordStatus;
 
 
-/// 传感器功能
-/// @param status 功能的开关状态
+/// Sensor functions
+/// @param status on/off state of the functions
 -(void)setFuncBy:(JL_SENSOR_FUNC_SWITCH)status;
 
-/// @param funcByte 功能的开关状态
+/// @param funcByte on/off state of the functions
 -(instancetype)initWhthFuncByte:(JL_SENSOR_FUNC_SWITCH)funcByte;
 
 -(instancetype)initWithData:(NSData *)data;

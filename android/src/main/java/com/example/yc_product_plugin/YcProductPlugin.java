@@ -24,7 +24,7 @@ public class YcProductPlugin implements FlutterPlugin, ActivityAware, MethodCall
   private MethodChannel methodChannel;
   private EventChannel eventChannel;
 
-  // 定义一个上下文
+  // The context
   private Context context;
   private Handler handler;
   private EventChannel.EventSink eventSink;
@@ -55,7 +55,7 @@ public class YcProductPlugin implements FlutterPlugin, ActivityAware, MethodCall
   @Override
   public void onAttachedToEngine(@NonNull FlutterPluginBinding flutterPluginBinding) {
 
-    // 初始化
+    // Initialize
     context = flutterPluginBinding.getApplicationContext();
     handler = new Handler();
 
@@ -101,14 +101,14 @@ public class YcProductPlugin implements FlutterPlugin, ActivityAware, MethodCall
 
   @Override
   public void onDetachedFromEngine(@NonNull FlutterPluginBinding binding) {
-    // 销毁通道
+    // Destroy the channels
     methodChannel.setMethodCallHandler(null);
     eventChannel.setStreamHandler(null);
   }
 
 
   /**
-   * 适配MethodChannel
+   * Handle the MethodChannel calls
    *
    * @param call
    * @param result
@@ -121,7 +121,7 @@ public class YcProductPlugin implements FlutterPlugin, ActivityAware, MethodCall
 
     switch (method) {
 
-      // MARK: - SDK 初始化
+      // MARK: - SDK initialization
       case "getPlatformVersion":
         result.success("Android " + android.os.Build.VERSION.RELEASE);
         break;
@@ -146,7 +146,7 @@ public class YcProductPlugin implements FlutterPlugin, ActivityAware, MethodCall
         YcProductPluginInit.exitScanDevice(arguments,result);
         break;
 
-      // MARK: - 蓝牙相关
+      // MARK: - Bluetooth
 
       case "getBluetoothState":
         YcProductPluginDevice.getBluetoothState(result);
@@ -164,6 +164,10 @@ public class YcProductPlugin implements FlutterPlugin, ActivityAware, MethodCall
         YcProductPluginDevice.connectDevice(arguments, result);
         break;
 
+      case "reconnectDevice":
+        YcProductPluginDevice.reconnectDevice(context, arguments, result);
+        break;
+
       case "disconnectDevice":
         YcProductPluginDevice.disConnectDevice(arguments, result);
         break;
@@ -173,7 +177,7 @@ public class YcProductPlugin implements FlutterPlugin, ActivityAware, MethodCall
         break;
 
 
-      // MARK: - 同步数据
+      // MARK: - Data sync
       case "queryDeviceHealthData":
         YcProductPluginHealthData.queryDeviceHealthData(arguments, result);
       break;
@@ -182,7 +186,7 @@ public class YcProductPlugin implements FlutterPlugin, ActivityAware, MethodCall
         YcProductPluginHealthData.deleteDeviceHealthData(arguments, result);
       break;
 
-      // MARK: - 查询
+      // MARK: - Queries
       case "queryDeviceBasicInfo":
         YcProductPluginQuery.queryDeviceBasicInfo(arguments, result);
         break;
@@ -199,7 +203,7 @@ public class YcProductPlugin implements FlutterPlugin, ActivityAware, MethodCall
         YcProductPluginQuery.queryDeviceMCU(arguments, result);
         break;
 
-        // MARK: - 设置部分
+        // MARK: - Settings
       case "setDeviceSyncPhoneTime":
         YcProductPluginSetting.setDeviceSyncPhoneTime(arguments, result);
         break;
@@ -308,7 +312,7 @@ public class YcProductPlugin implements FlutterPlugin, ActivityAware, MethodCall
         break;
 
 
-      // MARK: - App Control部分
+      // MARK: - App control
 
       case "sendPhoneUUIDToDevice":
         YcProductPluginAppControl.sendPhoneUUIDToDevice(arguments, result);
@@ -408,12 +412,12 @@ public class YcProductPlugin implements FlutterPlugin, ActivityAware, MethodCall
         YcProductPluginCollectData.deleteCollectData(arguments, result);
         break;
 
-        // Ota升级 context
+        // Context for the OTA upgrade
       case "deviceUpgrade":
         YcProductPluginOTA.deviceUpgrade(methodChannel, handler, activityPluginBinding.getActivity(), arguments, result);
         break;
 
-        // MARK: - 表盘
+        // MARK: - Watch faces
       case "queryWatchFaceInfo":
         YcProductPluginWatchFace.queryWatchFaceInfo(arguments, result);
         break;
@@ -490,7 +494,7 @@ public class YcProductPlugin implements FlutterPlugin, ActivityAware, MethodCall
         YcProductPluginLogger.clearSDKLog(context, arguments, result);
         break;
 
-        //闹钟
+        // Alarms
       case "settingGetAllAlarm":
         YcProductPluginSetting.settingGetAllAlarm(arguments, result);
         break;
@@ -535,23 +539,23 @@ public class YcProductPlugin implements FlutterPlugin, ActivityAware, MethodCall
 
 
   /**
-   * 设置监听
+   * Set the listeners
    */
   private void setupObserver(Handler handler, EventChannel.EventSink eventSink) {
 
-    // 蓝牙状态
+    // Bluetooth state
     YcProductPluginDevice.setupDeviceStateObserver(handler, eventSink);
 
-    // 设备操作
+    // Device actions
     YcProductPluginDeviceControl.setupDeviceControlObserver(handler, eventSink);
 
-    // 实时数据
+    // Real-time data
     YcProductPluginRealData.setupDeviceRealDataObserver(handler, eventSink);
   }
 
 
   /**
-   * 转换Flutter插件的状态码
+   * Convert to the Flutter plugin's status code
    *
    * @param code
    * @return

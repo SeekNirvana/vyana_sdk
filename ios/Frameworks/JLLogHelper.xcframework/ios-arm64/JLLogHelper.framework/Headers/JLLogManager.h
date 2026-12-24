@@ -10,7 +10,7 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-/// 打印宏
+/// Print macro
 #define kJLLog(level,fmt...) [JLLogManager logLevel:level funcName:__FUNCTION__ line:__LINE__ format:fmt]
 
 typedef NS_ENUM(NSInteger, JLLOG_LEVEL) {
@@ -21,60 +21,60 @@ typedef NS_ENUM(NSInteger, JLLOG_LEVEL) {
     JLLOG_ERROR     = 4,
 };
 
-/// 日志打印
+/// Log printing
 @interface JLLogManager : NSObject
 
-/// 打印SDK版本
+/// Print the SDK version
 +(void)sdkVersion;
 
-///清理已存储的打印
+/// Clear stored log output
 +(void)clearLog;
 
 /**
- *    打印文本
+ *    Print text
  */
 +(void)openLogTextFile;
 
-///重定向保存日志文件路径设置
-/// @param path 路径
+/// Set the redirect path for saving the log file
+/// @param path Path
 +(void)redirectLogPath:(NSString *)path;
 
-/// 收集日志回调接口
-/// @param block 回调
+/// Log collection callback interface
+/// @param block Callback
 +(void)collectLog:(void(^)(NSString *log))block;
 
-/// 打印时间
-/// @param isTimeStamp 是否打印 default is false
+/// Print time
+/// @param isTimeStamp Whether to print, default is false
 +(void)logWithTimestamp:(BOOL)isTimeStamp;
 
-/// 把日志保存存储起来
-/// @param isSave 是否保存 default is yes
+/// Save and store the log
+/// @param isSave Whether to save, default is yes
 +(void)saveLogAsFile:(BOOL)isSave;
 
-///LOG使能与等级，默认开启且debug等级。
-/// @param enable LOG使能
-/// @param isMore 是否打印【函数名&行号】
-/// @param level   LOG等级
+/// LOG enable and level; enabled at debug level by default.
+/// @param enable LOG enable
+/// @param isMore Whether to print [function name & line number]
+/// @param level   LOG level
 +(void)setLog:(BOOL)enable IsMore:(BOOL)isMore Level:(JLLOG_LEVEL)level;
 
-/// 打印函数
-/// @param level     LOG等级
-/// @param func       函数名
-/// @param line       行号
-/// @param format   内容
+/// Print function
+/// @param level     LOG level
+/// @param func       Function name
+/// @param line       Line number
+/// @param format   Content
 +(void)logLevel:(JLLOG_LEVEL)level funcName:(const char* _Nullable)func line:(const int)line format:(NSString * _Nonnull)format,...;
 
-/// 打印
-/// @param something 任意字符串内容
+/// Print
+/// @param something Any string content
 +(void)logSomething:(NSString *)something;
 
-/// 打印
-/// @param level    LOG等级
-/// @param content   内容
+/// Print
+/// @param level    LOG level
+/// @param content   Content
 +(void)logLevel:(JLLOG_LEVEL)level content:(NSString *)content;
 
-/// 保存日志信息到文件中
-/// @param logContent 日志内容
+/// Save log information to a file
+/// @param logContent Log content
 +(void)saveLog:(NSString *)logContent;
 
 @end

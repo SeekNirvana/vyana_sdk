@@ -10,24 +10,24 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-//MARK: - 必须功能
+// MARK: - Required functions
 
-/// 必须功能
+/// Required functions
 @interface JLDeviceBasicFuncModel : NSObject
 
-/// 支持OTA
+/// Supports OTA
 @property(nonatomic,assign)BOOL spOTA;
 
-/// 支持资源更新
+/// Supports resource update
 @property(nonatomic,assign)BOOL spSourceUpdate;
 
-/// 支持表盘增加/删除/查询
+/// Supports adding/deleting/querying watch faces
 @property(nonatomic,assign)BOOL spDialOperation;
 
-/// 支持表盘切换
+/// Supports watch face switching
 @property(nonatomic,assign)BOOL spDialSwitch;
 
-/// 支持表盘预览
+/// Supports watch face preview
 @property(nonatomic,assign)BOOL spDialPreview;
 
 
@@ -35,103 +35,103 @@ NS_ASSUME_NONNULL_BEGIN
 
 @end
 
-//MARK: - 系统功能
-/// 系统功能
+// MARK: - System functions
+/// System functions
 @interface JLDeviceSystemFuncModel : NSObject
 
-/// 支持屏幕设置
+/// Supports screen settings
 @property(nonatomic,assign)BOOL spScreenSetting;
-/// 支持震动强度
+/// Supports vibration intensity
 @property(nonatomic,assign)BOOL spVibrationIntensity;
-/// 支持勿扰模式
+/// Supports do not disturb mode
 @property(nonatomic,assign)BOOL spDoNotDisturb;
-/// 支持锻炼设置
+/// Supports exercise settings
 @property(nonatomic,assign)BOOL spExerciseSettings;
-/// 支持断开提醒
+/// Supports disconnection reminder
 @property(nonatomic,assign)BOOL spDisconnectReminder;
 
 -(instancetype)init:(NSData *)data;
 
 @end
 
-//MARK: - 功能选项
-/// 功能选项
+// MARK: - Function options
+/// Function options
 @interface JLDeviceExportFuncModel : NSObject
-/// 支持常用联系人
+/// Supports frequent contacts
 @property(nonatomic,assign)BOOL spTopContacts;
-/// 支持音乐文件浏览
+/// Supports music file browsing
 @property(nonatomic,assign)BOOL spMusicFileBrows;
-/// 音乐文件删除、传输
+/// Music file deletion and transfer
 @property(nonatomic,assign)BOOL spMusicFileOp;
-/// 支持闹钟设置
+/// Supports alarm settings
 @property(nonatomic,assign)BOOL spAlarmSettings;
-/// 支持信息同步
+/// Supports information sync
 @property(nonatomic,assign)BOOL spSyncInfo;
-/// 支持天气同步
+/// Supports weather sync
 @property(nonatomic,assign)BOOL spSyncWeather;
-/// 支持找手机/设备
+/// Supports find phone/device
 @property(nonatomic,assign)BOOL spFindPhoneOrDevice;
-/// Ai 云功能
+/// Ai cloud function
 @property(nonatomic,assign)BOOL spAiCloud;
-/// Ai 表盘
+/// Ai watch face
 @property(nonatomic,assign)BOOL spAiDial;
-/// 平台接口信息获取
+/// Platform interface information retrieval
 @property(nonatomic,assign)BOOL spOpenInfo;
-/// 支持4G模块
+/// Supports 4G module
 @property(nonatomic,assign)BOOL sp4GModel;
 
-/// 支持表盘信息拓展
+/// Supports watch face information extension
 @property(nonatomic,assign)BOOL spDialInfoExtend;
 
 -(instancetype)init:(NSData *)data;
 
 @end
 
-//MARK: - 运动健康
+// MARK: - Sports and health
 
-/// 手表综合功能支持
+/// Watch comprehensive function support
 @interface JLHealthFuncComprehensive : NSObject
 
-/// 支持健康监控
+/// Supports health monitoring
 @property(nonatomic,assign)BOOL spHealthMonitor;
-/// 支持个人信息
+/// Supports personal information
 @property(nonatomic,assign)BOOL spPersonInfo;
-/// 支持睡眠检测
+/// Supports sleep detection
 @property(nonatomic,assign)BOOL spSleepMonitor;
-/// 支持运动心率提醒
+/// Supports exercise heart rate reminder
 @property(nonatomic,assign)BOOL spSportHeartRateRemind;
-/// 支持久坐提醒
+/// Supports sedentary reminder
 @property(nonatomic,assign)BOOL spSedentaryRemind;
-/// 支持压力自动检测
+/// Supports automatic stress detection
 @property(nonatomic,assign)BOOL spStressDetection;
-/// 支持跌倒检测
+/// Supports fall detection
 @property(nonatomic,assign)BOOL spFallDetection;
-/// 支持传感器设置
+/// Supports sensor settings
 @property(nonatomic,assign)BOOL spSensorSetup;
 
 -(instancetype)init:(NSData *)data;
 
 @end
 
-/// 手表运动模式支持功能
+/// Functions supported by the watch exercise mode
 @interface JLHealthFuncSportModel : NSObject
-/// 支持运动记录
+/// Supports exercise records
 @property(nonatomic,assign)BOOL spRecord;
-/// 支持运动统计
+/// Supports exercise statistics
 @property(nonatomic,assign)BOOL spStatistics;
-/// 支持室外运动
+/// Supports outdoor exercise
 @property(nonatomic,assign)BOOL spOutdoor;
-/// 支持室内运动
+/// Supports indoor exercise
 @property(nonatomic,assign)BOOL spIndoor;
 
 -(instancetype)init:(NSData *)data;
 @end
 
-/// 手表计步功能支持功能
+/// Functions supported by the watch step counting function
 @interface JLHealthFuncGSensorModel : NSObject
-/// 是否存在该传感器
+/// Whether this sensor exists
 @property(nonatomic,assign)BOOL spExist;
-/// 支持运动步数
+/// Supports exercise step count
 @property(nonatomic,assign)BOOL spStep;
 
 -(instancetype)init:(NSData *)data;
@@ -139,20 +139,20 @@ NS_ASSUME_NONNULL_BEGIN
 @end
 
 
-/// 手表心率功能支持功能
+/// Functions supported by the watch heart rate function
 @interface JLHealthFuncHeartRateModel : NSObject
-/// 是否存在该传感器
+/// Whether this sensor exists
 @property(nonatomic,assign)BOOL spExist;
-/// 支持连续测试
+/// Supports continuous testing
 @property(nonatomic,assign)BOOL spSerialTest;
 
 -(instancetype)init:(NSData *)data;
 
 @end
 
-/// 手表血氧功能支持功能
+/// Functions supported by the watch blood oxygen function
 @interface JLHealthFuncBloodOxygenModel : NSObject
-/// 是否存在该传感器
+/// Whether this sensor exists
 @property(nonatomic,assign)BOOL spExist;
 
 -(instancetype)init:(NSData *)data;
@@ -160,18 +160,18 @@ NS_ASSUME_NONNULL_BEGIN
 @end
 
 
-/// 手表海拔功能支持功能
+/// Functions supported by the watch altitude function
 @interface JLHealthFuncAltitudeModel : NSObject
-/// 是否存在该传感器
+/// Whether this sensor exists
 @property(nonatomic,assign)BOOL spExist;
 
 -(instancetype)init:(NSData *)data;
 
 @end
 
-/// 手表GPS功能支持功能
+/// Functions supported by the watch GPS function
 @interface JLHealthFuncGPSModel : NSObject
-/// 是否存在该传感器
+/// Whether this sensor exists
 @property(nonatomic,assign)BOOL spExist;
 
 -(instancetype)init:(NSData *)data;
@@ -182,57 +182,57 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface JLDeviceHealthFuncModel : NSObject
 
-/// 手表综合功能支持
+/// Watch comprehensive function support
 @property(nonatomic,strong)JLHealthFuncComprehensive *spComprehensive;
-/// 手表运动模式支持功能
+/// Functions supported by the watch exercise mode
 @property(nonatomic,strong)JLHealthFuncSportModel *spSportModel;
-/// 手表计步功能支持功能
+/// Functions supported by the watch step counting function
 @property(nonatomic,strong)JLHealthFuncGSensorModel *spGSensor;
-/// 手表心率功能支持功能
+/// Functions supported by the watch heart rate function
 @property(nonatomic,strong)JLHealthFuncHeartRateModel *spHeartRate;
-/// 手表血氧功能支持功能
+/// Functions supported by the watch blood oxygen function
 @property(nonatomic,strong)JLHealthFuncBloodOxygenModel *spBloodOxygen;
-/// 手表海拔功能支持功能
+/// Functions supported by the watch altitude function
 @property(nonatomic,strong)JLHealthFuncAltitudeModel *spAltitude;
-/// 手表GPS功能支持功能
+/// Functions supported by the watch GPS function
 @property(nonatomic,strong)JLHealthFuncGPSModel *spGPS;
 
 -(instancetype)init:(NSData *)data;
 
 @end
 
-//MARK: - 设备配置信息
+// MARK: - Device configuration information
 
-/// 设备配置信息
+/// Device configuration information
 @interface JLDeviceConfigBasic:NSObject
-/// 产品标志类型
-/// 0 - 手表
-/// 1 - TWS耳机
+/// Product flag type
+/// 0 - watch
+/// 1 - TWS earphones
 @property(nonatomic,assign)int deviceType;
-/// 版本
+/// Version
 @property(nonatomic,assign)int version;
 
-/// 数据
+/// Data
 @property(nonatomic,copy)NSData *basicData;
 
-/// 功能配置所属设备的UUID
+/// UUID of the device the function configuration belongs to
 @property(nonatomic,strong)NSString  * _Nullable mbleIdentifyStr;
 
 -(instancetype)init:(NSData *)data;
 
 @end
 
-//MARK: - 手表配置信息数据结构解析
+// MARK: - Parsing of the watch configuration information data structure
 
-/// 手表配置信息数据结构
+/// Watch configuration information data structure
 @interface JLDeviceConfigModel:JLDeviceConfigBasic
-/// - 必须功能
+/// - Required functions
 @property(nonatomic,strong)JLDeviceBasicFuncModel *basicFunc;
-/// - 系统功能
+/// - System functions
 @property(nonatomic,strong)JLDeviceSystemFuncModel *systemFunc;
-/// - 功能选项
+/// - Function options
 @property(nonatomic,strong)JLDeviceExportFuncModel * exportFunc;
-/// - 运动健康
+/// - Sports and health
 @property(nonatomic,strong)JLDeviceHealthFuncModel *healthFunc;
 
 @end

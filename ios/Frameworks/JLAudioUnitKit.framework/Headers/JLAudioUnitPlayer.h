@@ -12,46 +12,46 @@
 NS_ASSUME_NONNULL_BEGIN
 
 typedef NS_ENUM(NSInteger, JLAudioUnitPlayerType) {
-    JLAudioUnitPlayerTypeFile,   // 支持 MP3/WAV/AAC 等文件格式（AVAudioPlayer）
-    JLAudioUnitPlayerTypePCM      // 支持 PCM 流式播放（Audio Queue）
+    JLAudioUnitPlayerTypeFile,   // Supports file formats such as MP3/WAV/AAC (AVAudioPlayer)
+    JLAudioUnitPlayerTypePCM      // Supports PCM streaming playback (Audio Queue)
 };
 
 @class JLAudioUnitPlayer;
 
 @protocol JLAudioPlayerDelegate <NSObject>
 @optional
-// 播放进度更新（秒）
+// Playback progress update (seconds)
 - (void)audioPlayer:(JLAudioUnitPlayer *)player didUpdateProgress:(NSTimeInterval)currentTime duration:(NSTimeInterval)duration;
-// 播放完成
+// Playback finished
 - (void)audioPlayerDidFinishPlaying:(JLAudioUnitPlayer *)player;
-// 播放错误
+// Playback error
 - (void)audioPlayer:(JLAudioUnitPlayer *)player didFailWithError:(NSError *)error;
 @end
 
 @interface JLAudioUnitPlayer : NSObject
 
 @property (nonatomic, weak) id<JLAudioPlayerDelegate> delegate;
-@property (nonatomic, readonly) NSTimeInterval duration;  // 总时长（文件模式下有效）
+@property (nonatomic, readonly) NSTimeInterval duration;  // Total duration (valid in file mode)
 @property (nonatomic, readonly) NSTimeInterval currentTime;
 @property (nonatomic, readonly) BOOL isPlaying;
 
-#pragma mark - 初始化方法
+#pragma mark - Initialization methods
 
-/// 文件播放初始化（MP3/WAV/AAC）
+/// Initialize file playback (MP3/WAV/AAC)
 - (instancetype)initWithAudioFile:(NSString *)filePath;
 
-/// PCM 流播放初始化（需指定格式）
+/// Initialize PCM stream playback (the format must be specified)
 - (instancetype)initWithPCMFormat:(AudioStreamBasicDescription)format;
 
-#pragma mark - 播放控制
+#pragma mark - Playback control
 - (void)play;
 - (void)pause;
 - (void)stop;
-- (void)seekToTime:(NSTimeInterval)time; // 仅文件模式有效
+- (void)seekToTime:(NSTimeInterval)time; // Valid in file mode only
 
-#pragma mark - PCM 流式输入（仅 PCM 模式有效）
+#pragma mark - PCM streaming input (valid in PCM mode only)
 - (void)appendPCMData:(NSData *)pcmData;
-- (void)endPCMStream; // 结束 PCM 流输入
+- (void)endPCMStream; // End PCM stream input
 
 @end
 

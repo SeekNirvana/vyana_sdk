@@ -10,24 +10,24 @@
 
 @interface DFTime : NSObject
 /**
- 返回时间戳（单位：秒）
+ Returns a timestamp (unit: seconds)
 */
 +(long)dateCurrent;
 
 /**
- *  获取iPhone时间（数组形式）。
+ *  Get the iPhone time (as an array).
  *  @return @"2016" @"2" @"18" @"11" @"26" @"00"
  */
 +(NSArray*)dateMembers;
 
 /**
- *  获取iPhone时间（字符串形式）。
+ *  Get the iPhone time (as a string).
  *  @return @"20160218112600"
  */
 + (NSString*)dateString;
 
 /**
- *  编辑日期时间
+ *  Edit date and time
  */
 +(NSDate*)makeDateYear:(int)y
                  Month:(int)mo
@@ -37,28 +37,28 @@
                    Sec:(int)s;
 
 /**
- *  将字符串日期分解时间成员，@"20160218112600" => @"2016" @"2" @"18" @"11" @"26" @"00"
+ *  Split a date string into time components, @"20160218112600" => @"2016" @"2" @"18" @"11" @"26" @"00"
  *  @param time     @"20160218112600"
  *  @return @"2016" @"2" @"18" @"11" @"26" @"00"
  */
 + (NSArray*)divideDateMembers:(NSString*)time;
 
 /**
- *  时间值加“秒”值。
- *  @param   sec     秒数
+ *  Add a number of seconds to a time value.
+ *  @param   sec     Number of seconds
  *  @param   date    @"20160218112600"
  */
 + (NSString*)addSec:(NSTimeInterval)sec OnDate:(NSString *)date;
 
 /**
- *  求两个时间点差值。(timeA-timeB)
+ *  Difference between two points in time. (timeA-timeB)
  *  @param   timeA    @"20160218112601"
  *  @param   timeB    @"20160218112600"
  */
 +(NSTimeInterval)differenceOfDateA:(NSString*)timeA AndDateB:(NSString*)timeB;
 
 /**
- *  求两个时间点差值。(dateA-dateB)
+ *  Difference between two points in time. (dateA-dateB)
  *  @param   dateA
  *  @param   dateB
  */
@@ -66,49 +66,49 @@
 
 
 /**
- *  当前【天】
+ *  Current [day]
  */
 + (NSInteger)day:(NSDate *)date;
 
 /**
- *  当前【月】
+ *  Current [month]
  */
 + (NSInteger)month:(NSDate *)date;
 
 /**
- *  当前【年】
+ *  Current [year]
  */
 + (NSInteger)year:(NSDate *)date;
 
 /**
- *  当前【星期】
+ *  Current [weekday]
  */
 + (NSInteger)weekday:(NSDate *)date;
 
 /**
- *  这周是这个月的第几周？
+ *  Which week of this month is this week?
  */
 + (NSInteger)firstWeekdayInThisMonth:(NSDate *)date;
 
 /**
- *  获取当前月天数
+ *  Get the number of days in the current month
  */
 + (NSInteger)totaldaysInMonth:(NSDate *)date;
 
 /**
- *  上/下m个月后的时间。
+ *  Time m months later/earlier.
  */
 + (NSDate *)changeMonth:(int)m onDate:(NSDate *)date;
 
 /**
- *  上/下d个天后的时间。
+ *  Time d days later/earlier.
  */
 + (NSDate *)changeDay:(int)d onDate:(NSDate *)date;
 
 /**
- *  秒数换算
- *  输入 ：60秒      (uint32_t)
- *  返回 ：00:01:00 （NSString*）
+ *  Seconds conversion
+ *  Input: 60 seconds      (uint32_t)
+ *  Returns: 00:01:00 (NSString*)
  */
 +(NSString*)stringFromSec:(uint32_t)sec;
 

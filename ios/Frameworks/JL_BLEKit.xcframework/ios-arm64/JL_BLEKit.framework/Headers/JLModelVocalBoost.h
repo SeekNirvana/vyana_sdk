@@ -22,30 +22,30 @@ NS_ASSUME_NONNULL_BEGIN
 typedef void(^JLModelVocalBoostBlock)(JLModelVocalBoost *model);
 
 
-/// TWS人声增强
+/// TWS vocal boost
 @interface JLModelVocalBoost : JLCmdBasic
 
-/// 版本号
+/// Version number
 @property(nonatomic,assign)uint8_t version;
 
-/// 人声增强:
-/// 0x00: 关闭人声增强模式;
-/// 0x01: 开启人声增强模式
+/// Vocal boost:
+/// 0x00: turn off vocal boost mode;
+/// 0x01: turn on vocal boost mode
 @property(nonatomic,assign)uint8_t status;
 
 @property(nonatomic,weak)id<JLModelVocalBoostDelegate> delegate;
 
-/// 获取设备人声增强
-/// - Parameter manager: 设备对象
+/// Get the device vocal boost
+/// - Parameter manager: device object
 -(void)vocalBoostStatusGet:(JL_ManagerM *)manager Result:(JLModelVocalBoostBlock)block;
 
-/// 设置设备人声增强
+/// Set the device vocal boost
 /// - Parameters:
-///   - manager: 设备对象
-///   - status: 开关
-///     0x00: 关闭人声增强模式;
-///     0x01: 开启人声增强模式
-///   - result:回调
+///   - manager: device object
+///   - status: switch
+///     0x00: turn off vocal boost mode;
+///     0x01: turn on vocal boost mode
+///   - result: callback
 -(void)vocalBoostStatusSet:(JL_ManagerM *)manager Status:(uint8_t)status Result:(JL_CMD_RESPOND)result;
 
 

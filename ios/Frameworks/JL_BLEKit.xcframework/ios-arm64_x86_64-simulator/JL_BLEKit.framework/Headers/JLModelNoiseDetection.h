@@ -19,28 +19,28 @@ NS_ASSUME_NONNULL_BEGIN
 
 typedef void(^JLModelNoiseDetectionBlock)(JLModelNoiseDetection *model);
 
-/// TWS风噪检测
+/// TWS wind noise detection
 @interface JLModelNoiseDetection : JLCmdBasic
 
-/// 版本号
+/// Version number
 @property(nonatomic,assign)uint8_t version;
 
-/// 风噪检测:
-/// 0x00:关闭
-/// 0x01:开启
+/// Wind noise detection:
+/// 0x00: off
+/// 0x01: on
 @property(nonatomic,assign)uint8_t status;
 
 @property(nonatomic,weak)id<JLModelNoiseDetectionDelegate> delegate;
 
-/// 获取设备风噪检测
-/// - Parameter manager: 设备对象
+/// Get the device wind noise detection
+/// - Parameter manager: device object
 -(void)noiseDetectionStatusGet:(JL_ManagerM *)manager Result:(JLModelNoiseDetectionBlock)block;
 
-/// 设置设备风噪检测
+/// Set the device wind noise detection
 /// - Parameters:
-///   - manager: 设备对象
-///   - status: 开关
-///   - result:回调
+///   - manager: device object
+///   - status: switch
+///   - result: callback
 -(void)noiseDetectionStatusSet:(JL_ManagerM *)manager Status:(uint8_t)status Result:(JL_CMD_RESPOND)result;
 
 

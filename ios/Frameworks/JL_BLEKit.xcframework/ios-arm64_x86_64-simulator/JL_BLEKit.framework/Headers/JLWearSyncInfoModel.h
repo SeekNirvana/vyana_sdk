@@ -13,7 +13,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface JLWearSyncDataModel : NSObject
 
-/// 基础返回对象
+/// Base return object
 @property(nonatomic,strong)NSData *basicData;
 
 @end
@@ -21,29 +21,29 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface JLWearSyncInfoModel : JLWearSyncDataModel
 
-///运动模式类型
-/// 0x00 非运动模式
-/// 0x01 户外跑步
-/// 0x02 室内跑步
+/// Sport mode type
+/// 0x00 non-sport mode
+/// 0x01 outdoor running
+/// 0x02 indoor running
 @property(nonatomic,assign)uint8_t sportType;
 
-/// 运动状态
+/// Sport status
 @property(nonatomic,assign)WatchSportStatus status;
 
-///运动Id
+/// Sport Id
 @property(nonatomic,assign)double sportID;
 
-///设备是否包含GPS
+/// Whether the device includes GPS
 @property(nonatomic,assign)BOOL  hasGPS;
 
-///心率模式
+/// Heart rate mode
 @property(nonatomic,assign)WatchHeartRateType heartRateType;
 
-///建议实时数据读取时间间隔，单位：ms
+/// Suggested interval for reading real-time data, unit: ms
 @property(nonatomic,assign)UInt16   interval;
 
-/// 利用设备返回的数据初始化一个运动信息对象
-/// @param data 设备返回数据
+/// Initialize a sport information object from the data returned by the device
+/// @param data data returned by the device
 +(JLWearSyncInfoModel *)initWithData:(NSData *)data;
 
 @end

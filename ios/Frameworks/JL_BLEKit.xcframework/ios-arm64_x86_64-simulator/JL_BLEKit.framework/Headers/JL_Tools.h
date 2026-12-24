@@ -19,282 +19,282 @@ typedef void(^JL_Timer_BK)(void);
 
 
 /**
- Data自定义截取。
+ Custom Data slicing.
  
- @param data 数据
- @param index 偏移
- @param length 长度
- @return 截取后的数据
+ @param data data
+ @param index offset
+ @param length length
+ @return the sliced data
  */
 +(NSData*)data:(NSData*)data R:(NSInteger)index L:(NSInteger)length;
 +(NSDictionary*)dictionaryData:(NSData*)data R:(NSInteger)index L:(NSInteger)length;
 
 /**
- NSData 转成 10进制
+ Convert NSData to decimal
  
- @param data 数据类型
- @return NSInteger类型
+ @param data data type
+ @return NSInteger type
  */
 +(NSInteger)dataToInt:(NSData*)data;
 
 /**
- NSData 转成 NSString
+ Convert NSData to NSString
  
- @param data 数据
- @return 字符串
+ @param data data
+ @return string
  */
 +(NSString*)dataChangeToString:(NSData*)data;
 
 /**
- uint8_t 转成 NSData
+ Convert uint8_t to NSData
  
- @param value uint8_t类型
+ @param value uint8_t type
  @return NSData
  */
 +(NSData*)uInt8_data:(uint8_t)value;
 
 /**
- uint16_t 转成 NSData
+ Convert uint16_t to NSData
  
- @param value uint16_t类型
- @param endian YES：小端  NO：大端
+ @param value uint16_t type
+ @param endian YES: little-endian  NO: big-endian
  @return NSData
  */
 +(NSData*)uInt16_data:(uint16_t)value Endian:(BOOL)endian;
 
 /**
- uint32_t 转成 NSData
+ Convert uint32_t to NSData
  
- @param value uint32_t类型
- @param endian YES：小端  NO：大端
+ @param value uint32_t type
+ @param endian YES: little-endian  NO: big-endian
  @return NSData
  */
 +(NSData*)uInt32_data:(uint32_t)value Endian:(BOOL)endian;
 
 /**
- uint64_t 转成 NSData
+ Convert uint64_t to NSData
  
- @param value uint64_t类型
- @param endian YES：小端  NO：大端
+ @param value uint64_t type
+ @param endian YES: little-endian  NO: big-endian
  @return NSData
  */
 +(NSData*)uInt64_data:(uint64_t)value Endian:(BOOL)endian;
 
 /**
- int64_t 转成 NSData
+ Convert int64_t to NSData
  
- @param value int64_t类型
- @param endian YES：小端  NO：大端
+ @param value int64_t type
+ @param endian YES: little-endian  NO: big-endian
  @return NSData
  */
 +(NSData*)int64_data:(int64_t)value Endian:(BOOL)endian;
 
 /**
- 大小端转换
+ Endianness conversion
 
- @param data 数据
- @return 转换后的数据
+ @param data data
+ @return the converted data
  */
 +(NSData*)changeBigOrSmall:(NSData*)data;
 
 /**
- @"ffff0000" 转成 <ffff 0000>，16进制的字符串变成NSData。
+ Convert @"ffff0000" to <ffff 0000>, turning a hexadecimal string into NSData.
  
- @param hex 类似@"ffff0000"
- @return NSData类型 => <ffff 0000>
+ @param hex such as @"ffff0000"
+ @return NSData type => <ffff 0000>
  */
 +(NSMutableData*)HexToData:(NSString*)hex;
 /**
- *  去除结束符
+ *  Remove the terminator
  */
 +(NSData*)cleanEOF:(NSData*)data;
 /**
- 求自然数：aByte ==> -2 -1 0 1 2 3...
- @param aByte 数据
- @return 自然数
+ Get the natural number: aByte ==> -2 -1 0 1 2 3...
+ @param aByte data
+ @return natural number
  */
 +(int)getNaturalNumber:(NSData*)aByte;
 +(int)getNaturalNumber_u16:(NSData*)u16Bytes;
 +(int)getNaturalNumber_u32:(NSData*)u32Bytes;
 
 /**
- 发出通知事件
+ Post a notification event
  
- @param name 通知名字
- @param object 传递的对象
+ @param name notification name
+ @param object object passed
  */
 +(void)post:(NSString*)name Object:(id __nullable)object;
 
 /**
- 发出通知事件
+ Post a notification event
  
- @param name 通知名字
- @param object 传递的对象
- @param info     传递的信息
+ @param name notification name
+ @param object object passed
+ @param info     information passed
  */
 +(void)post:(NSString*)name Object:(id __nullable)object UserInfo:(NSDictionary* __nullable)info;
 /**
- 监听通知事件
+ Listen for a notification event
  
- @param name 通知名字
- @param action 实现方法
- @param own 监听者
+ @param name notification name
+ @param action method implementing it
+ @param own listener
  */
 +(void)add:(NSString*__nullable)name Action:(SEL)action Own:(id)own;
 
 /**
- 取消通知监听
+ Stop listening for the notification
  
- @param name 通知名字
- @param own 监听者
+ @param name notification name
+ @param own listener
  */
 +(void)remove:(NSString*__nullable)name Own:(id)own;
 
 /**
- 往NSUserDefault存入对象（注意：可变类型对象不适用）。
+ Store an object in NSUserDefault (note: not applicable to mutable objects).
  
- @param objc 对象
- @param key 键值
+ @param objc object
+ @param key key
  */
 +(void)setUser:(id)objc forKey:(NSString*)key;
 
 /**
- 从NSUserDefault取出对象（注意：可变类型对象不适用）。
+ Get an object from NSUserDefault (note: not applicable to mutable objects).
  
- @param key 键值
- @return 返回对象
+ @param key key
+ @return the object
  */
 +(id _Nullable)getUserByKey:(NSString*)key;
 
 /**
- 移除NSUserDefault相对应的对象
+ Remove the corresponding object from NSUserDefault
  
- @param key 键值
+ @param key key
  */
 +(void)removeUserByKey:(NSString*)key;
 
 
 /**
- 延时执行block。
+ Execute a block after a delay.
  
- @param sec 延时时间（秒）
- @param block 代码块
+ @param sec delay time (seconds)
+ @param block code block
  */
 +(void)delay:(double)sec Task:(JL_Action)block;
 
 /**
- 异步执行block。
+ Execute a block asynchronously.
  
- @param block 代码块
+ @param block code block
  */
 +(void)subTask:(JL_Action)block;
 
 /**
- 主线程执行block。
+ Execute a block on the main thread.
  
- @param block 代码块
+ @param block code block
  */
 +(void)mainTask:(JL_Action)block;
 
 
 /**
- 新建定时器
+ Create a new timer
  
- @param sel 执行方法
- @param objc 执行对象
- @param sec 间隔时间（秒）
+ @param sel method to execute
+ @param objc target object
+ @param sec interval (seconds)
  @return NSTimer
  */
 +(NSTimer*)timingStart:(SEL)sel target:(id)objc Time:(NSTimeInterval)sec;
 
 
 /**
- 暂停定时间器
+ Pause the timer
  
- @param timer 定时器指针
+ @param timer Timer pointer
  */
 +(void)timingPause:(__weak NSTimer*)timer;
 
 /**
- 继续定时器
+ Resume the timer
  
- @param timer 定时器指针
+ @param timer Timer pointer
  */
 +(void)timingContinue:(__weak NSTimer*)timer;
 
 
 /**
- 摧毁定时器
+ Destroy the timer
  
- @param timer 定时器指针
+ @param timer Timer pointer
  */
 +(void)timingStop:(__weak NSTimer*)timer;
 
 
 /**
- 在存在的文件路径上，建立新的文件。
+ Create a new file at an existing file path.
  
- @param sPath 沙盒
- @param mPath 中间路径
- @param file 文件名
- @return 完成路径
+ @param sPath Sandbox
+ @param mPath Intermediate path
+ @param file File name
+ @return The completed path
  */
 +(NSString*)createOn:(NSSearchPathDirectory)sPath
           MiddlePath:(NSString*)mPath
                 File:(NSString*)file;
 
 /**
- 列出文件路径
+ List the file path
  
- @param sPath 沙盒
- @param mPath 中间路径
- @param file 文件名
- @return 完整路径
+ @param sPath Sandbox
+ @param mPath Intermediate path
+ @param file File name
+ @return Full path
  */
 +(NSString*)listPath:(NSSearchPathDirectory)sPath
           MiddlePath:(NSString*)mPath
                 File:(NSString*)file;
 
 /**
- *  用途:【查找】一个文件，在你想要的路径下。
- *  @param   sPath     系统路径
- *  @param   mPath     中途路径    -->> @"test1/test2/test3" <<--
- *  @param   file      文件名
+ *  Purpose: [find] a file under the path you want.
+ *  @param   sPath     System path
+ *  @param   mPath     Intermediate path    -->> @"test1/test2/test3" <<--
+ *  @param   file      File name
  */
 +(NSString*)findPath:(NSSearchPathDirectory)sPath
           MiddlePath:(NSString*)mPath
                 File:(NSString*)file;
 
 /**
- *  用途:从Project资源里寻找文件。
- * （先把资源文件添加至工程内的Copy Bundle Resources内。）
- *  @param   file      文件名
- *  @return 该文件的路径。
+ *  Purpose: find a file in the Project resources.
+ * (First add the resource file to Copy Bundle Resources in the project.)
+ *  @param   file      File name
+ *  @return The path of the file.
  */
 +(NSString*)find:(NSString *)file;
 
 /**
- *  是否存在某个路径。
- *  @param   path   文件路径
- *  @return  YES or NO。
+ *  Whether a given path exists.
+ *  @param   path   File path
+ *  @return  YES or NO.
  */
 +(BOOL)isExistsPath:(NSString*)path;
 /**
- 删除文件
- @param path 完整路径
- @return 成功与否
+ Delete a file
+ @param path Full path
+ @return Success or failure
  */
 +(BOOL)removePath:(NSString*)path;
 
 /**
- *  用途:文件夹内文件元素。
- *  @param   path      文件夹路径
+ *  Purpose: file items in a folder.
+ *  @param   path      Folder path
  */
 +(NSArray*)subPaths:(NSString*)path;
 
 /**
- *  用途:解析JSON文件。
- *  @param   path      文件路径
+ *  Purpose: parse a JSON file.
+ *  @param   path      File path
  */
 +(id)JsonPath:(NSString*)path;
 
@@ -304,95 +304,95 @@ typedef void(^JL_Timer_BK)(void);
 +(NSString*)arrayToJson:(NSArray *)array;
 
 /**
- 数据覆盖写进文件
+ Overwrite the file with data
  
- @param data 数据
- @param path 文件路径
- @return 成功与否
+ @param data data
+ @param path File path
+ @return Success or failure
  */
 +(BOOL)writeData:(NSData*)data fillFile:(NSString*)path;
 
 /**
- 数据写进文件的末端
+ Write data to the end of the file
  
- @param data 数据
- @param path 文件路径
+ @param data data
+ @param path File path
  */
 +(void)writeData:(NSData*)data endFile:(NSString*)path;
 
 /**
- 数据写进文件的偏移位置
+ Write data at an offset position in the file
  
- @param data 数据
- @param seek 偏移
- @param path 文件路径
+ @param data data
+ @param seek Offset
+ @param path File path
  */
 +(void)writeData:(NSData*)data Seek:(unsigned long long)seek File:(NSString*)path;
 
 /**
- *  UNICODE 编码字符串(小端)
+ *  UNICODE encoded string (little-endian)
  */
 +(NSString*)stringUnicode:(NSData*)data;
 
 /**
- *  UNICODE 编码字符串(大端)
+ *  UNICODE encoded string (big-endian)
  */
 +(NSString*)stringUnicodeBig:(NSData*)data;
 
 /**
- *  ANSI 编码字符串
+ *  ANSI encoded string
  */
 +(NSString*)stringANSI:(NSData*)data;
 
 /**
- *  GBK 编码字符串
+ *  GBK encoded string
  */
 +(NSString*)stringGBK:(NSData*)data;
 
 /**
- *  大文件传输，长短文件名（移除不必要字符）
+ *  Large file transfer, long and short file names (remove unnecessary characters)
  */
 +(NSData*)stringBigFileWithNeedRemoveUnnecessaryPunctuationCharactersWithString:(NSString*)name withFileNameIndex:(int)fileNameIndex;
 
 
-/// 大文件传输文件名设置
-/// Unicode编码
+/// Large file transfer file name setting
+/// Unicode encoding
 /// - Parameters:
-///   - name: 文件名
+///   - name: file name
 ///   - fileNameIndex: index
-///   - encodeType: 编码格式
+///   - encodeType: Encoding format
 +(NSData *)stringBigFileUnicode:(NSString *)name withFileNameIndex:(int)fileNameIndex WithEncode:(NSStringEncoding) encodeType;
 /**
- * 移除不必要字符  \ / : " < > . 
+ * Remove unnecessary characters  \ / : " < > . 
  */
 +(NSString *)removeUnnecessaryPunctuationCharactersWithString:(NSString *)textString;
 
 /**
- * 名字移除目标字符
- * @param pattern 目标需要移除的字符
+ * Remove target characters from the name
+ * @param pattern Target characters to remove
  * NSString *pattern = @"[/:*?\"<>|]";
- * @param textString 源字符串
+ * @param textString Source string
  */
 +(NSString *)removeCharacters:(NSString*)pattern WithString:(NSString *)textString;
 
 /**
- *  大文件传输，长短文件名
+ *  Large file transfer, long and short file names
  */
 +(NSData*)stringBigFile:(NSString*)name withFileNameIndex:(int)fileNameIndex;
 
 /**
- *  去除特殊字符串
+ *  Strip special characters
  */
 +(NSString*)removeSpecialStrings:(NSString*)name;
 /**
- *  返回时间戳（单位：秒）
+ *  Returns a timestamp (unit: seconds)
  */
 +(long)dateCurrent;
 
 
-/// 把data变成LTV格式
-/// @param type 类型
-/// @param data 数据
+/// Convert data to LTV format
+/// @param type type
+/// @param data data
 +(NSData *)beLtv:(uint8_t)type Data:(NSData*)data;
 
 
@@ -400,8 +400,8 @@ typedef void(^JL_Timer_BK)(void);
 @end
 
 @interface JL_Timer : NSObject
-@property(nonatomic,assign)NSInteger            subTimeout; //超时时间(默认5s)
-@property(nonatomic,assign)NSTimeInterval       subScale;   //默认1.0s
+@property(nonatomic,assign)NSInteger            subTimeout; // Timeout (default 5s)
+@property(nonatomic,assign)NSTimeInterval       subScale;   // Default 1.0s
 -(void)waitForTimeoutResult:(JL_Timer_BK)result;
 -(void)continueTimeout;
 -(void)cancelTimeout;

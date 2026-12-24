@@ -3,7 +3,7 @@
 //  DFUnits
 //
 //  Created by DFung on 16/1/25.
-//  Copyright © 2016年 DFung. All rights reserved.
+//  Copyright © 2016 DFung. All rights reserved.
 //
 
 #import <Foundation/Foundation.h>
@@ -52,30 +52,30 @@ typedef void(^Action)(void);
 +(void)task:(Action)block Times:(int)times;
 
 /**
- *  设置执行代码的最小时间间隔gap。
- *  返回 YES：大于gap，建议继续执行。
- *  返回 NO： 小于gap，建议代码return。
+ *  Sets the minimum time interval (gap) for executing code.
+ *  Returns YES: more than gap has passed; continuing is recommended.
+ *  Returns NO: less than gap has passed; returning from the code is recommended.
  */
 +(BOOL)setMinExecutionGap:(NSTimeInterval)gap;
 
 /**
- *  @how:定时处理.
+ *  @how: Timed processing.
  *  @return   NSTimer
  */
 +(NSTimer*)timingStart:(SEL)sel target:(id)objc Time:(NSTimeInterval)sec;
 
 /**
- *  @how:暂停定时处理.
+ *  @how: Pause timed processing.
  *  @return   NSTimer
  */
 +(void)timingPause:(__weak NSTimer*)timer;
 /**
- *  @how:继续定时处理.
+ *  @how: Resume timed processing.
  *  @return   NSTimer
  */
 +(void)timingContinue:(__weak NSTimer*)timer;
 /**
- *  @how:摧毁定时处理功能.
+ *  @how: Destroy the timed processing function.
  */
 +(void)timingStop:(__weak NSTimer*)timer;
 

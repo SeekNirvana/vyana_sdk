@@ -11,18 +11,18 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-/// TWS设备配置
+/// TWS device configuration
 @interface JLDeviceConfigTws : JLDeviceConfigBasic
 
-/// 是否支持替换提示音
+/// Whether replacing prompt tones is supported
 @property(nonatomic, assign)BOOL isSupportReplaceTipsVoice;
 
-/// 是否支持语音翻译
+/// Whether voice translation is supported
 /// Voice translation
 @property(nonatomic,assign,readonly)BOOL isSupportTranslate;
 
-/// 是否使用A2DP播放
-/// 翻译耳机功能扩展
+/// Whether A2DP is used for playback
+/// Translation earphone function extension
 /// is use A2DP to play
 @property(nonatomic,assign,readonly)BOOL isUseA2DP;
 

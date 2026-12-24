@@ -14,23 +14,23 @@ import JL_BLEKit
 import JLAudioUnitKit
 
 /**
- 语音识别的几个信息
-    1. 状态变化： 准备、识别中、识别完成、结束、出错
-                        进度条，出错信息
-    2. 不同语言支持
+ What speech recognition reports
+    1. State changes: ready, recognizing, recognized, ended, error
+                        Progress and error information
+    2. Support for different languages
 */
 
-/// 语音识别管理器
+/// Speech recognition manager
 private var speechRecognizer: SFSpeechRecognizer?
 private var recognitionRequest: SFSpeechAudioBufferRecognitionRequest?
 private var recognitionTask: SFSpeechRecognitionTask?
 private var audioEngine: AVAudioEngine?
 
-// MARK: - 语音识别
+// MARK: - Speech recognition
 extension YcProductPlugin {
     
     
-    /// 设置设备监听
+    /// Set the device listeners
     public func setupJLAudioDataObserver() {
         
 //        NotificationCenter.default.addObserver(
@@ -40,7 +40,7 @@ extension YcProductPlugin {
 //            object: nil
 //        )
 //        
-//        // 杰理手表切换
+//        // JieLi watch face switched
 //        NotificationCenter.default.addObserver(
 //            self,
 //            selector: #selector(receiveJLAudioCompleteData(_:)),
@@ -72,15 +72,15 @@ extension YcProductPlugin {
        
     
     @objc private func reciveJLAudioStateData(_ notification: Notification) {
-        // 1. 校验必要数据（设备存在 + 通知有userInfo）
+        // 1. Check the data needed (there is a device, and the notification has userInfo)
         guard let info = notification.userInfo as? [String: Any],
               let currentDevice = YCProduct.shared.currentPeripheral else {
-            print("杰理音频状态事件：设备未连接或通知数据为空")
+            print("JieLi audio state event: no device connected, or the notification has no data")
             return
         }
         
-        // 2. 从通知中解析录音状态
-        let stateString = info["state"] as? String ?? "未知"
+        // 2. Read the recording state from the notification
+        let stateString = info["state"] as? String ?? "Unknown"
         eventSink?([
             NativeEventType.deviceJLAudioState: [
                 "state" : stateString
@@ -88,32 +88,32 @@ extension YcProductPlugin {
         ])
     }
 
-    // MARK: - 杰理音频结果完成监听方法
+    // MARK: - JieLi audio result finished
     @objc private func receiveJLAudioCompleteData(_ notification: Notification) {
-        // 1. 校验必要数据
+        // 1. Check the data needed
         guard let info = notification.userInfo as? [String: Any],
               let currentDevice = YCProduct.shared.currentPeripheral else {
-            print("杰理音频结果事件：设备未连接或通知数据为空")
+            print("JieLi audio result event: no device connected, or the notification has no data")
             return
         }
         
-        // 2. 解析录音结果的所有字段
-        let text = info["text"] as? String ?? "无识别结果"
-        let wavFilePath = info["wavFilePath"] as? String ?? "无WAV路径"
-        let opusFilePath = info["opusFilePath"] as? String ?? "无OPUS路径"
+        // 2. Read all the fields of the recording result
+        let text = info["text"] as? String ?? "No recognition result"
+        let wavFilePath = info["wavFilePath"] as? String ?? "No WAV path"
+        let opusFilePath = info["opusFilePath"] as? String ?? "No OPUS path"
         let isDeviceInitiated = info["isDeviceInitiated"] as? Bool ?? false
         let error = info["error"] as? String ?? ""
         
-        // 3. 构造事件字典（和状态事件格式对齐，便于Flutter统一解析）
+        // 3. Build the event dictionary (same format as the state event, so that Flutter parses both the same way)
         let resultDict: [String: Any] = [
-            "text": text,                  // 识别文本
-            "wavFilePath": wavFilePath,    // WAV文件路径
-            "opusFilePath": opusFilePath,  // OPUS文件路径
-            "isDeviceInitiated": isDeviceInitiated, // 是否设备触发
-            "error": error,                // 错误信息（空则无错误）
+            "text": text,                  // Recognized text
+            "wavFilePath": wavFilePath,    // Path of the WAV file
+            "opusFilePath": opusFilePath,  // Path of the OPUS file
+            "isDeviceInitiated": isDeviceInitiated, // Whether the device triggered it
+            "error": error,                // Error information (empty if there was no error)
         ]
         
-        // 4. 发送结果事件到Flutter
+        // 4. Send the result event to Flutter
         eventSink?([
             NativeEventType.deviceJLAudioComplete: [
                 "resultDict" : resultDict

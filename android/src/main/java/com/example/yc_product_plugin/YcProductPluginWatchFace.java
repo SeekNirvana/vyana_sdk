@@ -36,7 +36,7 @@ public class YcProductPluginWatchFace {
 
 
     /**
-     * 查询表盘信息
+     * Query the watch faces
      *
      * @param arguments
      * @param result
@@ -56,7 +56,7 @@ public class YcProductPluginWatchFace {
                     ArrayList dials = (ArrayList) hashMap.get("dials");
                     ArrayList customDials = (ArrayList) hashMap.get("customDials");
 
-                    // 合并表盘
+                    // Merge the watch faces
                     ArrayList list = new ArrayList();
                     list.addAll(dials);
                     list.addAll(customDials);
@@ -96,7 +96,7 @@ public class YcProductPluginWatchFace {
 
 
     /**
-     * 切换表盘
+     * Switch the watch face
      *
      * @param arguments
      * @param result
@@ -118,7 +118,7 @@ public class YcProductPluginWatchFace {
     }
 
     /**
-     * 切换表盘
+     * Switch the watch face
      *
      * @param arguments
      * @param result
@@ -142,7 +142,7 @@ public class YcProductPluginWatchFace {
 
 
     /**
-     * 下载表盘
+     * Download a watch face
      *
      * @param arguments
      * @param result
@@ -184,14 +184,14 @@ public class YcProductPluginWatchFace {
                 @Override
                 public void onDataResponse(int i, float v, HashMap hashMap) {
 
-                    // 主线程执行
+                    // Run on the main thread
                     handler.post(new Runnable() {
                         @Override
                         public void run() {
 
                             if (0 == i && hashMap != null) {
 
-                                // 获取进度
+                                // Get the progress
                                 int type = (int) hashMap.get("dataType");
                                 if (type == Constants.DATATYPE.WatchDialProgress) {
 
@@ -235,7 +235,7 @@ public class YcProductPluginWatchFace {
     }
 
     /**
-     * 查询文件内容
+     * Query the content of the file
      *
      * @param arguments
      * @param result
@@ -322,7 +322,7 @@ public class YcProductPluginWatchFace {
     }
 
     /**
-     * 安装自定义表盘
+     * Install a custom watch face
      *
      * @param methodChannel
      * @param handler
@@ -352,7 +352,7 @@ public class YcProductPluginWatchFace {
         int greenColor = (int) list.get(7);
         int blueColor = (int) list.get(8);
 
-        // 将颜色分量转换为RGB565格式
+        // Convert the color components to RGB565
         int red565 = ((redColor & 0xFF) >> 3) & 0x1F;
         int green565 = ((greenColor & 0xFF) >> 2) & 0x3F;
         int blue565 = ((blueColor & 0xFF) >> 3) & 0x1F;
@@ -360,13 +360,13 @@ public class YcProductPluginWatchFace {
         int rgb565 = (red565 << 11) | (green565 << 5) | blue565;
 
 
-        // 先删除表盘
+        // Delete the watch face first
         YCBTClient.watchDialDelete(dialID, new BleDataResponse() {
             @Override
             public void onDataResponse(int i, float v, HashMap hashMap) {
 
 
-// 重新安装表盘
+// Install the watch face again
                 YCBTClient.setDialCustomize(
                         context,
                         backgroundPath,
@@ -436,7 +436,7 @@ public class YcProductPluginWatchFace {
 
 
     /**
-     * 切换表盘
+     * Switch the watch face
      *
      * @param arguments
      * @param result
@@ -460,7 +460,7 @@ public class YcProductPluginWatchFace {
 
 
     /**
-     * 删除表盘
+     * Delete a watch face
      *
      * @param arguments
      * @param result
@@ -483,7 +483,7 @@ public class YcProductPluginWatchFace {
 
 
     /**
-     * 安装杰理表盘
+     * Install a JieLi watch face
      *
      * @param methodChannel
      * @param handler
@@ -524,14 +524,14 @@ public class YcProductPluginWatchFace {
                 @Override
                 public void onDataResponse(int i, float v, HashMap hashMap) {
 
-                    // 主线程执行
+                    // Run on the main thread
                     handler.post(new Runnable() {
                         @Override
                         public void run() {
 
                             if (0 == i && hashMap != null) {
 
-                                // 获取进度
+                                // Get the progress
                                 int type = (int) hashMap.get("dataType");
                                 if (type == Constants.DATATYPE.WatchDialProgress) {
 
@@ -574,7 +574,7 @@ public class YcProductPluginWatchFace {
 
 
     /**
-     * 获取设备显示参数
+     * Get the device's display parameters
      *
      * @param arguments
      * @param result
@@ -627,7 +627,7 @@ public class YcProductPluginWatchFace {
 
 
     /**
-     * 安装杰理表盘
+     * Install a JieLi watch face
      *
      * @param methodChannel
      * @param handler

@@ -2,7 +2,7 @@
 //  DFCircleTextView.h
 //
 //  Created by DFung on 2017/6/15.
-//  Copyright © 2017年 DFung All rights reserved.
+//  Copyright © 2017 DFung All rights reserved.
 //
 
 #import <UIKit/UIKit.h>

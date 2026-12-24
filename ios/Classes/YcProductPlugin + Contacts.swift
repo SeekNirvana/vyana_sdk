@@ -10,18 +10,18 @@ import Flutter
 import YCProductSDK
 
 
-/// 发送通讯录下标
+/// Send the contact's index
 private var sendContactIndex = 0
 
-/// 通讯录列表
+/// Contact list
 private var contactList = [[String : String]]()
 
 
-// MARK: - 普通通讯录
+// MARK: - Ordinary contacts
 extension YcProductPlugin {
     
     
-    /// 发送通讯录信息
+    /// Send the contacts
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -37,7 +37,7 @@ extension YcProductPlugin {
         
         contactList = list
         
-        // 启动通讯录
+        // Start the contacts sync
         YCProduct.startSendAddressBook { [weak self] state, response in
             
             guard state == .succeed else {
@@ -52,7 +52,7 @@ extension YcProductPlugin {
     }
     
     
-    /// 发送详细信息
+    /// Send the details
     private func sendContactDetailInfo(_ result: @escaping FlutterResult) {
     
         if sendContactIndex >= contactList.count {
@@ -75,10 +75,10 @@ extension YcProductPlugin {
             return
         }
         
-        // 详细发送数据
+        // Send the detailed data
         let item = contactList[sendContactIndex]
         
-        // 开始发送
+        // Start sending
         YCProduct.sendAddressBook(
             phone: (item["phone"] ?? ""),
             name: (item["name"] ?? "")
@@ -92,7 +92,7 @@ extension YcProductPlugin {
                 return
             }
 
-            // 开始下一个
+            // Start the next one
             sendContactIndex += 1
             self.sendContactDetailInfo(result)
         }
@@ -100,10 +100,10 @@ extension YcProductPlugin {
     
 }
 
-// MARK: - 杰理通讯录
+// MARK: - JieLi contacts
 extension YcProductPlugin {
     
-    /// 查询杰理通讯录
+    /// Query the JieLi contacts
     public func queryJieLiDeviceContacts(
         _ arguments: Any?,
         result: @escaping FlutterResult
@@ -128,7 +128,7 @@ extension YcProductPlugin {
     }
     
     
-    /// 更新杰理通讯录
+    /// Update the JieLi contacts
     public func updateJieLiDeviceContacts(
         _ arguments: Any?,
         result: @escaping FlutterResult

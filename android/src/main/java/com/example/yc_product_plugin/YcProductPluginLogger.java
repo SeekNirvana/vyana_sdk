@@ -51,7 +51,7 @@ import io.flutter.embedding.engine.plugins.activity.ActivityPluginBinding;
 public class YcProductPluginLogger {
 
     /**
-     * 获取日志文件
+     * Get the log files
      *
      * @param arguments
      * @param result
@@ -73,17 +73,17 @@ public class YcProductPluginLogger {
     }
 
     /**
-     * 获取杰理日志文件
+     * Get the JieLi log file
      *
      * @param arguments
      * @param result
      */
     public static void getJLDeviceLogFilePath(Context context, Object arguments, @NonNull MethodChannel.Result result) {
 
-        // 日志名称
-        // 安卓+设备类型+mac地址+固件版本号+yclogs
-        // 安卓+设备类型+mac地址+固件版本号+杰理
-        // 安卓+设备类型+mac地址+固件版本号
+        // Log name
+        // Android + device type + MAC address + firmware version + yclogs
+        // Android + device type + MAC address + firmware version + JieLi
+        // Android + device type + MAC address + firmware version
         String lastBindDeviceMac = YCBTClient.getLastBindDeviceMac();
         String bindDeviceVersion = YCBTClient.getBindDeviceVersion();
         String macStr = lastBindDeviceMac.replace(":", "");
@@ -92,9 +92,9 @@ public class YcProductPluginLogger {
 
         String name = "Android_" + type + "_" + macStr + "_" + split[0] + "@" + split[1];
 
-        File ycfile = LogToFileUtils.getLogFile(name + "_yclogs.txt");// SDK日志文件
+        File ycfile = LogToFileUtils.getLogFile(name + "_yclogs.txt");// SDK log file
 
-        String jlLogName = name;// 杰理日志名称
+        String jlLogName = name;// JieLi log name
 
         WatchManager.getInstance().getLog(new BleDataResponse() {
             @Override
@@ -121,17 +121,17 @@ public class YcProductPluginLogger {
     }
 
     /**
-     * 获取设备日志文件
+     * Get the device's log file
      *
      * @param arguments
      * @param result
      */
     public static void getDeviceLogFilePath(Context context, Object arguments, @NonNull MethodChannel.Result result) {
 
-        // 日志名称
-        // 安卓+设备类型+mac地址+固件版本号+yclogs
-        // 安卓+设备类型+mac地址+固件版本号+杰理
-        // 安卓+设备类型+mac地址+固件版本号
+        // Log name
+        // Android + device type + MAC address + firmware version + yclogs
+        // Android + device type + MAC address + firmware version + JieLi
+        // Android + device type + MAC address + firmware version
         String lastBindDeviceMac = YCBTClient.getLastBindDeviceMac();
         String bindDeviceVersion = YCBTClient.getBindDeviceVersion();
         String macStr = lastBindDeviceMac.replace(":", "");
@@ -140,8 +140,8 @@ public class YcProductPluginLogger {
 
         String name = "Android_" + type + "_" + macStr + "_" + split[0] + "@" + split[1];
 
-        String deviceLogName = name + ".txt";// 设备日志
-        String logFilePath = getLogFilePath(context);// 设备日志目录
+        String deviceLogName = name + ".txt";// Device log
+        String logFilePath = getLogFilePath(context);// Folder for the device logs
 
         YCBTClient.getDeviceLog(0, new BleDataResponse() {
             @Override
@@ -182,19 +182,19 @@ public class YcProductPluginLogger {
 
     public static String getLogFilePath(Context mContext) {
         File file;
-        // 判断是否有SD卡或者外部存储器
+        // Check for an SD card or other external storage
         if (Environment.getExternalStorageState().equals(Environment.MEDIA_MOUNTED)) {
-            // 有SD卡则使用SD - PS:没SD卡但是有外部存储器，会使用外部存储器
-            // SD\Android\data\包名\files\Log\logs.txt
+            // Use the SD card if there is one. Without an SD card but with other external storage, that is used
+            // SD\Android\data\<package name>\files\Log\logs.txt
             file = new File(mContext.getExternalFilesDir("YCLog").getPath() + "/");
             //           Log.e(MY_TAG, " Storage " + file.getAbsolutePath());
         } else {
-            // 没有SD卡或者外部存储器，使用内部存储器
-            // \data\data\包名\files\Log\logs.txt
+            // Without an SD card or external storage, use the internal storage
+            // \data\data\<package name>\files\Log\logs.txt
             file = new File(mContext.getFilesDir().getPath() + "/YCLog/");
-            //           Log.e(MY_TAG, " 内部存储器 " + file.getAbsolutePath());
+            //           Log.e(MY_TAG, " internal storage " + file.getAbsolutePath());
         }
-        // 若目录不存在则创建目录
+        // Create the folder if it does not exist
         if (!file.exists()) {
             file.mkdir();
         }
@@ -233,7 +233,7 @@ public class YcProductPluginLogger {
 
 
     /**
-     * 清除SDK日志文件
+     * Clear the SDK log files
      *
      * @param arguments
      * @param result
@@ -261,7 +261,7 @@ public class YcProductPluginLogger {
 
 //                String log_path="";
 //
-//                if (Build.VERSION.SDK_INT > Build.VERSION_CODES.KITKAT) {//4.4以后
+//                if (Build.VERSION.SDK_INT > Build.VERSION_CODES.KITKAT) {// after 4.4
 //                    log_path = getFilePathFromUri(context,uri);
 //                } else {
 //                    log_path = getFilePathFromUri(context,uri);
@@ -313,7 +313,7 @@ public class YcProductPluginLogger {
            //     PendingIntent pendingIntent = PendingIntent.getActivity(context, 0, intent, android.os.Build.VERSION.SDK_INT >= 31?PendingIntent.FLAG_IMMUTABLE:PendingIntent.FLAG_UPDATE_CURRENT);
              //   pendingIntent.send();
             } catch (ActivityNotFoundException e) {
-                Toast.makeText(context, "发送失败！", Toast.LENGTH_SHORT).show();
+                Toast.makeText(context, "Sending failed!", Toast.LENGTH_SHORT).show();
                 e.printStackTrace();
             } catch (Exception e) {
                 e.printStackTrace();
@@ -388,7 +388,7 @@ public class YcProductPluginLogger {
         return "com.android.providers.media.documents".equals(uri.getAuthority());
     }
 
-    //获取文件的真实路径
+    // Get the real path of a file
     public static String getRealPathFromURI(Context context,Uri contentUri) {
         String res = null;
         String[] proj = { MediaStore.Images.Media.DATA };

@@ -27,7 +27,7 @@ rootProject.allprojects {
         google()
         mavenCentral()
 
-        // 配置依赖文件库
+        // Library dependencies
         flatDir{
             dirs project(':vyana_sdk').file('libs')
         }
@@ -90,7 +90,7 @@ android {
         }
     }
 
-    // 导入 .so库
+    // Import the .so libraries
     sourceSets {
         main {
             jniLibs.srcDirs = ['libs']
@@ -100,7 +100,7 @@ android {
 
 dependencies {
 
-    // 配置引入 aar
+    // Import the AAR files
     api(name:"AliAgent-release-4.2.1",ext:"aar")
     api(name:"BmpConvert_V1.6.0_10604-release",ext:"aar")
 
@@ -114,16 +114,16 @@ dependencies {
     api(name:"ycbtsdk-release",ext:"aar")
 
 
-    // jar 简写
+    // Short form for jars
     api fileTree(dir: 'libs', include: ['*.jar'])
 
-    //解决Duplicate class kotlin.collections.jdk8.CollectionsJDK8Kt found in modules kotlin-stdlib-1.8.10
+    // Fixes: Duplicate class kotlin.collections.jdk8.CollectionsJDK8Kt found in modules kotlin-stdlib-1.8.10
     api(platform("org.jetbrains.kotlin:kotlin-bom:1.8.0"))
 
-    // 52832 的升级包
+    // Upgrade package for the 52832
     api 'no.nordicsemi.android:dfu:2.4.0'
 
-    // 引入Gson解析
+    // Gson, for parsing
     api 'com.google.code.gson:gson:2.8.6'
     api "com.squareup.okhttp3:okhttp:4.4.0"
     api 'org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.1.0'

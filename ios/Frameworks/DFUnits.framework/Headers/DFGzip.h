@@ -3,7 +3,7 @@
 //  DFUnits
 //
 //  Created by DFung on 2016/12/13.
-//  Copyright © 2016年 DFung. All rights reserved.
+//  Copyright © 2016 DFung. All rights reserved.
 //
 
 #import <Foundation/Foundation.h>
@@ -12,12 +12,12 @@
 
 
 /**
- *  Gzip 解压(Need Include => libz.1.2.8.tbd)
+ *  Gzip decompression (Need Include => libz.1.2.8.tbd)
  */
 +(NSData *)uncompressZippedData:(NSData *)compressedData;
 
 /**
- *  Gzip 压缩(Need Include => libz.1.2.8.tbd)
+ *  Gzip compression (Need Include => libz.1.2.8.tbd)
  */
 +(NSData *)gzipData:(NSData *)pUncompressedData;
 

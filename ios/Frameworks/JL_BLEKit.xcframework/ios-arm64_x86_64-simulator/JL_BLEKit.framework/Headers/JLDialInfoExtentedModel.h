@@ -12,41 +12,41 @@ NS_ASSUME_NONNULL_BEGIN
 
 @class JL_ManagerM;
 
-/// 设备表盘拓展信息
+/// Device watch face extension information
 /// device dial information extended model
 @interface JLDialInfoExtentedModel : NSObject
 
 
-/// 屏幕形状
+/// Screen shape
 /// shape of screen
-/// 默认形状 0x01
+/// Default shape 0x01
 /// default 0x01 circular
-/// 0x01 - 圆形 circular
-/// 0x02 - 矩形 rectangle
-/// 0x03 - 圆角矩形 rounded rectangle
+/// 0x01 - circular
+/// 0x02 - rectangle
+/// 0x03 - rounded rectangle
 @property(nonatomic, assign) uint8_t shape;
 
 
-/// 圆形半径
+/// Circle radius
 /// radius of circle
 @property(nonatomic, assign) CGFloat radius;
 
-/// 背景颜色
+/// Background color
 /// background color
 /// default is clean color
 @property(nonatomic, strong) UIColor *backgroundColor;
 
-/// 屏幕尺寸
-/// 此项默认值为（240 * 240）
+/// Screen size
+/// The default value of this item is (240 * 240)
 /// default is (240 * 240)
 /// device screen sice
 @property(nonatomic, assign) CGSize size;
 
 
-/// 初始化
+/// Initialize
 /// initialize
-/// - Parameter data: 数据 data
-/// - Returns: 实例
+/// - Parameter data: data
+/// - Returns: instance
 -(instancetype)initWithData:(NSData *)data Manager:(JL_ManagerM*)manager;
 
 @end

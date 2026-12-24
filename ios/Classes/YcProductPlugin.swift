@@ -11,22 +11,22 @@ import iOSDFULibrary
 
 public class YcProductPlugin: NSObject, FlutterPlugin, FlutterStreamHandler {
     
-    /// ecg算法工具类
+    /// ECG algorithm helper
     public var ecgAlgorithmManager = YCECGManager()
     
-    /// 当前ECG数据的前一个
+    /// The ECG value before the current one
     public var previousData: Float = 0
     
-    /// 当前ECG数据的上一个的上一个
+    /// The ECG value two before the current one
     public var previousPreviousData: Float = 0
     
-    /// ECG数量
+    /// Number of ECG values
     public var ecgDataCount: Int = 0
     
     public override init() {
         super.init()
         
-      // 只监听一次
+      // Listen only once
       setupDeviceObserver()
     }
     
@@ -62,13 +62,13 @@ public class YcProductPlugin: NSObject, FlutterPlugin, FlutterStreamHandler {
         self.methodChannel = methodChannel
     }
     
-    // 方法调用
+    // Method call
     public func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
         
         matchMethodCall(call, result: result)
     }
     
-    // MARK: - 监听
+    // MARK: - Listeners
     public func onListen(withArguments arguments: Any?, eventSink events: @escaping FlutterEventSink) -> FlutterError? {
         
         eventSink = events
@@ -86,28 +86,28 @@ public class YcProductPlugin: NSObject, FlutterPlugin, FlutterStreamHandler {
 }
 
 
-// MARK: - eventChannel 通道
+// MARK: - eventChannel
 extension YcProductPlugin {
     
-    /// 设置监听
+    /// Set the listeners
     private func setupDeviceObserver() {
         
         NotificationCenter.default.removeObserver(self)
         
-        // 监听蓝牙状态
+        // Listen for the Bluetooth state
         setupDeviceStateObserver()
         
-        // 监听设备操作状态
+        // Listen for device actions
         setupDeviceControlObserver()
         
-        // 监听实时数据
+        // Listen for real-time data
         setupDeviceRealDataObserver()
         
-        // 监听杰理语音识别数据
+        // Listen for JieLi speech recognition data
         setupJLAudioDataObserver()
     }
     
-    /// 转换状态码
+    /// Convert the status code
     /// - Parameter state: <#state description#>
     /// - Returns: <#description#>
     public func convertFlutterState(_ state: YCProductState) -> Int {
@@ -129,10 +129,10 @@ extension YcProductPlugin {
     }
 }
 
-// MARK: - methodChannel 通信
+// MARK: - methodChannel
 extension YcProductPlugin {
     
-    /// 处理不同的方法
+    /// Handle each method
     /// - Parameters:
     ///   - call: <#call description#>
     ///   - result: <#result description#>
@@ -140,7 +140,7 @@ extension YcProductPlugin {
         
         switch call.method {
             
-            // MARK: - 初始化
+            // MARK: - Initialization
         case "getPlatformVersion":
             result("iOS " + UIDevice.current.systemVersion)
             
@@ -165,13 +165,16 @@ extension YcProductPlugin {
         case "connectDevice":
             connectDevice(call.arguments, result: result)
             
+        case "reconnectDevice":
+            reconnectDevice(call.arguments, result: result)
+            
         case "disconnectDevice":
             disConnectDevice(call.arguments, result: result)
             
         case "getDeviceFeature":
             getDeviceFeature(call.arguments, result: result)
             
-            // MARK: - 查询与删除健康历数据
+            // MARK: - Querying and deleting the health history
             
         case "queryDeviceHealthData":
             queryDeviceHealthData(call.arguments, result: result)
@@ -179,7 +182,7 @@ extension YcProductPlugin {
         case "deleteDeviceHealthData":
             deleteDeviceHealthData(call.arguments, result: result)
             
-            // MARK: - 查询部分
+            // MARK: - Queries
             
         case "queryDeviceBasicInfo":
             queryDeviceBasicInfo(call.arguments, result: result)
@@ -193,7 +196,7 @@ extension YcProductPlugin {
         case "queryDeviceMCU":
             queryDeviceMCU(call.arguments, result: result)
             
-            // MARK: - 设置部分
+            // MARK: - Settings
         case "setDeviceSyncPhoneTime":
             setDeviceSyncPhoneTime(call.arguments, result: result)
             
@@ -371,7 +374,7 @@ extension YcProductPlugin {
         case "deviceUpgrade":
             deviceUpgrade(call.arguments, result: result)
             
-            // MARK: - 表盘操作
+            // MARK: - Watch faces
         case "queryWatchFaceInfo":
             queryWatchFaceInfo(call.arguments, result: result)
             
@@ -451,7 +454,7 @@ extension YcProductPlugin {
             
             
 
-        // MARK: - 语音识别
+        // MARK: - Speech recognition
         case "startSpeechRecognition":
             startSpeechRecognition(result: result)
             
@@ -467,10 +470,10 @@ extension YcProductPlugin {
 }
  
 
-// MARK: - 工具代码
+// MARK: - Tools
 extension YcProductPlugin {
     
-    /// 圆角图片
+    /// Image with rounded corners
     public static func circleImage(
         _ srcImage: UIImage,
         borderColor: UIColor,

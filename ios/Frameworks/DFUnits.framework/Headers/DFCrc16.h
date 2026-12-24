@@ -3,7 +3,7 @@
 //  DFUnits
 //
 //  Created by DFung on 2017/3/6.
-//  Copyright © 2017年 DFung. All rights reserved.
+//  Copyright © 2017 DFung. All rights reserved.
 //
 
 #import <Foundation/Foundation.h>
@@ -15,18 +15,18 @@
 
 @interface DFCrc16 : NSObject
 /**
- *  单独Crc16值.
+ *  Standalone Crc16 value.
  */
 +(uint16_t)didCrc16:(uint8_t*)pt
              Length:(uint16_t)len;
 /**
- *  累加Crc16值.
+ *  Accumulated Crc16 value.
  */
 +(uint16_t)didCrc16All:(uint8_t*)pt
                 Length:(uint16_t)len
               CrcValue:(uint16_t)value;
 /**
- *  清除Crc值.
+ *  Clear the Crc value.
  */
 +(void)didResetCrc;
 

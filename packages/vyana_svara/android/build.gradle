@@ -1,0 +1,56 @@
+group 'com.seeknirvana.vyana_svara'
+version '3.0.0'
+
+// The app resolves this package's local AAR too, so the folder is added to every project.
+rootProject.allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        flatDir {
+            dirs project(':vyana_svara').file('libs')
+        }
+    }
+}
+
+apply plugin: 'com.android.library'
+
+// Recent Flutter versions apply Kotlin to plugins themselves, and AGP 9 has it
+// built in. Cover the rest.
+if (extensions.findByName('kotlin') == null) {
+    pluginManager.apply('kotlin-android')
+}
+
+android {
+    namespace 'com.seeknirvana.vyana_svara'
+
+    // Required by the ring SDK's AAR metadata (minCompileSdk 36).
+    compileSdk 36
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    defaultConfig {
+        minSdk 26
+        consumerProguardFiles 'consumer-rules.pro'
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+dependencies {
+    api(name: 'jy-ring-android-0.3.1', ext: 'aar')
+    // The ring SDK's one Maven dependency; a flatDir AAR does not bring its own.
+    api 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
+
+    testImplementation 'junit:junit:4.13.2'
+}

@@ -1,0 +1,804 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.3.3 effective-5.10 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)
+// swift-module-flags: -target arm64-apple-ios15.0 -enable-objc-interop -enable-library-evolution -swift-version 5 -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name JyBleSdk
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.3.3
+import CryptoKit
+import Foundation
+import Swift
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+final public class JyRecordingAudioDecoder : @unchecked Swift.Sendable {
+  public init() throws
+  final public func decode(packet: Foundation.Data) throws -> Foundation.Data
+  final public func dispose()
+  @objc deinit
+}
+final public class JyOpusPcmEncoderSession : @unchecked Swift.Sendable {
+  public static let pcmFrameBytes: Swift.Int
+  public static let samplesPerFrame: Swift.Int
+  public static let packetBytes: Swift.Int
+  public static let sampleRateHz: Swift.Int
+  public static let frameDurationMilliseconds: Swift.Int
+  final public let encoderLookaheadSamples: Swift.Int
+  final public var preSkip48k: Swift.Int {
+    get
+  }
+  public init() throws
+  final public func encode(pcm16LeFrame640Bytes: Foundation.Data) throws -> Foundation.Data
+  final public var requiredTailFrameCount: Swift.Int {
+    get
+  }
+  final public func dispose()
+  @objc deinit
+}
+@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers final public class JyRingClient : ObjectiveC.NSObject, @unchecked Swift.Sendable {
+  public static let defaultConnectionTimeoutMilliseconds: Swift.Int
+  public static let defaultRecordingDownloadInactivityTimeoutMilliseconds: Swift.Int
+  @objc override convenience dynamic public init()
+  @objc deinit
+  final public func makeEventStream() -> _Concurrency.AsyncStream<JyBleSdk.RingEvent>
+  final public func bluetoothAvailability() -> JyBleSdk.BluetoothAvailability
+  final public func currentConnectionState() -> JyBleSdk.RingConnectionState
+  final public func hasCurrentHIDGattService() -> Swift.Bool
+  final public func currentLiveMeasurementState(_ kind: JyBleSdk.RingLiveMeasurementKind) -> JyBleSdk.RingLiveMeasurementState
+  final public func startScanning() throws
+  final public func stopScanning()
+  final public func connect(to deviceID: Foundation.UUID, timeoutMilliseconds: Swift.Int = JyRingClient.defaultConnectionTimeoutMilliseconds) async throws
+  final public func reconnect(timeoutMilliseconds: Swift.Int = JyRingClient.defaultConnectionTimeoutMilliseconds) async throws
+  final public func disconnect() async
+  final public func startLocalRecording() async throws
+  final public func readDeviceSummary(timeoutMilliseconds: Swift.Int = 5_000) async throws -> JyBleSdk.RingDeviceSummary
+  final public func readCapabilities(timeoutMilliseconds: Swift.Int = 5_000) async throws -> JyBleSdk.RingCapabilities
+  final public func startHeartRateMeasurement(timeoutMilliseconds: Swift.Int = 5_000) async throws
+  final public func stopHeartRateMeasurement(timeoutMilliseconds: Swift.Int = 5_000) async throws
+  final public func startBloodOxygenMeasurement(timeoutMilliseconds: Swift.Int = 5_000) async throws
+  final public func stopBloodOxygenMeasurement(timeoutMilliseconds: Swift.Int = 5_000) async throws
+  final public func startStressMeasurement(timeoutMilliseconds: Swift.Int = 5_000) async throws
+  final public func stopStressMeasurement(timeoutMilliseconds: Swift.Int = 5_000) async throws
+  final public func startTemperatureMeasurement(timeoutMilliseconds: Swift.Int = 5_000) async throws
+  final public func stopTemperatureMeasurement(timeoutMilliseconds: Swift.Int = 5_000) async throws
+  final public func readCurrentStep(timeoutMilliseconds: Swift.Int = 5_000) async throws -> JyBleSdk.RingCurrentStep
+  final public func readAutoMeasurement(_ metric: JyBleSdk.RingAutoMeasurementMetric, timeoutMilliseconds: Swift.Int = 5_000) async throws -> JyBleSdk.RingAutoMeasurementSchedule
+  @discardableResult
+  final public func setAutoMeasurement(_ metric: JyBleSdk.RingAutoMeasurementMetric, schedule: JyBleSdk.RingAutoMeasurementSchedule, timeoutMilliseconds: Swift.Int = 5_000) async throws -> JyBleSdk.RingAutoMeasurementSchedule
+  final public func readReminderSettings(timeoutMilliseconds: Swift.Int = 5_000) async throws -> JyBleSdk.RingReminderSettings
+  final public func setIncomingCallReminderEnabled(_ enabled: Swift.Bool, timeoutMilliseconds: Swift.Int = 5_000) async throws -> JyBleSdk.RingReminderUpdateResult
+  final public func readCombinedHealthHistory(dayOffset: Swift.Int, timeoutMilliseconds: Swift.Int = 15_000) async throws -> JyBleSdk.RingHealthHistoryDay
+  final public func readSevenDayHealthHistory(timeoutMillisecondsPerDay: Swift.Int = 15_000, onProgress: (@Sendable (Swift.Int, JyBleSdk.RingHealthHistoryDay?) -> Swift.Void)? = nil) async throws -> [JyBleSdk.RingHealthHistoryDay]
+  final public func readBrightnessPercent(timeoutMilliseconds: Swift.Int = 5_000) async throws -> Swift.Int
+  final public func setBrightnessPercent(_ brightnessPercent: Swift.Int, timeoutMilliseconds: Swift.Int = 5_000) async throws -> Swift.Int
+  final public func setCameraMode(enabled: Swift.Bool, timeoutMilliseconds: Swift.Int = 5_000) async throws
+  final public func setShortVideoControl(enabled: Swift.Bool, timeoutMilliseconds: Swift.Int = 5_000) async throws -> Swift.Bool
+  final public func queryShortVideoControl(timeoutMilliseconds: Swift.Int = 5_000) async throws -> Swift.Bool
+  final public func beginIncomingCall(displayText: Swift.String, timeoutMilliseconds: Swift.Int = 5_000) async throws -> JyBleSdk.RingCallSession
+  final public func updateCall(_ call: JyBleSdk.RingCallSession, state: JyBleSdk.RingCallState, timeoutMilliseconds: Swift.Int = 5_000) async throws
+  final public func queryRecordingState(timeoutMilliseconds: Swift.Int = 5_000) async throws -> JyBleSdk.RingRecordingState
+  final public func setRingMicSessionFactory(_ factory: JyBleSdk.RingMicSessionFactory?) throws
+  final public var longPressAudioSource: JyBleSdk.LongPressAudioSource {
+    get
+  }
+  final public func setLongPressAudioSource(_ source: JyBleSdk.LongPressAudioSource) throws
+  final public func notifyVoiceProcessingCompleted(_ operation: JyBleSdk.VoiceProcessingOperation, timeoutMilliseconds: Swift.Int = 5_000) async throws
+  final public func stopLocalRecording(timeoutMilliseconds: Swift.Int = 5_000) async throws
+  final public func queryOfflineRecordingFileCount(timeoutMilliseconds: Swift.Int = 5_000) async throws -> Swift.Int
+  final public func downloadOldestRecording(processedRawDestination: Foundation.URL, timeoutMilliseconds: Swift.Int = JyRingClient.defaultRecordingDownloadInactivityTimeoutMilliseconds, onProgress: JyBleSdk.RecordingDownloadProgressListener? = nil, listener: @escaping JyBleSdk.RecordingAudioProcessingListener) async throws -> JyBleSdk.RecordingDownloadResult
+  final public func cancelOfflineRecordingUpload(timeoutMilliseconds: Swift.Int = 5_000) async throws
+  final public func clearSystemBluetoothBindingInfo(timeoutMilliseconds: Swift.Int = 5_000) async throws -> JyBleSdk.RingBindingClearResult
+  final public func performMaintenance(_ action: JyBleSdk.RingMaintenanceAction, timeoutMilliseconds: Swift.Int = 30_000) async throws -> JyBleSdk.RingMaintenanceResult
+  final public func recordingAudioProcessingAvailability() -> JyBleSdk.RecordingAudioProcessingAvailability
+  final public func makeRecordingAudioDecoder() throws -> JyBleSdk.JyRecordingAudioDecoder
+  final public func createOpusPcmEncoderSession() throws -> JyBleSdk.JyOpusPcmEncoderSession
+  final public func updateFirmware(_ firmware: Foundation.Data, userAuthorized: Swift.Bool, onProgress: (@Sendable (JyBleSdk.RingOtaProgress) -> Swift.Void)? = nil) async throws -> JyBleSdk.RingOtaResult
+  final public func dispose()
+}
+public enum RecordingAudioProcessingAvailability : Swift.Equatable, Swift.Sendable {
+  case available
+  case unavailable(reason: Swift.String)
+  public static func == (a: JyBleSdk.RecordingAudioProcessingAvailability, b: JyBleSdk.RecordingAudioProcessingAvailability) -> Swift.Bool
+}
+public struct ProcessedRecordingAudioDescriptor : Swift.Equatable, Swift.Sendable {
+  public let sessionId: Foundation.UUID
+  public let codec: Swift.String
+  public let sampleRateHz: Swift.Int
+  public let channels: Swift.Int
+  public let frameDurationMilliseconds: Swift.Int
+  public let samplesPerChannel: Swift.Int
+  public let bitrate: Swift.Int
+  public let initialPlaybackTrimSamples48k: Swift.Int
+  public init(sessionId: Foundation.UUID, codec: Swift.String, sampleRateHz: Swift.Int, channels: Swift.Int, frameDurationMilliseconds: Swift.Int, samplesPerChannel: Swift.Int, bitrate: Swift.Int, initialPlaybackTrimSamples48k: Swift.Int)
+  public static func == (a: JyBleSdk.ProcessedRecordingAudioDescriptor, b: JyBleSdk.ProcessedRecordingAudioDescriptor) -> Swift.Bool
+}
+public struct ProcessedRecordingAudioPacket : Swift.Equatable, Swift.Sendable {
+  public let sessionId: Foundation.UUID
+  public let sequence: Swift.Int
+  public let timestampMilliseconds: Swift.Int
+  public let samplesPerChannel: Swift.Int
+  public let bytes: Foundation.Data
+  public init(sessionId: Foundation.UUID, sequence: Swift.Int, timestampMilliseconds: Swift.Int, samplesPerChannel: Swift.Int, bytes: Foundation.Data)
+  public static func == (a: JyBleSdk.ProcessedRecordingAudioPacket, b: JyBleSdk.ProcessedRecordingAudioPacket) -> Swift.Bool
+}
+public enum RecordingAudioProcessingPhase : Swift.String, Swift.Equatable, Swift.Sendable {
+  case preparing
+  case processing
+  case streaming
+  case completed
+  public init?(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public struct RecordingAudioProcessingProgress : Swift.Equatable, Swift.Sendable {
+  public let phase: JyBleSdk.RecordingAudioProcessingPhase
+  public let processedFrames: Swift.Int
+  public let totalInputFrames: Swift.Int
+  public init(phase: JyBleSdk.RecordingAudioProcessingPhase, processedFrames: Swift.Int, totalInputFrames: Swift.Int)
+  public static func == (a: JyBleSdk.RecordingAudioProcessingProgress, b: JyBleSdk.RecordingAudioProcessingProgress) -> Swift.Bool
+}
+public struct RecordingAudioProcessingCompletion : Swift.Equatable, Swift.Sendable {
+  public let sessionId: Foundation.UUID
+  public let inputFrameCount: Swift.Int
+  public let outputFrameCount: Swift.Int
+  public let packetCount: Swift.Int
+  public let durationMilliseconds: Swift.Int
+  public let totalSamplesPerChannel: Swift.Int
+  public let packetPayloadSha256: Swift.String
+  public let firstDeviceTimestamp: Swift.UInt64?
+  public let lastDeviceTimestamp: Swift.UInt64?
+  public let timestampDiscontinuityCount: Swift.Int
+  public init(sessionId: Foundation.UUID, inputFrameCount: Swift.Int, outputFrameCount: Swift.Int, packetCount: Swift.Int, durationMilliseconds: Swift.Int, totalSamplesPerChannel: Swift.Int, packetPayloadSha256: Swift.String, firstDeviceTimestamp: Swift.UInt64?, lastDeviceTimestamp: Swift.UInt64?, timestampDiscontinuityCount: Swift.Int)
+  public static func == (a: JyBleSdk.RecordingAudioProcessingCompletion, b: JyBleSdk.RecordingAudioProcessingCompletion) -> Swift.Bool
+}
+public enum RecordingAudioProcessingEvent : Swift.Equatable, Swift.Sendable {
+  case started(JyBleSdk.ProcessedRecordingAudioDescriptor)
+  case progress(JyBleSdk.RecordingAudioProcessingProgress)
+  case packet(JyBleSdk.ProcessedRecordingAudioPacket)
+  case completed(JyBleSdk.RecordingAudioProcessingCompletion)
+  case failed(JyBleSdk.RingError)
+  public static func == (a: JyBleSdk.RecordingAudioProcessingEvent, b: JyBleSdk.RecordingAudioProcessingEvent) -> Swift.Bool
+}
+public typealias RecordingAudioProcessingListener = @Sendable (JyBleSdk.RecordingAudioProcessingEvent) throws -> Swift.Void
+public enum RingErrorCategory : Swift.String, Swift.Equatable, Swift.Sendable {
+  case bluetoothUnavailable
+  case permissionDenied
+  case unsupportedDevice
+  case unsupportedOperation
+  case notConnected
+  case busy
+  case connectionLost
+  case requestTimeout
+  case protocolViolation
+  case noRecordingFile
+  case storageFailed
+  case ackFailedAfterOutput
+  case cancelled
+  case audioProcessingUnavailable
+  case invalidRawOpus
+  case decodeFailed
+  case audioProcessingFailed
+  case audioProcessingOutputFrameMismatch
+  case encodeFailed
+  case outputPacketSizeMismatch
+  case otaRejected
+  case otaFailed
+  case disposed
+  public init?(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public struct RingError : Swift.Error, Swift.Equatable, Foundation.LocalizedError, Swift.Sendable {
+  public let category: JyBleSdk.RingErrorCategory
+  public let message: Swift.String
+  public let isRetryable: Swift.Bool
+  public init(_ category: JyBleSdk.RingErrorCategory, _ message: Swift.String, isRetryable: Swift.Bool? = nil)
+  public var errorDescription: Swift.String? {
+    get
+  }
+  public static func == (a: JyBleSdk.RingError, b: JyBleSdk.RingError) -> Swift.Bool
+}
+public struct RingTimestamp : Swift.Equatable, Swift.Sendable {
+  public let deviceLocalSeconds: Swift.UInt64
+  public let epochMillis: Swift.Int64
+  public init(deviceLocalSeconds: Swift.UInt64, epochMillis: Swift.Int64)
+  public static func == (a: JyBleSdk.RingTimestamp, b: JyBleSdk.RingTimestamp) -> Swift.Bool
+}
+public struct ProcessedRecording : Swift.Equatable, Swift.Sendable {
+  public let rawOpusFileURL: Foundation.URL
+  public let byteCount: Swift.Int
+  public let frameCount: Swift.Int
+  public let sha256: Swift.String
+  public let firstDeviceTimestamp: Swift.UInt64?
+  public let lastDeviceTimestamp: Swift.UInt64?
+  public let timestampDiscontinuityCount: Swift.Int
+  public let savedAt: Foundation.Date
+  public init(rawOpusFileURL: Foundation.URL, byteCount: Swift.Int, frameCount: Swift.Int, sha256: Swift.String, firstDeviceTimestamp: Swift.UInt64?, lastDeviceTimestamp: Swift.UInt64?, timestampDiscontinuityCount: Swift.Int, savedAt: Foundation.Date)
+  public static func == (a: JyBleSdk.ProcessedRecording, b: JyBleSdk.ProcessedRecording) -> Swift.Bool
+}
+public enum RecordingAckResult : Swift.Equatable, Swift.Sendable {
+  case acknowledged(remainingFileCount: Swift.Int)
+  case failedAfterOutput(remainingFileCount: Swift.Int, error: JyBleSdk.RingError)
+  public static func == (a: JyBleSdk.RecordingAckResult, b: JyBleSdk.RecordingAckResult) -> Swift.Bool
+}
+public struct RecordingDownloadResult : Swift.Equatable, Swift.Sendable {
+  public let output: JyBleSdk.ProcessedRecording
+  public let audio: JyBleSdk.RecordingAudioProcessingCompletion
+  public let ack: JyBleSdk.RecordingAckResult
+  public init(output: JyBleSdk.ProcessedRecording, audio: JyBleSdk.RecordingAudioProcessingCompletion, ack: JyBleSdk.RecordingAckResult)
+  public static func == (a: JyBleSdk.RecordingDownloadResult, b: JyBleSdk.RecordingDownloadResult) -> Swift.Bool
+}
+public enum RecordingDownloadStage : Swift.String, Swift.Equatable, Swift.Sendable {
+  case receiving
+  case saving
+  case acknowledging
+  case completed
+  public init?(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public struct RecordingDownloadProgress : Swift.Equatable, Swift.Sendable {
+  public let stage: JyBleSdk.RecordingDownloadStage
+  public let receivedPacketCount: Swift.Int
+  public let totalPacketCount: Swift.Int?
+  public let receivedInputBytes: Swift.Int
+  public init(stage: JyBleSdk.RecordingDownloadStage, receivedPacketCount: Swift.Int, totalPacketCount: Swift.Int?, receivedInputBytes: Swift.Int)
+  public static func == (a: JyBleSdk.RecordingDownloadProgress, b: JyBleSdk.RecordingDownloadProgress) -> Swift.Bool
+}
+public typealias RecordingDownloadProgressListener = @Sendable (JyBleSdk.RecordingDownloadProgress) -> Swift.Void
+public struct RingCapabilities : Swift.Equatable, Swift.Sendable {
+  public let localOfflineRecording: Swift.Bool
+  public let offlineRecordingUpload: Swift.Bool
+  public let recordingAudioProcessingSupported: Swift.Bool
+  public let onlineRecording: Swift.Bool
+  public let onlineAI: Swift.Bool
+  public let longPressRingMicrophone: Swift.Bool
+  public let ota: Swift.Bool
+  public let rawFeatureBytes: Foundation.Data
+  public init(localOfflineRecording: Swift.Bool, offlineRecordingUpload: Swift.Bool, recordingAudioProcessingSupported: Swift.Bool, onlineRecording: Swift.Bool, onlineAI: Swift.Bool, longPressRingMicrophone: Swift.Bool = false, ota: Swift.Bool, rawFeatureBytes: Foundation.Data)
+  public var incomingCall: Swift.Bool {
+    get
+  }
+  public var shortVideoControl: Swift.Bool {
+    get
+  }
+  public var healthData: Swift.Bool {
+    get
+  }
+  public var heartRate: Swift.Bool {
+    get
+  }
+  public var bloodOxygen: Swift.Bool {
+    get
+  }
+  public var hrv: Swift.Bool {
+    get
+  }
+  public var temperature: Swift.Bool {
+    get
+  }
+  public var pressure: Swift.Bool {
+    get
+  }
+  public var reminderSettings: Swift.Bool {
+    get
+  }
+  public var reboot: Swift.Bool {
+    get
+  }
+  public var powerOff: Swift.Bool {
+    get
+  }
+  public var factoryReset: Swift.Bool {
+    get
+  }
+  public func supportsMaintenance(_ action: JyBleSdk.RingMaintenanceAction) -> Swift.Bool
+  public static func == (a: JyBleSdk.RingCapabilities, b: JyBleSdk.RingCapabilities) -> Swift.Bool
+}
+public struct RingHealthHistorySample : Swift.Equatable, Swift.Sendable {
+  public let timestamp: Swift.UInt64
+  public let ringTimestamp: JyBleSdk.RingTimestamp
+  public var deviceLocalSeconds: Swift.UInt64 {
+    get
+  }
+  public var epochMillis: Swift.Int64 {
+    get
+  }
+  public let activeSeconds: Swift.UInt16
+  public let steps: Swift.UInt32
+  public let caloriesKilocalories: Swift.UInt16
+  public let distanceMeters: Swift.UInt16
+  public let sleepQuality: Swift.Int
+  public var sleepScore: Swift.Int {
+    get
+  }
+  public let motionIntensity: Swift.Int
+  public let heartRate: Swift.Int
+  public let bloodOxygen: Swift.Int
+  public let temperatureCelsius: Swift.Double?
+  public let hrv: Swift.Int
+  public let pressure: Swift.Int
+  public let standing: Swift.Bool
+  public init(timestamp: Swift.UInt64, activeSeconds: Swift.UInt16, steps: Swift.UInt32, caloriesKilocalories: Swift.UInt16, distanceMeters: Swift.UInt16, sleepQuality: Swift.Int, motionIntensity: Swift.Int, heartRate: Swift.Int, bloodOxygen: Swift.Int, temperatureCelsius: Swift.Double?, hrv: Swift.Int, pressure: Swift.Int, standing: Swift.Bool, ringTimestamp: JyBleSdk.RingTimestamp? = nil)
+  public static func == (a: JyBleSdk.RingHealthHistorySample, b: JyBleSdk.RingHealthHistorySample) -> Swift.Bool
+}
+public enum RingLiveMeasurementKind : Swift.String, Swift.CaseIterable, Swift.Hashable, Swift.Sendable {
+  case heartRate
+  case bloodOxygen
+  case stress
+  case temperature
+  public init?(rawValue: Swift.String)
+  public typealias AllCases = [JyBleSdk.RingLiveMeasurementKind]
+  public typealias RawValue = Swift.String
+  nonisolated public static var allCases: [JyBleSdk.RingLiveMeasurementKind] {
+    get
+  }
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public enum RingAutoMeasurementMetric : Swift.String, Swift.CaseIterable, Swift.Hashable, Swift.Sendable {
+  case heartRate
+  case bloodOxygen
+  case temperature
+  public init?(rawValue: Swift.String)
+  public typealias AllCases = [JyBleSdk.RingAutoMeasurementMetric]
+  public typealias RawValue = Swift.String
+  nonisolated public static var allCases: [JyBleSdk.RingAutoMeasurementMetric] {
+    get
+  }
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public struct RingAutoMeasurementSchedule : Swift.Equatable, Swift.Sendable {
+  public let startHour: Swift.UInt8
+  public let startMinute: Swift.UInt8
+  public let endHour: Swift.UInt8
+  public let endMinute: Swift.UInt8
+  public let enabled: Swift.Bool
+  public let intervalMinutes: Swift.UInt8
+  public init(startHour: Swift.UInt8, startMinute: Swift.UInt8, endHour: Swift.UInt8, endMinute: Swift.UInt8, enabled: Swift.Bool, intervalMinutes: Swift.UInt8)
+  public static func == (a: JyBleSdk.RingAutoMeasurementSchedule, b: JyBleSdk.RingAutoMeasurementSchedule) -> Swift.Bool
+}
+public enum RingLiveMeasurementPhase : Swift.String, Swift.Equatable, Swift.Sendable {
+  case idle
+  case starting
+  case measuring
+  case stopping
+  case finished
+  case stopped
+  case failed
+  public init?(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public struct RingLiveMeasurementState : Swift.Equatable, Swift.Sendable {
+  public let kind: JyBleSdk.RingLiveMeasurementKind
+  public let phase: JyBleSdk.RingLiveMeasurementPhase
+  public let reading: JyBleSdk.RingLiveHealthReading?
+  public let error: JyBleSdk.RingError?
+  public init(kind: JyBleSdk.RingLiveMeasurementKind, phase: JyBleSdk.RingLiveMeasurementPhase, reading: JyBleSdk.RingLiveHealthReading? = nil, error: JyBleSdk.RingError? = nil)
+  public var isActive: Swift.Bool {
+    get
+  }
+  public static func == (a: JyBleSdk.RingLiveMeasurementState, b: JyBleSdk.RingLiveMeasurementState) -> Swift.Bool
+}
+public struct RingHeartRateReading : Swift.Equatable, Swift.Sendable {
+  public let timestamp: Swift.UInt64
+  public let ringTimestamp: JyBleSdk.RingTimestamp
+  public var deviceLocalSeconds: Swift.UInt64 {
+    get
+  }
+  public var epochMillis: Swift.Int64 {
+    get
+  }
+  public let bpm: Swift.UInt8
+  public init(timestamp: Swift.UInt64, bpm: Swift.UInt8, ringTimestamp: JyBleSdk.RingTimestamp? = nil)
+  public static func == (a: JyBleSdk.RingHeartRateReading, b: JyBleSdk.RingHeartRateReading) -> Swift.Bool
+}
+public struct RingBloodOxygenReading : Swift.Equatable, Swift.Sendable {
+  public let timestamp: Swift.UInt64
+  public let ringTimestamp: JyBleSdk.RingTimestamp
+  public var deviceLocalSeconds: Swift.UInt64 {
+    get
+  }
+  public var epochMillis: Swift.Int64 {
+    get
+  }
+  public let percent: Swift.UInt8
+  public init(timestamp: Swift.UInt64, percent: Swift.UInt8, ringTimestamp: JyBleSdk.RingTimestamp? = nil)
+  public static func == (a: JyBleSdk.RingBloodOxygenReading, b: JyBleSdk.RingBloodOxygenReading) -> Swift.Bool
+}
+public struct RingTemperatureReading : Swift.Equatable, Swift.Sendable {
+  public let timestamp: Swift.UInt64
+  public let ringTimestamp: JyBleSdk.RingTimestamp
+  public var deviceLocalSeconds: Swift.UInt64 {
+    get
+  }
+  public var epochMillis: Swift.Int64 {
+    get
+  }
+  public let celsius: Swift.Double
+  public init(timestamp: Swift.UInt64, celsius: Swift.Double, ringTimestamp: JyBleSdk.RingTimestamp? = nil)
+  public static func == (a: JyBleSdk.RingTemperatureReading, b: JyBleSdk.RingTemperatureReading) -> Swift.Bool
+}
+public struct RingHealthDataReading : Swift.Equatable, Swift.Sendable {
+  public let timestamp: Swift.UInt64
+  public let ringTimestamp: JyBleSdk.RingTimestamp
+  public var deviceLocalSeconds: Swift.UInt64 {
+    get
+  }
+  public var epochMillis: Swift.Int64 {
+    get
+  }
+  public let heartRate: Swift.UInt8
+  public let systolicBloodPressure: Swift.UInt8
+  public let diastolicBloodPressure: Swift.UInt8
+  public let pressure: Swift.UInt8
+  public let bloodGlucoseMgDl: Swift.UInt16
+  public let hrv: Swift.UInt8
+  public init(timestamp: Swift.UInt64, heartRate: Swift.UInt8, systolicBloodPressure: Swift.UInt8, diastolicBloodPressure: Swift.UInt8, pressure: Swift.UInt8, bloodGlucoseMgDl: Swift.UInt16, hrv: Swift.UInt8, ringTimestamp: JyBleSdk.RingTimestamp? = nil)
+  public static func == (a: JyBleSdk.RingHealthDataReading, b: JyBleSdk.RingHealthDataReading) -> Swift.Bool
+}
+public enum RingLiveHealthReading : Swift.Equatable, Swift.Sendable {
+  case heartRate(JyBleSdk.RingHeartRateReading)
+  case bloodOxygen(JyBleSdk.RingBloodOxygenReading)
+  case healthData(JyBleSdk.RingHealthDataReading)
+  case temperature(JyBleSdk.RingTemperatureReading)
+  public var kind: JyBleSdk.RingLiveMeasurementKind {
+    get
+  }
+  public static func == (a: JyBleSdk.RingLiveHealthReading, b: JyBleSdk.RingLiveHealthReading) -> Swift.Bool
+}
+public struct RingCurrentStep : Swift.Equatable, Swift.Sendable {
+  public let timestamp: Swift.UInt64
+  public let ringTimestamp: JyBleSdk.RingTimestamp
+  public var deviceLocalSeconds: Swift.UInt64 {
+    get
+  }
+  public var epochMillis: Swift.Int64 {
+    get
+  }
+  public let steps: Swift.UInt32
+  public let caloriesKilocalories: Swift.UInt16
+  public let distanceMeters: Swift.UInt16
+  public init(timestamp: Swift.UInt64, steps: Swift.UInt32, caloriesKilocalories: Swift.UInt16, distanceMeters: Swift.UInt16, ringTimestamp: JyBleSdk.RingTimestamp? = nil)
+  public static func == (a: JyBleSdk.RingCurrentStep, b: JyBleSdk.RingCurrentStep) -> Swift.Bool
+}
+public struct RingReminderSettings : Swift.Equatable, Swift.Sendable {
+  public let version: Swift.UInt8
+  public let callEnabled: Swift.Bool
+  public let smsEnabled: Swift.Bool
+  public let appMessageEnabled: Swift.Bool
+  public let emailEnabled: Swift.Bool
+  public let calendarEnabled: Swift.Bool
+  public let otherAppEnabled: Swift.Bool
+  public let appMask: Swift.UInt32
+  public let vibrate: Swift.Bool
+  public let screen: Swift.Bool
+  public let respectDoNotDisturb: Swift.Bool
+  public let storeHistory: Swift.Bool
+  public let previewMaxLength: Swift.UInt8
+  public let raw: Foundation.Data
+  public init(version: Swift.UInt8, callEnabled: Swift.Bool, smsEnabled: Swift.Bool, appMessageEnabled: Swift.Bool, emailEnabled: Swift.Bool, calendarEnabled: Swift.Bool, otherAppEnabled: Swift.Bool, appMask: Swift.UInt32, vibrate: Swift.Bool, screen: Swift.Bool, respectDoNotDisturb: Swift.Bool, storeHistory: Swift.Bool, previewMaxLength: Swift.UInt8, raw: Foundation.Data)
+  public static func == (a: JyBleSdk.RingReminderSettings, b: JyBleSdk.RingReminderSettings) -> Swift.Bool
+}
+public enum RingReminderEventStatus : Swift.Equatable, Swift.Sendable {
+  case success
+  case disabled
+  case invalidPayload
+  case unsupported
+  case unknown(Swift.UInt8)
+  public static func == (a: JyBleSdk.RingReminderEventStatus, b: JyBleSdk.RingReminderEventStatus) -> Swift.Bool
+}
+public struct RingReminderUpdateResult : Swift.Equatable, Swift.Sendable {
+  public let settings: JyBleSdk.RingReminderSettings
+  public let status: JyBleSdk.RingReminderEventStatus
+  public let rawStatus: Swift.UInt8
+  public init(settings: JyBleSdk.RingReminderSettings, status: JyBleSdk.RingReminderEventStatus, rawStatus: Swift.UInt8)
+  public static func == (a: JyBleSdk.RingReminderUpdateResult, b: JyBleSdk.RingReminderUpdateResult) -> Swift.Bool
+}
+public struct RingHealthHistoryDay : Swift.Equatable, Swift.Sendable {
+  public let dayOffset: Swift.Int
+  public let dayStartTimestamp: Swift.UInt64?
+  public let dayStartRingTimestamp: JyBleSdk.RingTimestamp?
+  public var dayStartDeviceLocalSeconds: Swift.UInt64? {
+    get
+  }
+  public var dayStartEpochMillis: Swift.Int64? {
+    get
+  }
+  public let samples: [JyBleSdk.RingHealthHistorySample]
+  public init(dayOffset: Swift.Int, dayStartTimestamp: Swift.UInt64?, samples: [JyBleSdk.RingHealthHistorySample], dayStartRingTimestamp: JyBleSdk.RingTimestamp? = nil)
+  public static func == (a: JyBleSdk.RingHealthHistoryDay, b: JyBleSdk.RingHealthHistoryDay) -> Swift.Bool
+}
+public enum RingDeviceAction : Swift.UInt8, Swift.Equatable, Swift.Sendable {
+  case findPhone
+  case takePhoto
+  case hangUpCall
+  case answerCall
+  case mediaPlayPause
+  case mediaNext
+  case mediaPrevious
+  case enterCamera
+  case exitCamera
+  case syncTime
+  case volumeUp
+  case volumeDown
+  case customer
+  public init?(rawValue: Swift.UInt8)
+  public typealias RawValue = Swift.UInt8
+  public var rawValue: Swift.UInt8 {
+    get
+  }
+}
+public struct RingSystemBluetoothBindingRequest : Swift.Equatable, Swift.Sendable {
+  public let deviceID: Foundation.UUID
+  public let connectionGeneration: Swift.UInt64
+  public let bluetoothAddress: Swift.String
+  public init(deviceID: Foundation.UUID, connectionGeneration: Swift.UInt64, bluetoothAddress: Swift.String)
+  public static func == (a: JyBleSdk.RingSystemBluetoothBindingRequest, b: JyBleSdk.RingSystemBluetoothBindingRequest) -> Swift.Bool
+}
+public enum RingCallState : Swift.UInt8, Swift.Equatable, Swift.Sendable {
+  case incoming
+  case answered
+  case ended
+  case missed
+  public init?(rawValue: Swift.UInt8)
+  public typealias RawValue = Swift.UInt8
+  public var rawValue: Swift.UInt8 {
+    get
+  }
+}
+public struct RingCallSession : Swift.Equatable, Swift.Sendable {
+  public let connectionGeneration: Swift.UInt64
+  public let callGeneration: Swift.UInt64
+  public let callID: Swift.UInt32
+  public init(connectionGeneration: Swift.UInt64, callGeneration: Swift.UInt64, callID: Swift.UInt32)
+  public static func == (a: JyBleSdk.RingCallSession, b: JyBleSdk.RingCallSession) -> Swift.Bool
+}
+public enum RingRecordingPhase : Swift.String, Swift.Equatable, Swift.Sendable {
+  case idle
+  case recording
+  case uploading
+  case awaitingAcknowledgement
+  public init?(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public struct RingRecordingState : Swift.Equatable, Swift.Sendable {
+  public let phase: JyBleSdk.RingRecordingPhase
+  public let recording: Swift.Bool
+  public let uploading: Swift.Bool
+  public let waitingForAcknowledgement: Swift.Bool
+  public let rawStatus: Swift.UInt8
+  public init(phase: JyBleSdk.RingRecordingPhase, recording: Swift.Bool, uploading: Swift.Bool, waitingForAcknowledgement: Swift.Bool, rawStatus: Swift.UInt8)
+  public var onlineRecording: Swift.Bool {
+    get
+  }
+  public static func == (a: JyBleSdk.RingRecordingState, b: JyBleSdk.RingRecordingState) -> Swift.Bool
+}
+public enum VoiceButtonState : Swift.Equatable, Swift.Sendable {
+  case pressed
+  case released
+  public static func == (a: JyBleSdk.VoiceButtonState, b: JyBleSdk.VoiceButtonState) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+public enum LongPressAudioSource : Swift.Equatable, Swift.Sendable {
+  case ringMicrophone
+  case phoneMicrophone
+  public static func == (a: JyBleSdk.LongPressAudioSource, b: JyBleSdk.LongPressAudioSource) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+public struct LongPressVoiceEvent : Swift.Equatable, Swift.Sendable {
+  public let state: JyBleSdk.VoiceButtonState
+  public let receivedAtEpochMilliseconds: Swift.Int64
+  public let ringMicrophoneSupported: Swift.Bool
+  public init(state: JyBleSdk.VoiceButtonState, receivedAtEpochMilliseconds: Swift.Int64, ringMicrophoneSupported: Swift.Bool = false)
+  public static func == (a: JyBleSdk.LongPressVoiceEvent, b: JyBleSdk.LongPressVoiceEvent) -> Swift.Bool
+}
+public struct RingMicSessionRequest : Swift.Equatable, Swift.Sendable {
+  public let receivedAtEpochMilliseconds: Swift.Int64
+  public let capabilities: JyBleSdk.RingCapabilities
+  public init(receivedAtEpochMilliseconds: Swift.Int64, capabilities: JyBleSdk.RingCapabilities)
+  public static func == (a: JyBleSdk.RingMicSessionRequest, b: JyBleSdk.RingMicSessionRequest) -> Swift.Bool
+}
+public struct RingMicSessionConfiguration : Swift.Sendable {
+  public let processedRawDestinationURL: Foundation.URL
+  public let listener: JyBleSdk.RecordingAudioProcessingListener
+  public init(processedRawDestinationURL: Foundation.URL, listener: @escaping JyBleSdk.RecordingAudioProcessingListener)
+}
+public struct RingMicSessionResult : Swift.Equatable, Swift.Sendable {
+  public let output: JyBleSdk.ProcessedRecording
+  public let audio: JyBleSdk.RecordingAudioProcessingCompletion
+  public init(output: JyBleSdk.ProcessedRecording, audio: JyBleSdk.RecordingAudioProcessingCompletion)
+  public static func == (a: JyBleSdk.RingMicSessionResult, b: JyBleSdk.RingMicSessionResult) -> Swift.Bool
+}
+public typealias RingMicSessionFactory = @Sendable (JyBleSdk.RingMicSessionRequest) throws -> JyBleSdk.RingMicSessionConfiguration?
+public enum VoiceProcessingOperation : Swift.UInt8, Swift.Equatable, Swift.Sendable {
+  case translation
+  case ai
+  case recording
+  public init?(rawValue: Swift.UInt8)
+  public typealias RawValue = Swift.UInt8
+  public var rawValue: Swift.UInt8 {
+    get
+  }
+}
+public struct RingDevice : Swift.Identifiable, Swift.Equatable, Swift.Sendable {
+  public let id: Foundation.UUID
+  public let displayName: Swift.String
+  public let rssi: Swift.Int
+  public let firmwareVersion: Swift.String
+  public let customerId: Swift.UInt16
+  public let productId: Swift.UInt16
+  public let productType: Swift.UInt8
+  public let isRecordingProduct: Swift.Bool
+  public let protocolMacAddress: Swift.String
+  public let hasCurrentSystemBluetoothBindingCapability: Swift.Bool
+  public let requiresSystemBluetoothBinding: Swift.Bool
+  public let classicBluetooth: Swift.Bool
+  public let isSystemConnected: Swift.Bool
+  public init(id: Foundation.UUID, displayName: Swift.String, rssi: Swift.Int, firmwareVersion: Swift.String, customerId: Swift.UInt16, productId: Swift.UInt16, productType: Swift.UInt8, isRecordingProduct: Swift.Bool, protocolMacAddress: Swift.String = "", requiresSystemBluetoothBinding: Swift.Bool = false, classicBluetooth: Swift.Bool = false, isSystemConnected: Swift.Bool = false)
+  public init(id: Foundation.UUID, displayName: Swift.String, rssi: Swift.Int, firmwareVersion: Swift.String, customerId: Swift.UInt16, productId: Swift.UInt16, productType: Swift.UInt8, isRecordingProduct: Swift.Bool, protocolMacAddress: Swift.String = "", hasCurrentSystemBluetoothBindingCapability: Swift.Bool, requiresSystemBluetoothBinding: Swift.Bool = false, classicBluetooth: Swift.Bool = false, isSystemConnected: Swift.Bool = false)
+  public static func == (a: JyBleSdk.RingDevice, b: JyBleSdk.RingDevice) -> Swift.Bool
+  public typealias ID = Foundation.UUID
+}
+public struct RingBatteryStatus : Swift.Equatable, Swift.Sendable {
+  public let percent: Swift.Int
+  public let charging: Swift.Bool
+  public init(percent: Swift.Int, charging: Swift.Bool)
+  public static func == (a: JyBleSdk.RingBatteryStatus, b: JyBleSdk.RingBatteryStatus) -> Swift.Bool
+}
+public struct RingDeviceInfo : Swift.Equatable, Swift.Sendable {
+  public let firmwareVersionCode: Swift.UInt16
+  public let firmwareVersion: Swift.String
+  public let macAddress: Swift.String
+  public let vendorId: Swift.UInt16
+  public let productId: Swift.UInt16
+  public let productType: Swift.UInt8
+  public init(firmwareVersionCode: Swift.UInt16, firmwareVersion: Swift.String, macAddress: Swift.String, vendorId: Swift.UInt16, productId: Swift.UInt16, productType: Swift.UInt8)
+  public static func == (a: JyBleSdk.RingDeviceInfo, b: JyBleSdk.RingDeviceInfo) -> Swift.Bool
+}
+public struct RingDeviceSummary : Swift.Equatable, Swift.Sendable {
+  public let deviceInfo: JyBleSdk.RingDeviceInfo
+  public let battery: JyBleSdk.RingBatteryStatus
+  public let capabilities: JyBleSdk.RingCapabilities
+  public init(deviceInfo: JyBleSdk.RingDeviceInfo, battery: JyBleSdk.RingBatteryStatus, capabilities: JyBleSdk.RingCapabilities)
+  public static func == (a: JyBleSdk.RingDeviceSummary, b: JyBleSdk.RingDeviceSummary) -> Swift.Bool
+}
+public enum RingConnectionState : Swift.Equatable, Swift.Sendable {
+  case idle
+  case scanning
+  case connecting(Foundation.UUID)
+  case connected(Foundation.UUID)
+  case disconnecting(Foundation.UUID)
+  case disconnected(Foundation.UUID?)
+  case failed(JyBleSdk.RingError)
+  public static func == (a: JyBleSdk.RingConnectionState, b: JyBleSdk.RingConnectionState) -> Swift.Bool
+}
+public enum BluetoothAvailability : Swift.String, Swift.Equatable, Swift.Sendable {
+  case unknown
+  case available
+  case poweredOff
+  case permissionDenied
+  case unsupported
+  case resetting
+  public init?(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public enum RingMaintenanceAction : Swift.UInt8, Swift.Equatable, Swift.Sendable {
+  case reboot
+  case powerOff
+  case factoryResetAndReboot
+  case factoryResetAndPowerOff
+  public init?(rawValue: Swift.UInt8)
+  public typealias RawValue = Swift.UInt8
+  public var rawValue: Swift.UInt8 {
+    get
+  }
+}
+public struct RingMaintenanceResult : Swift.Equatable, Swift.Sendable {
+  public let action: JyBleSdk.RingMaintenanceAction
+  public let deviceConfirmed: Swift.Bool
+  public init(action: JyBleSdk.RingMaintenanceAction, deviceConfirmed: Swift.Bool)
+  public static func == (a: JyBleSdk.RingMaintenanceResult, b: JyBleSdk.RingMaintenanceResult) -> Swift.Bool
+}
+public struct RingBindingClearResult : Swift.Equatable, Swift.Sendable {
+  public let cleared: Swift.Bool
+  public let rawStatus: Swift.UInt8
+  public init(cleared: Swift.Bool, rawStatus: Swift.UInt8)
+  public static func == (a: JyBleSdk.RingBindingClearResult, b: JyBleSdk.RingBindingClearResult) -> Swift.Bool
+}
+public enum RingOtaPhase : Swift.String, Swift.Equatable, Swift.Sendable {
+  case preparing
+  case enablingNotifications
+  case configuringMemory
+  case transferring
+  case finalizing
+  case rebooting
+  case completed
+  public init?(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public struct RingOtaProgress : Swift.Equatable, Swift.Sendable {
+  public let phase: JyBleSdk.RingOtaPhase
+  public let bytesSent: Swift.Int
+  public let totalBytes: Swift.Int
+  public let percent: Swift.Double
+  public init(phase: JyBleSdk.RingOtaPhase, bytesSent: Swift.Int, totalBytes: Swift.Int, percent: Swift.Double)
+  public static func == (a: JyBleSdk.RingOtaProgress, b: JyBleSdk.RingOtaProgress) -> Swift.Bool
+}
+public struct RingOtaResult : Swift.Equatable, Swift.Sendable {
+  public let firmwareBytes: Swift.Int
+  public let uploadedBytes: Swift.Int
+  public let checksum: Swift.UInt8
+  public let reconnectVerificationRequired: Swift.Bool
+  public init(firmwareBytes: Swift.Int, uploadedBytes: Swift.Int, checksum: Swift.UInt8, reconnectVerificationRequired: Swift.Bool)
+  public static func == (a: JyBleSdk.RingOtaResult, b: JyBleSdk.RingOtaResult) -> Swift.Bool
+}
+public enum RingEvent : Swift.Equatable, Swift.Sendable {
+  case bluetoothAvailabilityChanged(JyBleSdk.BluetoothAvailability)
+  case connectionStateChanged(JyBleSdk.RingConnectionState)
+  case discovered(JyBleSdk.RingDevice)
+  case recordingStateChanged(JyBleSdk.RingRecordingState)
+  case recordingFileCountChanged(Swift.Int)
+  case deviceAction(JyBleSdk.RingDeviceAction)
+  case systemBluetoothBindingRequested(JyBleSdk.RingSystemBluetoothBindingRequest)
+  case healthHistoryUpdated(JyBleSdk.RingHealthHistoryDay)
+  case liveHealthReading(JyBleSdk.RingLiveHealthReading)
+  case liveMeasurementStateChanged(JyBleSdk.RingLiveMeasurementState)
+  case liveMeasurementFinished(JyBleSdk.RingLiveMeasurementKind)
+  case longPressVoice(JyBleSdk.LongPressVoiceEvent)
+  case ringMicrophoneCompleted(JyBleSdk.RingMicSessionResult)
+  case ringMicrophoneFailed(JyBleSdk.RingError)
+  case otaProgress(JyBleSdk.RingOtaProgress)
+  case diagnostic(Swift.String)
+  public static func == (a: JyBleSdk.RingEvent, b: JyBleSdk.RingEvent) -> Swift.Bool
+}
+extension JyBleSdk.RecordingAudioProcessingPhase : Swift.Hashable {}
+extension JyBleSdk.RecordingAudioProcessingPhase : Swift.RawRepresentable {}
+extension JyBleSdk.RingErrorCategory : Swift.Hashable {}
+extension JyBleSdk.RingErrorCategory : Swift.RawRepresentable {}
+extension JyBleSdk.RecordingDownloadStage : Swift.Hashable {}
+extension JyBleSdk.RecordingDownloadStage : Swift.RawRepresentable {}
+extension JyBleSdk.RingLiveMeasurementKind : Swift.RawRepresentable {}
+extension JyBleSdk.RingAutoMeasurementMetric : Swift.RawRepresentable {}
+extension JyBleSdk.RingLiveMeasurementPhase : Swift.Hashable {}
+extension JyBleSdk.RingLiveMeasurementPhase : Swift.RawRepresentable {}
+extension JyBleSdk.RingDeviceAction : Swift.Hashable {}
+extension JyBleSdk.RingDeviceAction : Swift.RawRepresentable {}
+extension JyBleSdk.RingCallState : Swift.Hashable {}
+extension JyBleSdk.RingCallState : Swift.RawRepresentable {}
+extension JyBleSdk.RingRecordingPhase : Swift.Hashable {}
+extension JyBleSdk.RingRecordingPhase : Swift.RawRepresentable {}
+extension JyBleSdk.VoiceButtonState : Swift.Hashable {}
+extension JyBleSdk.LongPressAudioSource : Swift.Hashable {}
+extension JyBleSdk.VoiceProcessingOperation : Swift.Hashable {}
+extension JyBleSdk.VoiceProcessingOperation : Swift.RawRepresentable {}
+extension JyBleSdk.BluetoothAvailability : Swift.Hashable {}
+extension JyBleSdk.BluetoothAvailability : Swift.RawRepresentable {}
+extension JyBleSdk.RingMaintenanceAction : Swift.Hashable {}
+extension JyBleSdk.RingMaintenanceAction : Swift.RawRepresentable {}
+extension JyBleSdk.RingOtaPhase : Swift.Hashable {}
+extension JyBleSdk.RingOtaPhase : Swift.RawRepresentable {}

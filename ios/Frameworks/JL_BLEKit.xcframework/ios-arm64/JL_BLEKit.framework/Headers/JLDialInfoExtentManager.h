@@ -14,23 +14,23 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-/// 表盘信息扩展内容回调
+/// Watch face information extension content callback
 /// Dial information extended content block
 typedef void(^JLDialInfoExtentedBlock)(JL_CMDStatus status,JLDialInfoExtentedModel *_Nullable op);
 
-/// 请求设备表盘信息扩展内容类
+/// Class for requesting the device watch face information extension content
 /// Request device dial information extended content class
 @interface JLDialInfoExtentManager : NSObject
 
-/// 单例
+/// Singleton
 /// Single
 +(instancetype)share;
 
-/// 开始请求表盘信息扩展内容
+/// Start requesting the watch face information extension content
 /// Start request dial information extended content
 /// - Parameters:
-///   - manager: 设备 - Device manager
-///   - block: 状态回调 - Dial information extended content block
+///   - manager: device - Device manager
+///   - block: status callback - Dial information extended content block
 -(void)getDialInfoExtented:(JL_ManagerM *)manager result:(JLDialInfoExtentedBlock)block;
 
 @end

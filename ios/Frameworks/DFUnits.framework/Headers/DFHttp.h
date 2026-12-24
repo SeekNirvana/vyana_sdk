@@ -3,7 +3,7 @@
 //  DFUnits
 //
 //  Created by DFung on 16/1/22.
-//  Copyright © 2016年 DFung. All rights reserved.
+//  Copyright © 2016 DFung. All rights reserved.
 //
 
 #import <Foundation/Foundation.h>
@@ -52,13 +52,13 @@
 +(NSString*)decodeURL:(NSString*)url;
 
 /**
- *  异步请求（GET）
+ *  Asynchronous request (GET)
  */
 +(void)getWithUrl:(NSString*)url
            Result:(void(^)(id ret, NSURLResponse *rps))block;
 
 /**
- *  异步请求（POST）
+ *  Asynchronous request (POST)
  */
 +(void)postWithUrl:(NSString*)url
               Body:(NSString*)body

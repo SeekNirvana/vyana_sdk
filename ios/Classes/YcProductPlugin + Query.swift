@@ -9,11 +9,11 @@ import UIKit
 import Flutter
 import YCProductSDK
 
-// MARK: - 查询
+// MARK: - Queries
 extension YcProductPlugin {
     
     
-    /// 查询基本信息
+    /// Query the basic information
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -45,7 +45,7 @@ extension YcProductPlugin {
         }
     }
     
-    /// 查询mac地址
+    /// Query the MAC address
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -66,7 +66,7 @@ extension YcProductPlugin {
         }
     }
     
-    /// 查询设备型号
+    /// Query the device model
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -87,7 +87,7 @@ extension YcProductPlugin {
         }
     }
     
-    /// 查询芯片型号
+    /// Query the chip model
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -109,7 +109,7 @@ extension YcProductPlugin {
     }
     
     
-    /// 获取设备的功能列表
+    /// Get the device's feature list
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -160,90 +160,90 @@ extension YcProductPlugin {
     private func deviceFeatureMap(_ items: YCProductFunctionSupportItems) -> [String: Any] {
 
         return [
-            /// 血压
+            /// Blood pressure
             "isSupportBloodPressure": items.isSupportBloodPressure,
             
-            /// 语言设置
+            /// Language setting
             "isSupportLanguageSettings": items.isSupportLanguageSettings,
             
-            /// 消息推送 (总开关)
+            /// Message push (master switch)
             "isSupportInformationPush": items.isSupportInformationPush,
             
-            /// 心率
+            /// Heart rate
             "isSupportHeartRate": items.isSupportHeartRate,
             
-            /// OTA升级
+            /// OTA upgrade
             "isSupportOta": items.isSupportOta,
             
-            /// 实时数据上传
+            /// Real-time data upload
             "isSupportRealTimeDataUpload": items.isSupportRealTimeDataUpload,
             
-            /// 睡眠
+            /// Sleep
             "isSupportSleep": items.isSupportSleep,
             
-            /// 计步
+            /// Steps
             "isSupportStep": items.isSupportStep,
             
-            // MARK: - === 主要功能2 ===
+            // MARK: - === Main features 2 ===
             
-            /// 多运动
+            /// Multiple sports
             "isSupportSport": items.isSupportSport,
             
             /// HRV
             "isSupportHRV": items.isSupportHRV,
             
-            /// 呼吸率
+            /// Respiratory rate
             "isSupportRespirationRate": items.isSupportRespirationRate,
             
-            /// 血氧
+            /// Blood oxygen
             "isSupportBloodOxygen": items.isSupportBloodOxygen,
             
-            /// 历史ECG
+            /// ECG history
             "isSupportHistoricalECG": items.isSupportHistoricalECG,
             
-            /// 实时ECG
+            /// Real-time ECG
             "isSupportRealTimeECG": items.isSupportRealTimeECG,
             
-            /// 血压告警
+            /// Blood pressure alert
             "isSupportBloodPressureAlarm": items.isSupportBloodPressureAlarm,
             
-            /// 心率告警
+            /// Heart rate alert
             "isSupportHeartRateAlarm": items.isSupportHeartRateAlarm,
             
             
-            // MARK: - === 闹钟类型 ====
+            // MARK: - === Alarm types ====
             
-            /// 闹钟数量( alarmClockCount 0表示不支持闹钟)
+            /// Number of alarms (alarmClockCount 0 means alarms are not supported)
             "isSupportAlarm": items.alarmClockCount > 0,
             
-            /// 闹钟类型 起床
+            /// Alarm type: wake up
             "isSupportAlarmTypeWakeUp": items.isSupportAlarmTypeWakeUp,
             
-            /// 闹钟类型 起床
+            /// Alarm type: wake up
             "isSupportAlarmTypeSleep": items.isSupportAlarmTypeSleep,
             
-            /// 闹钟类型 锻炼
+            /// Alarm type: exercise
             "isSupportAlarmTypeExercise": items.isSupportAlarmTypeExercise,
             
-            /// 闹钟类型 吃药
+            /// Alarm type: take medicine
             "isSupportAlarmTypeMedicine": items.isSupportAlarmTypeMedicine,
             
-            /// 闹钟类型 约会
+            /// Alarm type: appointment
             "isSupportAlarmTypeAppointment": items.isSupportAlarmTypeAppointment,
             
-            /// 闹钟类型 聚会
+            /// Alarm type: party
             "isSupportAlarmTypeParty": items.isSupportAlarmTypeParty,
             
-            /// 闹钟类型 会议
+            /// Alarm type: meeting
             "isSupportAlarmTypeMeeting": items.isSupportAlarmTypeMeeting,
             
-            /// 闹钟类型 自定义
+            /// Alarm type: custom
             "isSupportAlarmTypeCustom": items.isSupportAlarmTypeCustom,
             
             
-            // MARK: - === 消息推送 ===
+            // MARK: - === Message push ===
             
-            // 第一组
+            // Group 1
             "isSupportInformationTypeTwitter": items.isSupportInformationTypeTwitter,
             "isSupportInformationTypeFacebook": items.isSupportInformationTypeFacebook,
             "isSupportInformationTypeWeiBo": items.isSupportInformationTypeWeiBo,
@@ -253,7 +253,7 @@ extension YcProductPlugin {
             "isSupportInformationTypeSMS": items.isSupportInformationTypeSMS,
             "isSupportInformationTypeCall": items.isSupportInformationTypeCall,
             
-            // 第二组
+            // Group 2
             "isSupportInformationTypeTelegram": items.isSupportInformationTypeTelegram,
             "isSupportInformationTypeSkype": items.isSupportInformationTypeSkype,
             "isSupportInformationTypeSnapchat": items.isSupportInformationTypeSnapchat,
@@ -263,360 +263,360 @@ extension YcProductPlugin {
             "isSupportInformationTypeMessenger": items.isSupportInformationTypeMessenger,
             "isSupportInformationTypeWhatsApp": items.isSupportInformationTypeWhatsApp,
             
-            // MARK: - === 其它功能1 ===
+            // MARK: - === Other features 1 ===
             
-            /// 翻腕亮屏
+            /// Turn the wrist to wake the screen
             "isSupportWristBrightScreen": items.isSupportWristBrightScreen,
             
-            /// 勿扰模式
+            /// Do not disturb
             "isSupportDoNotDisturbMode": items.isSupportDoNotDisturbMode,
             
-            /// 血压水平设置
+            /// Blood pressure level setting
             "isSupportBloodPressureLevelSetting": items.isSupportBloodPressureLevelSetting,
             
-            /// 出厂设置
+            /// Factory settings
             "isSupportFactorySettings": items.isSupportFactorySettings,
             
-            /// 找设备
+            /// Find the device
             "isSupportFindDevice": items.isSupportFindDevice,
             
-            /// 找手机
+            /// Find the phone
             "isSupportFindPhone": items.isSupportFindPhone,
             
-            /// 防丢提醒
+            /// Anti-loss reminder
             "isSupportAntiLostReminder": items.isSupportAntiLostReminder,
             
-            /// 久坐提醒
+            /// Sedentary reminder
             "isSupportSedentaryReminder": items.isSupportSedentaryReminder,
             
-            // MARK: - === 其它功能2 ===
+            // MARK: - === Other features 2 ===
             
-            /// 上传数据 加密
+            /// Encrypted data upload
             "isSupportUploadDataEncryption": items.isSupportUploadDataEncryption,
             
-            /// 通话
+            /// Calls
             "isSupportCall": items.isSupportCall,
             
-            /// 心电诊断
+            /// ECG diagnosis
             "isSupportECGDiagnosis": items.isSupportECGDiagnosis,
             
-            /// 明日天气
+            /// Tomorrow's weather
             "isSupportTomorrowWeather": items.isSupportTomorrowWeather,
             
-            /// 今日天气
+            /// Today's weather
             "isSupportTodayWeather": items.isSupportTodayWeather,
             
-            /// 搜周边
+            /// Search nearby
             "isSupportSearchAround": items.isSupportSearchAround,
             
-            /// 微信运动
+            /// WeChat Sport
             "isSupportWeChatSports": items.isSupportWeChatSports,
             
-            /// 肤色设置
+            /// Skin color setting
             "isSupportSkinColorSettings": items.isSupportSkinColorSettings,
             
             
-            // MARK: - === 其它功能3 ===
+            // MARK: - === Other features 3 ===
             
-            /// 温度
+            /// Temperature
             "isSupportTemperature": items.isSupportTemperature,
             
-            /// 压力
+            /// Stress
             "isSupportPressure": items.isSupportPressure,
 
-            /// 最大摄氧量
+            /// Maximal oxygen uptake (VO2 max)
             "isSupportVo2max": items.isSupportVo2max,
    
-            /// 音乐控制
+            /// Music control
             "isSupportMusicControl": items.isSupportMusicControl,
             
-            /// 主题
+            /// Theme
             "isSupportTheme": items.isSupportTheme,
             
-            /// 电极位置
+            /// Electrode position
             "isSupportElectrodePosition": items.isSupportElectrodePosition,
             
-            /// 血压校准
+            /// Blood pressure calibration
             "isSupportBloodPressureCalibration": items.isSupportBloodPressureCalibration,
             
             /// CVRR
             "isSupportCVRR": items.isSupportCVRR,
             
-            /// 腋温测量
+            /// Armpit temperature measurement
             "isSupportAxillaryTemperatureMeasurement": items.isSupportAxillaryTemperatureMeasurement,
             
-            /// 温度预警
+            /// Temperature warning
             "isSupportTemperatureAlarm": items.isSupportTemperatureAlarm,
             
-            // MARK: - === 其它功能4 ===
+            // MARK: - === Other features 4 ===
             
-            /// 温度校准
+            /// Temperature calibration
             "isSupportTemperatureCalibration": items.isSupportTemperatureCalibration,
             
-            /// 机主信息编辑
+            /// Edit the owner's information
             "isSupportHostInfomationEdit": items.isSupportHostInfomationEdit,
             
-            /// 手动拍照
+            /// Take a photo by hand
             "isSupportManualPhotographing": items.isSupportManualPhotographing,
             
-            /// 摇一摇拍照
+            /// Shake to take a photo
             "isSupportShakePhotographing": items.isSupportShakePhotographing,
             
-            /// 女性生理周期
+            /// Menstrual cycle
             "isSupportFemalePhysiologicalCycle": items.isSupportFemalePhysiologicalCycle,
             
-            /// 表盘功能
+            /// Watch faces
             "isSupportWatchFace": items.isSupportWatchFace,
             
-            /// 通讯录
+            /// Contacts
             "isSupportAddressBook": items.isSupportAddressBook,
             
-            /// ECG结果精准
+            /// Precise ECG result
             "isECGResultsAccurate": items.isECGResultsAccurate,
             
             
-            // MARK: - 运动模式
+            // MARK: - Sport modes
             
-            /// 登山
+            /// Mountain climbing
             "isSupportMountaineering": items.isSupportMountaineering,
             
-            /// 足球
+            /// Football
             "isSupportFootball": items.isSupportFootball,
             
-            /// 乒乓球
+            /// Table tennis
             "isSupportPingPang": items.isSupportPingPang,
             
-            /// 户外跑步
+            /// Outdoor running
             "isSupportOutdoorRunning": items.isSupportOutdoorRunning,
             
-            /// 室内跑步
+            /// Indoor running
             "isSupportIndoorRunning": items.isSupportIndoorRunning,
             
-            /// 户外步行
+            /// Outdoor walking
             "isSupportOutdoorWalking": items.isSupportOutdoorWalking,
             
-            /// 室内步行
+            /// Indoor walking
             "isSupportIndoorWalking": items.isSupportIndoorWalking,
             
-            /// 实时监护模式
+            /// Real-time monitoring mode
             "isSupportRealTimeMonitoring": items.isSupportRealTimeMonitoring,
             
-            /// 羽毛球
+            /// Badminton
             "isSupportBadminton": items.isSupportBadminton,
             
-            /// 健走
+            /// Brisk walking
             "isSupportWalk": items.isSupportWalk,
             
-            /// 游泳
+            /// Swimming
             "isSupportSwimming": items.isSupportSwimming,
             
-            /// 篮球
+            /// Basketball
             "isSupportPlayBall": items.isSupportPlayball,
             
-            /// 跳绳
+            /// Rope skipping
             "isSupportRopeSkipping": items.isSupportRopeskipping,
             
-            /// 骑行
+            /// Cycling
             "isSupportRiding": items.isSupportRiding,
             
-            /// 健身
+            /// Fitness
             "isSupportFitness": items.isSupportFitness,
             
-            /// 跑步
+            /// Running
             "isSupportRun": items.isSupportRun,
             
-            /// 室内骑行
+            /// Indoor cycling
             "isSupportIndoorRiding": items.isSupportIndoorRiding,
             
-            /// 踏步机
+            /// Stepper
             "isSupportStepper": items.isSupportStepper,
             
-            /// 划船机
+            /// Rowing machine
             "isSupportRowingMachine": items.isSupportRowingMachine,
             
-            /// 仰卧起坐
+            /// Sit-ups
             "isSupportSitUps": items.isSupportSitups,
             
-            /// 跳跃运动
+            /// Jumping
             "isSupportJumping": items.isSupportJumping,
             
-            /// 重量训练
+            /// Weight training
             "isSupportWeightTraining": items.isSupportWeightTraining,
             
-            /// 瑜伽
+            /// Yoga
             "isSupportYoga": items.isSupportYoga,
             
-            /// 徒步
+            /// Hiking
             "isSupportOnFoot": items.isSupportOnfoot,
             
-            // MARK: - === 扩充功能
+            // MARK: - === Additional features
             
-            /// 同步运动实时数据
+            /// Sync real-time sport data
             "isSupportSyncRealSportData": items.isSupportSyncRealSportData,
             
-            /// 启动心率测量
+            /// Start a heart rate measurement
             "isSupportStartHeartRateMeasurement": items.isSupportStartHeartRateMeasurement,
             
-            /// 启动血压测量
+            /// Start a blood pressure measurement
             "isSupportStartBloodPressureMeasurement": items.isSupportStartBloodPressureMeasurement,
             
-            /// 启动血氧测量
+            /// Start a blood oxygen measurement
             "isSupportStartBloodOxygenMeasurement": items.isSupportStartBloodOxygenMeasurement,
             
-            /// 启动体温测量
+            /// Start a body temperature measurement
             "isSupportStartBodyTemperatureMeasurement": items.isSupportStartBodyTemperatureMeasurement,
 
-            /// 启动压力测量
+            /// Start a stress measurement
             "isSupportStartPressureMeasurement": items.isSupportStartPressureMeasurement,
             
-            /// 启动呼吸率测量
+            /// Start a respiratory rate measurement
             "isSupportStartRespirationRateMeasurement": items.isSupportStartRespirationRateMeasurement,
 
-            /// 启动血糖测量
+            /// Start a blood glucose measurement
             "isSupportStartBloodGlucoseMeasurement": items.isSupportStartBloodGlucoseMeasurement,
 
-            /// 启动HRV测量
+            /// Start an HRV measurement
             "isSupportStartHRVMeasurement": items.isSupportStartHRVMeasurement,
             
-            /// 自定义表盘
+            /// Custom watch face
             "isSupportCustomWatchface": items.isSupportCustomWatchface,
             
             // =========
             
-            /// 精准血压测量
+            /// Precise blood pressure measurement
             "isSupportAccurateBloodPressureMeasurement": items.isSupportAccurateBloodPressureMeasurement,
             
-            /// SOS开关
+            /// SOS switch
             "isSupportSOS": items.isSupportSOS,
             
-            /// 血氧报警
+            /// Blood oxygen alarm
             "isSupportBloodOxygenAlarm": items.isSupportBloodOxygenAlarm,
             
-            /// 精准血压实时数据上传
+            /// Upload precise blood pressure data in real time
             "isSupportAccurateBloodPressureRealTimeDataUpload": items.isSupportAccurateBloodPressureRealTimeDataUpload,
             
-            /// Viber消息推送
+            /// Viber message push
             "isSupportInformationTypeViber": items.isSupportInformationTypeViber,
             
-            /// 其它消息推送
+            /// Other message push
             "isSupportInformationTypeOther": items.isSupportInformationTypeOther,
             
-            /// 自定义表盘颜色翻转
+            /// Swap the colors of a custom watch face
             "isFlipCustomDialColor": items.isFlipCustomDialColor,
             
-            /// 手表亮度调节五档
+            /// Five levels of watch brightness
             "isSupportFiveSpeedBrightness": items.isSupportFiveSpeedBrightness,
             
             
             // =============
             
-            /// 震动强度设置
+            /// Vibration strength setting
             "isSupportVibrationIntensitySetting": items.isSupportVibrationIntensitySetting,
             
-            /// 亮屏时间设置
+            /// Screen-on time setting
             "isSupportScreenTimeSetting": items.isSupportScreenTimeSetting,
             
-            /// 亮屏亮度调节
+            /// Screen brightness setting
             "isSupportScreenBrightnessAdjust": items.isSupportScreenBrightnessAdjust,
             
-            /// 血糖测量
+            /// Blood glucose measurement
             "isSupportBloodGlucose": items.isSupportBloodGlucose,
             
-            /// 运动暂停
+            /// Pause a sport
             "isSupportSportPause": items.isSupportSportPause,
 
-            ///是否支持运动断开延迟
+            /// Whether a delay is supported when a sport disconnects
             "isSupportMotionDelayDisconnect": items.isSupportMotionDelayDisconnect,
             
-            /// 喝水提醒
+            /// Reminder to drink water
             "isSupportDrinkWaterReminder": items.isSupportDrinkWaterReminder,
             
-            /// 发送名片
+            /// Send a business card
             "isSupportBusinessCard": items.isSupportBusinessCard,
             
-            /// 尿酸测量
+            /// Uric acid measurement
             "isSupportUricAcid": items.isSupportUricAcid,
             
             
-            // MARK: - 运动模式4
+            // MARK: - Sport modes 4
             
-            /// 网球
+            /// Tennis
             "isSupportVolleyball": items.isSupportVolleyball,
             
-            /// 皮划艇
+            /// Kayaking
             "isSupportKayak": items.isSupportKayak,
             
-            /// 轮滑
+            /// Roller skating
             "isSupportRollerSkating": items.isSupportRollerSkating,
             
-            /// 网球
+            /// Tennis
             "isSupportTennis": items.isSupportTennis,
             
-            /// 高尔夫
+            /// Golf
             "isSupportGolf": items.isSupportGolf,
             
-            /// 椭圆机
+            /// Elliptical trainer
             "isSupportEllipticalMachine": items.isSupportEllipticalMachine,
             
-            /// 舞蹈
+            /// Dancing
             "isSupportDance": items.isSupportDance,
             
-            /// 攀岩
+            /// Rock climbing
             "isSupportRockClimbing": items.isSupportRockClimbing,
             
             
-            /// 健身操
+            /// Aerobics
             "isSupportAerobics": items.isSupportAerobics,
             
-            /// 其它运动
+            /// Other sports
             "isSupportOtherSports": items.isSupportOtherSports,
             
-            /// 血酮测量
+            /// Blood ketone measurement
             "isSupportBloodKetone": items.isSupportBloodKetone,
             
-            /// 支持支付宝
+            /// Supports Alipay
             "isSupportAliPay": items.isSupportAliPay,
             
-            /// 安卓绑定
+            /// Android bonding
             "isSupportAndroidBind": items.isSupportAndroidBind,
             
-            /// 呼吸率告警
+            /// Respiratory rate alert
             "isSupportRespirationRateAlarm": items.isSupportRespirationRateAlarm,
             
-            /// 血脂测量
+            /// Blood lipid measurement
             "isSupportBloodFat": items.isSupportBloodFat,
             
-            /// 独立监测时间(E200测量)
+            /// Separate monitoring times (E200 measurement)
             "isSupportIndependentMonitoringTime": items.isSupportIndependentMonitoringTime,
             
-            /// 本地录音上传
+            /// Upload of local recordings
             "isSupportLocalRecordingFileUpload": items.isSupportLocalRecordingFileUpload,
             
-            /// 理疗记录
+            /// Physiotherapy records
             "isSupportPhysiotherapyRecords": items.isSupportPhysiotherapyRecords,
             
-            /// 是否支持消息推送 Zoom
+            /// Whether Zoom message push is supported
             "isSupportInformationTypeZoom": items.isSupportInformationTypeZoom,
             
-            /// 是否支持消息推送 TikTok
+            /// Whether TikTok message push is supported
             "isSupportInformationTypeTikTok": items.isSupportInformationTypeTikTok,
             
-            /// 是否支持消息推送 KakaoTalk
+            /// Whether KakaoTalk message push is supported
             "isSupportInformationTypeKaKaoTalk": items.isSupportInformationTypeKakaoTalk,
             
             
             // MARK: -
             
-            /// 是否支持睡眠提醒
+            /// Whether sleep reminders are supported
             "isSupportSleepReminder": items.isSupportSleepRemider,
             
-            /// 是否支持设备规格设置
+            /// Whether device specification settings are supported
             "isSupportDeviceSpecificationsSetting": items.isSupportDeviceSpecificationsSetting,
             
-            /// 是否支持设备本地运动上传
+            /// Whether uploading sports recorded on the device is supported
             "isSupportLocalSportDataUpload": items.isSupportLocalSportDataUpload,
             
-            /// 是否支持零星小睡
+            /// Whether naps are supported
             "isSupportFewSleep": items.isSupportFewSleep,
 
         ]

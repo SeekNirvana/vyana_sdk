@@ -3,7 +3,7 @@
 //  DFUnits
 //
 //  Created by DFung on 16/1/22.
-//  Copyright © 2016年 DFung. All rights reserved.
+//  Copyright © 2016 DFung. All rights reserved.
 //
 
 #import <UIKit/UIKit.h>

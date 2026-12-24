@@ -19,28 +19,28 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
   final eventChannel =
       const EventChannel('ycaviation.com/yc_product_plugin_event_channel');
 
-  /// 监听
+  /// Listeners
   void Function(dynamic event)? onData;
 
-  /// 订阅 - 解决  eventChannel 重复订阅的问题
+  /// Subscription - avoids subscribing to the eventChannel more than once
   StreamSubscription? _subscription;
 
-  // MARK: - 订阅
+  // MARK: - Subscription
 
-  /// 升级进度
+  /// Upgrade progress
   OTAProcessCallback? _otaCallback;
 
-  /// 初始化通道
+  /// Initialize the channels
   void initChannel() {
     methodChannel.setMethodCallHandler((call) async {
-      // debugPrint("原生调用 ${call.toString}");
+      // debugPrint("Native call ${call.toString}");
 
       String method = call.method;
       dynamic arguments = call.arguments;
 
       switch (method) {
         case "upgradeState":
-          debugPrint("ota 参数 ${arguments.toString()}");
+          debugPrint("ota arguments ${arguments.toString()}");
           final info = arguments as Map;
           int code = info["code"];
           double process = double.parse(info["progress"].toString());
@@ -67,7 +67,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     //
     //   // final eventMap = event;
     //   //
-    //   // // 找手机
+    //   // // Find the phone
     //   // if (eventMap.keys.contains(NativeEventType.deviceControlFindPhoneStateChange)) {
     //   //   final int index = eventMap[NativeEventType.deviceControlFindPhoneStateChange];
     //   //   final state = DeviceControlState.values[index];
@@ -79,7 +79,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     //   //   return;
     //   // }
     //   //
-    //   // // 拍照
+    //   // // Photo
     //   // if (eventMap.keys.contains(NativeEventType.deviceControlPhotoStateChange)) {
     //   //   final int index = eventMap[NativeEventType.deviceControlPhotoStateChange];
     //   //   final state = DeviceControlPhotoState.values[index];
@@ -92,11 +92,11 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     //   // }
     //
     // }, onError: (error) {
-    //   debugPrint("出错了 ${error.toString()}");
+    //   debugPrint("Error ${error.toString()}");
     // });
   }
 
-  /// 获取设备平台
+  /// Get the device's platform
   @override
   Future<String?> getPlatformVersion() async {
     final version =
@@ -104,11 +104,11 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return version;
   }
 
-  // MARK: - 蓝牙设备相关
+  // MARK: - Bluetooth devices
   @override
   Future<void> initPlugin(
       {bool isReconnectEnable = true, bool isLogEnable = false}) async {
-    // 初始化
+    // Initialize
     initChannel();
 
     await methodChannel
@@ -122,12 +122,12 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
 
   @override
   void cancelListening() {
-    // debugPrint("===== 订阅取消 ==== ");
+    // debugPrint("===== Subscription cancelled ==== ");
     _subscription?.cancel();
     _subscription = null;
   }
 
-  /// 开启监听
+  /// Start listening
   @override
   void onListening(void Function(dynamic event) onData) {
     _subscription?.cancel();
@@ -142,7 +142,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
           "====" +
           event.values.toString());
 
-      // 处理一下回连的问题
+      // Handle reconnecting
       if (event.keys.contains(NativeEventType.bluetoothStateChange) &&
           event.keys.contains(NativeEventType.deviceInfo)) {
         final int connectState = event[NativeEventType.bluetoothStateChange];
@@ -154,7 +154,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
 
           debugPrint("===== onListening deviceInfo ==== $deviceInfo");
 
-          // 清空队列
+          // Clear the queue
           clearQueue();
 
           debugPrint("===== onListening getDeviceFeature");
@@ -172,7 +172,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
         }
       }
 
-      // 执行回调
+      // Run the callback
       onData(event);
     });
   }
@@ -189,7 +189,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     if (devices?.isEmpty ?? false) {
       return [];
     }
-    print("设备列表$devices");
+    print("Device list $devices");
     return List<BluetoothDevice>.generate(devices?.length ?? 0, (index) {
       return BluetoothDevice.formJson(devices?[index]);
     });
@@ -220,6 +220,41 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
         "connectDevice", deviceIdentifier);
   }
 
+  static final RegExp _macPattern =
+      RegExp(r'^[0-9A-Fa-f]{2}(:[0-9A-Fa-f]{2}){5}$');
+
+  /// The address the platform reconnects by, or null when nothing usable was
+  /// saved: a MAC address on Android, the CoreBluetooth identifier on iOS.
+  @visibleForTesting
+  static String? reconnectAddress(
+      {String? deviceIdentifier, String? macAddress, required bool isAndroid}) {
+    final saved = [macAddress, deviceIdentifier]
+        .whereType<String>()
+        .map((value) => value.trim())
+        .where((value) => value.isNotEmpty);
+    for (final value in saved) {
+      if (_macPattern.hasMatch(value) == isAndroid) return value;
+    }
+    return null;
+  }
+
+  @override
+  Future<bool> reconnectDevice(
+      {String? deviceIdentifier, String? macAddress}) async {
+    final address = reconnectAddress(
+        deviceIdentifier: deviceIdentifier,
+        macAddress: macAddress,
+        isAndroid: Platform.isAndroid);
+    if (address == null) return false;
+    try {
+      return await methodChannel.invokeMethod<bool>(
+              "reconnectDevice", address) ??
+          false;
+    } on PlatformException {
+      return false;
+    }
+  }
+
   @override
   Future<bool?> disconnectDevice({String deviceIdentifier = ""}) async {
     return await methodChannel.invokeMethod<bool>(
@@ -231,7 +266,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return await methodChannel.invokeMethod<int>("getBluetoothState");
   }
 
-  /// 获得功能列表
+  /// Get the feature list
   @override
   Future<DeviceFeature?> getDeviceFeature({BluetoothDevice? device}) async {
     try {
@@ -249,8 +284,8 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
       // populated yet (common on iOS after auto-reconnect); the caller can retry.
       debugPrint('getDeviceFeature returned code=$code (no capabilities yet)');
     } catch (e) {
-      print('获取设备功能失败: $e');
-      // 返回默认的DeviceFeature或null
+      print('Getting the device features failed: $e');
+      // Return the default DeviceFeature or null
       return null;
     }
     return null;
@@ -267,7 +302,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     int statusCode = code;
     List list = [];
 
-    // 有数据才解析
+    // Parse only if there is data
     if (code == PluginState.succeed) {
       final data = result?["data"] as List;
 
@@ -279,13 +314,13 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
           }
 
         case HealthDataType.sleep:
-          debugPrint("睡眠");
+          debugPrint("Sleep");
           for (var element in data) {
             SleepDataInfo info = SleepDataInfo.fromJson(element as Map);
             list.add(info);
           }
 
-        // 心率
+        // Heart rate
         case HealthDataType.heartRate:
           for (var element in data) {
             HeartRateDataInfo info = HeartRateDataInfo.fromJson(element as Map);
@@ -399,7 +434,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, mcuPlatform);
   }
 
-  /// 设置时间
+  /// Set the time
   @override
   Future<PluginResponse?> setDeviceSyncPhoneTime() async {
     final info =
@@ -410,7 +445,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 设置步数目标
+  /// Set the step goal
   @override
   Future<PluginResponse?> setDeviceStepGoal(int step) async {
     final info =
@@ -421,7 +456,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 设置睡眠目标
+  /// Set the sleep goal
   @override
   Future<PluginResponse?> setDeviceSleepGoal(int hour, int minute) async {
     final info = await methodChannel
@@ -432,7 +467,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 设置用户信息
+  /// Set the user information
   @override
   Future<PluginResponse?> setDeviceUserInfo(
       int height, int weight, int age, DeviceUserGender gender) async {
@@ -444,7 +479,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 肤色设置
+  /// Skin color setting
   @override
   Future<PluginResponse?> setDeviceSkinColor(
       {DeviceSkinColorLevel level = DeviceSkinColorLevel.yellow}) async {
@@ -456,7 +491,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 设置单位
+  /// Set the units
   @override
   Future<PluginResponse?> setDeviceUnit(
       {DeviceDistanceUnit distance = DeviceDistanceUnit.km,
@@ -481,7 +516,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 防丢设置
+  /// Anti-loss setting
   @override
   Future<PluginResponse?> setDeviceAntiLost(bool isEnable) async {
     final info =
@@ -492,7 +527,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 设置勿扰
+  /// Set do not disturb
   @override
   Future<PluginResponse?> setDeviceNotDisturb(bool isEnable, int startHour,
       int startMinute, int endHour, int endMinute) async {
@@ -504,7 +539,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 设置语言
+  /// Set the language
   /// language - DeviceLanguageType
   @override
   Future<PluginResponse?> setDeviceLanguage(int language) async {
@@ -516,7 +551,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 久坐提醒
+  /// Sedentary reminder
   @override
   Future<PluginResponse?> setDeviceSedentary(
       bool isEnable,
@@ -568,7 +603,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 设置手机系统信息
+  /// Set the phone's system information
   @override
   Future<PluginResponse?> setPhoneSystemInfo() async {
     final info = await methodChannel.invokeMethod<Map>('setPhoneSystemInfo');
@@ -578,7 +613,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 抬腕亮屏
+  /// Raise the wrist to wake the screen
   @override
   Future<PluginResponse?> setDeviceWristBrightScreen(bool isEnable) async {
     final info = await methodChannel.invokeMethod<Map>(
@@ -589,7 +624,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 亮度设置
+  /// Brightness setting
   @override
   Future<PluginResponse?> setDeviceDisplayBrightness(
       DeviceDisplayBrightnessLevel level) async {
@@ -601,7 +636,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 健康监测(心率监测)
+  /// Health monitoring (heart rate monitoring)
   @override
   Future<PluginResponse?> setDeviceHealthMonitoringMode(
       {bool isEnable = true, int interval = 60}) async {
@@ -613,7 +648,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 温度监测 (一般不需要使用)
+  /// Temperature monitoring (normally not needed)
   @override
   Future<PluginResponse?> setDeviceTemperatureMonitoringMode(
       {bool isEnable = true, int interval = 60}) async {
@@ -625,7 +660,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 心率报警
+  /// Heart rate alarm
   @override
   Future<PluginResponse?> setDeviceHeartRateAlarm(
       {bool isEnable = true,
@@ -640,7 +675,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 血压报警
+  /// Blood pressure alarm
   @override
   Future<PluginResponse?> setDeviceBloodPressureAlarm(
       bool isEnable,
@@ -662,7 +697,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 血氧报警
+  /// Blood oxygen alarm
   @override
   Future<PluginResponse?> setDeviceBloodOxygenAlarm(
       {bool isEnable = true, int minimum = 90}) async {
@@ -674,7 +709,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 呼吸率报警
+  /// Respiratory rate alarm
   @override
   Future<PluginResponse?> setDeviceRespirationRateAlarm(
       bool isEnable, int maximum, int minimum) async {
@@ -686,7 +721,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 温度报警
+  /// Temperature alarm
   @override
   Future<PluginResponse?> setDeviceTemperatureAlarm(bool isEnable,
       String maximumTemperature, String minimumTemperature) async {
@@ -695,7 +730,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     int lowTemperatureIntegerValue = 0;
     int lowTemperatureDecimalValue = 0;
 
-    // 上限
+    // Upper limit
     if (maximumTemperature.contains(".")) {
       final tem = maximumTemperature.split(".");
       highTemperatureIntegerValue = num.parse(tem.first).toInt();
@@ -705,7 +740,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
       highTemperatureDecimalValue = 0;
     }
 
-    // 下限
+    // Lower limit
     if (minimumTemperature.contains(".")) {
       final tem = minimumTemperature.split(".");
       lowTemperatureIntegerValue = num.parse(tem.first).toInt();
@@ -729,7 +764,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 获取主题
+  /// Get the theme
   @override
   Future<PluginResponse<DeviceThemeInfo>?> queryDeviceTheme() async {
     final info = await methodChannel.invokeMethod<Map>('queryDeviceTheme');
@@ -742,7 +777,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, theme);
   }
 
-  /// 设置主题
+  /// Set the theme
   @override
   Future<PluginResponse?> setDeviceTheme(int index) async {
     final info = await methodChannel.invokeMethod<Map>('setDeviceTheme', index);
@@ -752,7 +787,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 设置睡眠提醒时间
+  /// Set the time of the sleep reminder
   @override
   Future<PluginResponse?> setDeviceSleepReminder(
       bool isEnable, int hour, int minute, Set<int> repeat) async {
@@ -773,8 +808,8 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 通知开关(ANCS)
-  /// items - DeviceInfoPushType 成员
+  /// Notification switch (ANCS)
+  /// items - DeviceInfoPushType members
   @override
   Future<PluginResponse?> setDeviceInfoPush(
       bool isEnable, Set<DeviceInfoPushType> items) async {
@@ -860,7 +895,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 定时任务
+  /// Timed task
   @override
   Future<PluginResponse?> setDevicePeriodicReminderTask(
       DevicePeriodicReminderType reminderType,
@@ -898,7 +933,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 恢复出厂设置
+  /// Restore the factory settings
   @override
   Future<PluginResponse?> restoreFactorySettings() async {
     final info =
@@ -909,7 +944,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 发送生理周期
+  /// Send the menstrual cycle
   @override
   Future<PluginResponse?> sendDeviceMenstrualCycle(
       int time, int duration, int cycle) async {
@@ -921,7 +956,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 发送手机UUID
+  /// Send the phone's UUID
   @override
   Future<PluginResponse?> sendPhoneUUIDToDevice(String content) async {
     final info =
@@ -932,7 +967,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 找设备
+  /// Find the device
   @override
   Future<PluginResponse?> findDevice(
       {int remindCount = 5, int remindInterval = 1}) async {
@@ -944,7 +979,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 关机、复位
+  /// Shut down, reset
   @override
   Future<PluginResponse?> deviceSystemOperator(
       DeviceSystemOperator operator) async {
@@ -956,7 +991,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 血压校准
+  /// Blood pressure calibration
   @override
   Future<PluginResponse?> bloodPressureCalibration(
       int systolicBloodPressure, int diastolicBloodPressure) async {
@@ -969,7 +1004,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 温度校准
+  /// Temperature calibration
   @override
   Future<PluginResponse?> temperatureCalibration() async {
     final info =
@@ -980,7 +1015,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 血糖标定
+  /// Blood glucose calibration
   @override
   Future<PluginResponse?> bloodGlucoseCalibration(
       DeviceBloodGlucoseCalibrationaMode mode, String value) async {
@@ -1003,7 +1038,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 今日天气
+  /// Today's weather
   @override
   Future<PluginResponse?> sendTodayWeather(
       DeviceWeatherType weatherType,
@@ -1022,7 +1057,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 波形数据上传
+  /// Waveform data upload
   @override
   Future<PluginResponse?> waveDataUpload(
       YCWaveUploadState state, YCWaveDataType dataType) async {
@@ -1034,7 +1069,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 明日天气
+  /// Tomorrow's weather
   @override
   Future<PluginResponse?> sendTomorrowWeather(
       DeviceWeatherType weatherType,
@@ -1053,7 +1088,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 尿酸标定
+  /// Uric acid calibration
   @override
   Future<PluginResponse?> uricAcidCalibration(int uricAcid) async {
     final info =
@@ -1064,7 +1099,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 血脂标定
+  /// Blood lipid calibration
   @override
   Future<PluginResponse?> bloodFatCalibration(String cholesterol) async {
     final info = await methodChannel.invokeMethod<Map>(
@@ -1075,7 +1110,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 消息推送(Android)
+  /// Message push (Android)
   @override
   Future<PluginResponse?> appPushNotifications(
       AndroidDevicePushNotificationType type,
@@ -1093,7 +1128,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 名片下发
+  /// Send a business card
   @override
   Future<PluginResponse?> sendBusinessCard(int type, String contents) async {
     final info = await methodChannel
@@ -1104,7 +1139,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 查询名片
+  /// Query a business card
   @override
   Future<PluginResponse?> queryBusinessCard(int type) async {
     final info =
@@ -1116,7 +1151,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, contents);
   }
 
-  /// 设备退出睡眠
+  /// The device leaves sleep
   @override
   Future<PluginResponse?> sendDeviceQuiteSleep() async {
     final info = await methodChannel.invokeMethod<Map>('sendDeviceQuiteSleep');
@@ -1126,7 +1161,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, "");
   }
 
-  /// 拍照
+  /// Photo
   @override
   Future<PluginResponse?> appControlTakePhoto(bool isEnable) async {
     final info =
@@ -1150,21 +1185,21 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, contents);
   }
 
-  /// 测量类型
+  /// Measurement type
   @override
   Future<PluginResponse?> appControlMeasureHealthData(bool isEnable,
       DeviceAppControlMeasureHealthDataType healthDataType) async {
     final info = await methodChannel.invokeMethod<Map>(
         'appControlMeasureHealthData',
         [isEnable ? 1 : 0, healthDataType.index]);
-    debugPrint("测量返回值$info");
+    debugPrint("Measurement returned $info");
     final int statusCode = info?["code"];
     final String contents = info?["data"];
-    debugPrint("成功码:$statusCode测量返回值$info");
+    debugPrint("Status code: $statusCode, measurement returned $info");
     return PluginResponse(statusCode, contents);
   }
 
-  /// 控制实时数据上传
+  /// Control the upload of real-time data
   @override
   Future<PluginResponse?> realTimeDataUpload(
       bool isEnable, DeviceRealTimeDataType dataType) async {
@@ -1177,7 +1212,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, contents);
   }
 
-  /// 开启ECG测量
+  /// Start an ECG measurement
   @override
   Future<PluginResponse?> startECGMeasurement() async {
     final info = await methodChannel.invokeMethod<Map>('startECGMeasurement');
@@ -1187,7 +1222,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, null);
   }
 
-  /// 结束ECG测量
+  /// End the ECG measurement
   @override
   Future<PluginResponse?> stopECGMeasurement() async {
     final info = await methodChannel.invokeMethod<Map>('stopECGMeasurement');
@@ -1217,9 +1252,9 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, result);
   }
 
-  // MARK: - 历史ECG
+  // MARK: - ECG history
 
-  /// 查询基本信息
+  /// Query the basic information
   @override
   Future<PluginResponse?> queryCollectDataBasicInfo(
       DeviceCollectDataType type) async {
@@ -1232,16 +1267,16 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, data);
   }
 
-  /// 1. 配置实时采样率
+  /// 1. Set the real-time sample rate
   /// - Parameters:
-  ///   - type: 数据类型（对应YCQuerySampleRateType的index）
-  ///   - sampleRate: 采样率值（4字节范围）
+  ///   - type: data type (index of YCQuerySampleRateType)
+  ///   - sampleRate: sample rate (fits in 4 bytes)
   @override
   Future<PluginResponse?> appConfigureSampleRate(
       int type, int sampleRate) async {
     final result = await methodChannel.invokeMethod<Map>(
       'appConfigureSampleRate',
-      [type, sampleRate], // 按顺序传递参数：类型index、采样率值
+      [type, sampleRate], // Pass the arguments in order: type index, sample rate
     );
 
     final int statusCode = result?["code"] ?? -1;
@@ -1250,16 +1285,16 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, data);
   }
 
-  /// 2. 配置实时PPG参数
+  /// 2. Set the real-time PPG parameters
   /// - Parameters:
-  ///   - ledCombination: LED组合列表（YCUsedLedCombinationType的index集合）
-  ///   - proximityLed: 接近检测LED类型（YCProximityDetectionLedType的index）
-  ///   - redLightPdCombination: 红光PD组合列表
-  ///   - infraredLightPdCombination: 红外光PD组合列表
-  ///   - greenLightPdCombination: 绿光PD组合列表
-  ///   - redLightLedCombination: 红光LED组合列表
-  ///   - infraredLightLedCombination: 红外光LED组合列表
-  ///   - greenLightLedCombination: 绿光LED组合列表
+  ///   - ledCombination: list of LED combinations (indexes of YCUsedLedCombinationType)
+  ///   - proximityLed: proximity detection LED type (index of YCProximityDetectionLedType)
+  ///   - redLightPdCombination: list of PD combinations for red light
+  ///   - infraredLightPdCombination: list of PD combinations for infrared light
+  ///   - greenLightPdCombination: list of PD combinations for green light
+  ///   - redLightLedCombination: list of LED combinations for red light
+  ///   - infraredLightLedCombination: list of LED combinations for infrared light
+  ///   - greenLightLedCombination: list of LED combinations for green light
   @override
   Future<PluginResponse?> appConfigureRealTimePpg(
     List<int> ledCombination,
@@ -1282,7 +1317,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
         redLightLedCombination,
         infraredLightLedCombination,
         greenLightLedCombination,
-      ], // 按顺序传递8个参数
+      ], // Pass the 8 arguments in order
     );
 
     final int statusCode = result?["code"] ?? -1;
@@ -1291,29 +1326,29 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, data);
   }
 
-  /// 3. 查询MEMS传感器配置
+  /// 3. Query the MEMS sensor configuration
   @override
   Future<PluginResponse?> appQueryMems() async {
     final result = await methodChannel.invokeMethod<Map>(
       'appQueryMems',
-      null, // 无参数
+      null, // No arguments
     );
 
     final int statusCode = result?["code"] ?? -1;
-    final data = result?["data"]; // 成功时返回传感器类型index列表
+    final data = result?["data"]; // On success, returns a list of sensor type indexes
 
     return PluginResponse(statusCode, data);
   }
 
-  /// 4. 控制MEMS开关
+  /// 4. Turn MEMS sensors on or off
   /// - Parameters:
-  ///   - onOff: 开关状态（0=关闭，非0=打开）
-  ///   - types: 传感器类型列表（YCMEMSSensorType的index集合）
+  ///   - onOff: the switch (0 = off, anything else = on)
+  ///   - types: list of sensor types (indexes of YCMEMSSensorType)
   @override
   Future<PluginResponse?> appMemsSwitch(bool onOff, List<int> types) async {
     final result = await methodChannel.invokeMethod<Map>(
       'appMemsSwitch',
-      [onOff, types], // 按顺序传递参数：开关状态、传感器类型列表
+      [onOff, types], // Pass the arguments in order: switch, list of sensor types
     );
 
     final int statusCode = result?["code"] ?? -1;
@@ -1322,7 +1357,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, data);
   }
 
-  /// 查询指信息
+  /// Query the information
   @override
   Future<PluginResponse?> queryCollectDataInfo(
       DeviceCollectDataType type, int index) async {
@@ -1334,7 +1369,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, "");
   }
 
-  /// 删除
+  /// Delete
   @override
   Future<PluginResponse?> deleteCollectData(
       DeviceCollectDataType type, int index) async {
@@ -1346,7 +1381,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, "");
   }
 
-  /// 开始语音识别
+  /// Start speech recognition
   @override
   Future<PluginResponse?> startSpeechRecognition() async {
     final info =
@@ -1357,7 +1392,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, "");
   }
 
-  /// 结束语音识别
+  /// End speech recognition
   @override
   Future<PluginResponse?> stopSpeechRecognition() async {
     final info = await methodChannel.invokeMethod<Map>('stopSpeechRecognition');
@@ -1367,7 +1402,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, "");
   }
 
-  /// 固件升级
+  /// Firmware upgrade
   @override
   Future<void> deviceUpgrade(DeviceMcuPlatform mcuPlatform,
       String firmwareAbsolutePath, OTAProcessCallback processCallBack) async {
@@ -1377,7 +1412,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
         'deviceUpgrade', [mcuPlatform.index, firmwareAbsolutePath]);
   }
 
-  /// 查询表盘信息
+  /// Query the watch faces
   @override
   Future<PluginResponse<List<DeviceWatchInfo>>?> queryWatchFaceInfo() async {
     final result = await methodChannel.invokeMapMethod("queryWatchFaceInfo");
@@ -1395,7 +1430,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, list);
   }
 
-  /// 切换表盘
+  /// Switch the watch face
   @override
   Future<PluginResponse?> changeWatchFace(int dialID) async {
     final result =
@@ -1404,7 +1439,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, "");
   }
 
-  /// 删除表盘
+  /// Delete a watch face
   @override
   Future<PluginResponse?> deleteWatchFace(int dialID) async {
     final result =
@@ -1413,7 +1448,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, "");
   }
 
-  /// 下载表盘
+  /// Download a watch face
   @override
   Future<PluginResponse?> installWatchFace(
       bool isEnable,
@@ -1430,7 +1465,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, "");
   }
 
-  /// 查询缩略图的信息
+  /// Query the thumbnail's information
   @override
   Future<PluginResponse<DeviceCustomWatchFaceDataInfo>?>
       queryDeviceCustomWatchFaceInfo(String filePath) async {
@@ -1443,7 +1478,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, info);
   }
 
-  /// 安装自定义表盘
+  /// Install a custom watch face
   @override
   Future<PluginResponse>? installCustomWatchFace(
       int dialID,
@@ -1473,7 +1508,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, "");
   }
 
-  /// 切换杰理表盘
+  /// Switch the JieLi watch face
   @override
   Future<PluginResponse?> changeJieLiWatchFace(String watchName) async {
     final result =
@@ -1482,7 +1517,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, "");
   }
 
-  /// 删除杰理表盘
+  /// Delete a JieLi watch face
   @override
   Future<PluginResponse?> deleteJieLiWatchFace(String watchName) async {
     final result =
@@ -1491,7 +1526,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, "");
   }
 
-  /// 下载杰理表盘
+  /// Download a JieLi watch face
   @override
   Future<PluginResponse?> installJieLiWatchFace(String watchName,
       String filePath, ProcessCallback processCallback) async {
@@ -1503,7 +1538,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, "");
   }
 
-  /// 查询设备信息
+  /// Query the device's information
   @override
   Future<PluginResponse<DeviceDisplayParametersInfo>?>
       queryDeviceDisplayParametersInfo() async {
@@ -1515,7 +1550,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, info);
   }
 
-  /// 安装杰理自定义表盘
+  /// Install a custom JieLi watch face
   @override
   Future<PluginResponse?> installJieLiCustomWatchFace(
       String watchName,
@@ -1545,7 +1580,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, "");
   }
 
-  /// 查询杰理通讯录
+  /// Query the JieLi contacts
   @override
   Future<PluginResponse<List<DeviceContactInfo>>?>
       queryJieLiDeviceContacts() async {
@@ -1564,7 +1599,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, items);
   }
 
-  /// 更新杰理通讯录
+  /// Update the JieLi contacts
   @override
   Future<PluginResponse?> updateJieLiDeviceContacts(
       List<DeviceContactInfo> items) async {
@@ -1583,7 +1618,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, "");
   }
 
-  /// 更新通讯录
+  /// Update the contacts
   @override
   Future<PluginResponse?> updateDeviceContacts(
       List<DeviceContactInfo> items) async {
@@ -1602,12 +1637,12 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return PluginResponse(statusCode, "");
   }
 
-  /// 获取日志文件
+  /// Get the log files
   @override
   Future<PluginResponse?> getLogFilePath(LoggerType logType) async {
     if (logType == LoggerType.appSdkLog) {
       final result = await methodChannel.invokeMapMethod("getLogFilePath");
-      // print("结果$result");
+      // print("Result $result");
       final int statusCode = result?["code"];
       final String filePath = result?["data"];
       return PluginResponse(statusCode, filePath);
@@ -1627,7 +1662,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     return null;
   }
 
-  /// 清除日志文件
+  /// Clear the log files
   @override
   Future<PluginResponse?> clearSDKLog() async {
     final result = await methodChannel.invokeMapMethod("clearSDKLog");
@@ -1651,7 +1686,7 @@ class MethodChannelYcProductPlugin extends YcProductPluginPlatform {
     // return PluginResponse(0, map);
     List list = [];
     final data = result?["data"] as List;
-    print("settingGetAllAlarm结果 ${data.length}");
+    print("settingGetAllAlarm result ${data.length}");
     for (var element in data) {
       AlarmClockInfo info = AlarmClockInfo.fromJson(element as Map);
       list.add(info);

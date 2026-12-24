@@ -2,7 +2,7 @@
 
 This file records native artifacts preserved from the working SDK package currently used by the Vyana app.
 
-The goal of this fork is reproducibility first. These files are copied as-is and should not be removed or replaced without a dedicated audit and real-device test pass.
+The goal of this fork is reproducibility first. These files are copied as-is, except for translated comments in the iOS headers (see Notes), and should not be removed or replaced without a dedicated audit and real-device test pass.
 
 ## Android Artifacts
 
@@ -58,6 +58,29 @@ The podspec also references:
 
 - `iOSDFULibrary`, `~> 4.13.0`
 
+## SVARA Artifacts
+
+These are in the nested package `packages/vyana_svara`, copied unchanged from the vendor's delivery (Android 0.3.1, iOS 1.0.7).
+
+| SHA-256 | Path in `packages/vyana_svara` |
+| --- | --- |
+| `2cb393c85ce1153e041645ad694c76b1f0ce367f3f0d41104746bce72bb6c44a` | `android/libs/jy-ring-android-0.3.1.aar` |
+| `50a57b61082fb38955df46d62373b3a3d87aa7dcb01ea71c4bdd7ca198411cda` | `ios/Frameworks/JyBleSdk.xcframework/ios-arm64/JyBleSdk.framework/JyBleSdk` |
+| `7ce93d693d070fe9aa2de656fb1249f3ebcd0c8803a12eca15b028bdd036c670` | `ios/Frameworks/JyBleSdk.xcframework/ios-arm64-simulator/JyBleSdk.framework/JyBleSdk` |
+
+- Android: needs `compileSdk` 36 and API 23 or newer. Its native code is for `arm64-v8a` and `armeabi-v7a` only. It needs `org.jetbrains.kotlinx:kotlinx-coroutines-android` (1.10.2 here).
+- iOS: a dynamic framework for iOS 15.0 or newer, for arm64 iPhones and arm64 simulators.
+- The notices for the open-source code inside it are in `packages/vyana_svara/third_party_licenses`.
+- No firmware files or vendor demo apps are included.
+
 ## Notes
 
-Chinese comments and strings inside vendored framework headers or binary metadata are left untouched because those artifacts are third-party vendor deliverables. Wrapper code controlled by this package has been cleaned to English.
+Comments in this package's own code are in English.
+
+The comments, section titles and deprecation messages in the header files under `ios/Frameworks` have been translated from Chinese to English. No declarations were changed. Note:
+
+- `NorchFilter.h` was also converted to UTF-8.
+- The signatures of the simulator builds of JL_BLEKit, JL_OTALib and JLLogHelper cover their headers, so they no longer verify. Apps for iPhone are not affected.
+- A new version from a vendor brings back the original comments.
+
+Chinese text remains inside the vendors' compiled libraries and the files generated with them, and in the license texts, which are kept as published.

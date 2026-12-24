@@ -14,7 +14,7 @@ extension YcProductPlugin {
     
     
     
-    /// 开启ECG测量
+    /// Start an ECG measurement
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -51,7 +51,7 @@ extension YcProductPlugin {
     }
     
     
-    /// 结束ECG测量
+    /// End the ECG measurement
     /// - Parameters:
     ///   - arguments: <#arguments description#>
     ///   - result: <#result description#>
@@ -65,14 +65,14 @@ extension YcProductPlugin {
         }
     }
     
-    /// 获取ECG的结果
+    /// Get the ECG result
     public func getECGResult(_ arguments: Any?, result: @escaping FlutterResult) {
         
         ecgAlgorithmManager.getECGMeasurementResult(deviceHeartRate: 0, deviceHRV: 0) { ecgResult in
             
             var info = [String: Any]()
             
-            // 心率
+            // Heart rate
             let hearRate = ecgResult.hearRate
             let hrv = ecgResult.hrv
             let qrsType = ecgResult.qrsType

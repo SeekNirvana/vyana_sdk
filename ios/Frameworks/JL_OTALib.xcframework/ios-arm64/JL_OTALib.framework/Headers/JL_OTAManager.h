@@ -2,7 +2,7 @@
 //  JL_OTAManager.h
 //  JL_BLEKit
 //
-//  Created by 杰理科技 on 2021/11/16.
+//  Created by JieLi Technology on 2021/11/16.
 //  Copyright © 2021 www.zh-jieli.com. All rights reserved.
 //
 
@@ -13,110 +13,110 @@ NS_ASSUME_NONNULL_BEGIN
 @class JLOtaReConnectOption;
 
 typedef NS_ENUM(UInt16, JL_OTAResult) {
-    /// OTA升级成功
+    /// OTA upgrade succeeded
     JL_OTAResultSuccess = 0x00,
-    /// OTA升级失败
+    /// OTA upgrade failed
     JL_OTAResultFail = 0x01,
-    /// OTA升级数据为空
+    /// OTA upgrade data is empty
     JL_OTAResultDataIsNull = 0x02,
-    /// OTA指令失败
+    /// OTA command failed
     JL_OTAResultCommandFail = 0x03,
-    /// OTA标示偏移查找失败
+    /// Failed to find the OTA identifier offset
     JL_OTAResultSeekFail = 0x04,
-    /// OTA升级固件信息错误
+    /// OTA upgrade firmware information error
     JL_OTAResultInfoFail = 0x05,
-    /// OTA升级设备电压低
+    /// Device voltage is low for OTA upgrade
     JL_OTAResultLowPower = 0x06,
-    /// 未能进入OTA升级模式
+    /// Failed to enter OTA upgrade mode
     JL_OTAResultEnterFail = 0x07,
-    /// OTA升级中
+    /// OTA upgrade in progress
     JL_OTAResultUpgrading = 0x08,
-    /// OTA需重连设备(uuid方式)
+    /// OTA requires reconnecting the device (uuid method)
     JL_OTAResultReconnect = 0x09,
-    /// OTA需设备重启
+    /// OTA requires a device restart
     JL_OTAResultReboot = 0x0a,
-    /// OTA准备中
+    /// OTA preparing
     JL_OTAResultPreparing = 0x0b,
-    /// OTA准备完成
+    /// OTA preparation complete
     JL_OTAResultPrepared = 0x0f,
-    /// 设备已在升级中
+    /// The device is already upgrading
     JL_OTAResultStatusIsUpdating = 0x10,
-    /// 当前固件多台设备连接，请手动断开另一个设备连接
+    /// Multiple devices are connected with the current firmware, please disconnect the other device manually
     JL_OTAResultFailedConnectMore = 0x11,
-    /// 升级数据校验失败，SN 多次重复
+    /// Upgrade data check failed, SN repeated multiple times
     JL_OTAResultFailSameSN = 0xe0,
-    /// 升级取消
+    /// Upgrade cancelled
     JL_OTAResultCancel = 0xe1,
-    /// 升级数据校验失败
+    /// Upgrade data check failed
     JL_OTAResultFailVerification = 0xf1,
-    /// 升级失败
+    /// Upgrade failed
     JL_OTAResultFailCompletely = 0xf2,
-    /// 升级数据校验失败，加密Key不对
+    /// Upgrade data check failed, wrong encryption Key
     JL_OTAResultFailKey = 0xf3,
-    /// 升级文件出错
+    /// Upgrade file error
     JL_OTAResultFailErrorFile = 0xf4,
-    /// uboot不匹配
+    /// uboot mismatch
     JL_OTAResultFailUboot = 0xf5,
-    /// 升级过程长度出错
+    /// Length error during upgrade
     JL_OTAResultFailLenght = 0xf6,
-    /// 升级过程flash读写失败
+    /// Flash read/write failed during upgrade
     JL_OTAResultFailFlash = 0xf7,
-    /// 升级过程指令超时
+    /// Command timeout during upgrade
     JL_OTAResultFailCmdTimeout = 0xf8,
-    /// 相同版本
+    /// Same version
     JL_OTAResultFailSameVersion = 0xf9,
-    /// TWS耳机未连接
+    /// TWS earbuds not connected
     JL_OTAResultFailTWSDisconnect = 0xfa,
-    /// 耳机未在充电仓
+    /// Earbuds not in the charging case
     JL_OTAResultFailNotInBin = 0xfb,
-    /// OTA需重连设备(mac方式)
+    /// OTA requires reconnecting the device (mac method)
     JL_OTAResultReconnectWithMacAddr = 0xfc,
-    /// OTA设备断开
+    /// OTA device disconnected
     JL_OTAResultDisconnect = 0xfd,
-    /// OTA需重连设备(更新资源)
+    /// OTA requires reconnecting the device (update resources)
     JL_OTAResultReconnectUpdateSource = 0xfe,
-    /// OTA未知错误
+    /// OTA unknown error
     JL_OTAResultUnknown
 };
 
 typedef NS_ENUM(UInt8, JL_OTAReconnectType) {
-    JL_OTAReconnectTypeUUID = 0x00,    // OTA升级回连使用uuid
-    JL_OTAReconnectTypeMACAddr = 0x01, // OTA升级回连使用mac地址
+    JL_OTAReconnectTypeUUID = 0x00,    // OTA upgrade reconnects using uuid
+    JL_OTAReconnectTypeMACAddr = 0x01, // OTA upgrade reconnects using mac address
 };
 
 typedef NS_ENUM(UInt8, JL_OtaStatus) {
-    JL_OtaStatusNormal = 0, // 正常升级
-    JL_OtaStatusForce = 1,  // 强制升级
+    JL_OtaStatusNormal = 0, // Normal upgrade
+    JL_OtaStatusForce = 1,  // Forced upgrade
 };
 typedef NS_ENUM(UInt8, JL_OtaHeadset) {
-    JL_OtaHeadsetNO = 0,  // 耳机单备份 正常升级
-    JL_OtaHeadsetYES = 1, // 耳机单备份 强制升级
+    JL_OtaHeadsetNO = 0,  // Earbud single backup, normal upgrade
+    JL_OtaHeadsetYES = 1, // Earbud single backup, forced upgrade
 };
 
 typedef NS_ENUM(UInt8, JL_OtaWatch) {
-    JL_OtaWatchNO = 0,  // 手表资源 正常升级
-    JL_OtaWatchYES = 1, // 手表资源 强制升级
+    JL_OtaWatchNO = 0,  // Watch resources, normal upgrade
+    JL_OtaWatchYES = 1, // Watch resources, forced upgrade
 }__attribute__((deprecated("This enum is deprecated. Use JLOtaSourcesExtendMode instead.")));
 
-/// OTA资源升级模式
+/// OTA resource upgrade mode
 typedef NS_ENUM(UInt8, JLOtaSourcesExtendMode) {
-    /// 不启用
+    /// Not enabled
     JLSourcesExtendModeDisable = 0,
-    /// 启用普通资源升级模式
+    /// Enable normal resource upgrade mode
     JLSourcesExtendModeNormal = 1,
-    /// 启用只升级资源的模式
+    /// Enable resource-only upgrade mode
     JLSourcesExtendModeSourceOnly = 2,
-    /// 启用只升级固件程序的模式
+    /// Enable firmware-program-only upgrade mode
     JLSourcesExtendModeFirmwareOnly = 3,
 };
 
 typedef NS_ENUM(UInt8, JL_BootLoader) {
-    JL_BootLoaderNO = 0,  // 不需要下载Bootloader
-    JL_BootLoaderYES = 1, // 需要下载BootLoader
+    JL_BootLoaderNO = 0,  // No need to download the Bootloader
+    JL_BootLoaderYES = 1, // Need to download the BootLoader
 };
 typedef NS_ENUM(UInt8, JL_Partition) {
-    JL_PartitionSingle = 0, // 固件单备份
-    JL_PartitionDouble = 1, // 固件双备份
+    JL_PartitionSingle = 0, // Firmware single backup
+    JL_PartitionDouble = 1, // Firmware dual backup
 };
 
 typedef void (^JL_OTA_RT)(JL_OTAResult result, float progress);
@@ -125,173 +125,173 @@ typedef void (^JL_OTA_RESULT)(uint8_t status, uint8_t sn, NSData *__nullable dat
 
 @class JL_OTAManager;
 
-/// OTA 升级管理对象回调
+/// OTA upgrade management object callbacks
 @protocol JL_OTAManagerDelegate <NSObject>
 
-/// 即将被发送的数据
-/// @param data 数据内容
+/// Data about to be sent
+/// @param data data content
 - (void)otaDataSend:(NSData *_Nonnull)data;
 
 @optional
-/// 回调设备状态信息
-/// @param manager 对象状态
+/// Callback for device status information
+/// @param manager Object state
 - (void)otaFeatureResult:(JL_OTAManager *_Nonnull)manager;
 
-/// 回调升级状态以及进度等
-/// @param result 状态以及进度信息
-/// @param progress 进度信息
+/// Callback for upgrade status, progress, etc.
+/// @param result Status and progress information
+/// @param progress Progress information
 - (void)otaUpgradeResult:(JL_OTAResult)result Progress:(float)progress;
 
-/// 取消OTA升级
+/// Cancel the OTA upgrade
 - (void)otaCancel;
 
 @end
 
-/// OTA升级管理对象
+/// OTA upgrade management object
 @interface JL_OTAManager : NSObject
 
-/// 设备UUID（需要开发者填入）
+/// Device UUID (must be filled in by the developer)
 @property(strong, nonatomic) NSString *mBLE_UUID;
 
-/// 设备名称（需要开发者填入）
+/// Device name (must be filled in by the developer)
 @property(strong, nonatomic) NSString *mBLE_NAME;
 
-/// 是否仅仅支持BLE
+/// Whether only BLE is supported
 @property(assign, nonatomic) BOOL bleOnly;
 
-/// ble蓝牙地址
+/// ble Bluetooth address
 @property(strong, nonatomic) NSString *bleAddr;
 
-/// SN值
+/// SN value
 @property(assign, nonatomic) uint8_t mCmdSN;
 
-/// 设备版本号
+/// Device version number
 @property(assign, nonatomic) uint16_t version;
 
-/// 设备版本信息
+/// Device version information
 @property(strong, nonatomic) NSString *versionFirmware;
 
-/// 设备OTA状态
+/// Device OTA status
 @property(assign, nonatomic) JL_OtaStatus otaStatus;
 
-/// 耳机单备份 是否需要强制升级
+/// Earphone single backup: whether a forced upgrade is needed
 @property(assign, nonatomic) JL_OtaHeadset otaHeadset;
 
-/// 手表资源 是否需要强制升级
+/// Watch resources: whether a forced upgrade is needed
 @property(assign, nonatomic) JL_OtaWatch otaWatch __attribute__((deprecated("This property is deprecated. Use otaSourceMode instead.")));
 
-/// 是否支持复用空间进行 OTA
+/// Whether OTA using multiplexed space is supported
 @property(assign, nonatomic) BOOL isSupportReuseSpaceOTA;
 
-/// 资源升级模式类型
+/// Resource upgrade mode type
 @property(assign, nonatomic) JLOtaSourcesExtendMode otaSourceMode;
 
-/// 设备OTA时支持单/双备份
+/// Single/dual backup support for device OTA
 @property(assign, nonatomic) JL_Partition otaPartition;
 
-/// 设备是否需要下载Loader
+/// Whether the device needs to download the Loader
 @property(assign, nonatomic) JL_BootLoader bootloaderType;
 
-/// OTA升级回连方式
+/// OTA upgrade reconnect method
 @property(assign, nonatomic) JL_OTAReconnectType otaReconnectType;
 
-/// OTA升级内容大小（设备通知的）
+/// OTA upgrade content size (notified by the device)
 @property(assign, nonatomic, readonly) int64_t otaLength;
 
-/// 已传输的数据大小
+/// Size of data already transferred
 @property(assign, nonatomic, readonly) uint32_t otaSent;
 
-/// 设备交互回调代理
+/// Delegate for device interaction callbacks
 @property(weak, nonatomic) id<JL_OTAManagerDelegate> delegate;
 
-/// 获取 OTA 升级对象
+/// Get the OTA upgrade object
 + (JL_OTAManager *)getOTAManager;
 
-/// 不建议使用自行初始化
-/// 推荐获取 getOTAManager
+/// Self-initialization is not recommended
+/// Recommended to obtain it with getOTAManager
 - (instancetype)init __attribute__((deprecated("Please use getOTAManager instead.")));
 
-/// 打印OTA发送的数据内容
-/// - Parameter status: 开关
+/// Print the data content sent by OTA
+/// - Parameter status: Switch
 - (void)logSendData:(BOOL)status;
 
-/// 当BLE连接上时告知SDK
+/// Inform the SDK when BLE is connected
 - (void)noteEntityConnected;
 
-/// 当BLE断开时告知SDK
+/// Inform the SDK when BLE is disconnected
 - (void)noteEntityDisconnected;
 
-/// 设置最大丢包次数
-/// - Parameter count: 次数
+/// Set the maximum number of packet losses
+/// - Parameter count: Count
 /// default: 2
 - (void)maxLostCount:(int)count;
 
-/// 设置超时时间
-/// - Parameter timeOut: 时间
+/// Set the timeout
+/// - Parameter timeOut: Time
 /// default: 5
 - (void)cmdTimeOut:(int)timeOut;
 
-/// 设置是否需要回连
-/// 一般不允许外部干扰状态机，外部不适用此方法
-/// - Parameter isReLink: 回连
+/// Set whether reconnection is needed
+/// External interference with the state machine is generally not allowed; this method is not for external use
+/// - Parameter isReLink: Reconnect
 - (void)setOTARelink:(BOOL)isReLink __attribute__((deprecated("Can't be used externally.")));
 
 /// Receive data from rcsp
-/// 设备端过来的数据
+/// Data coming from the device
 /// - Parameter data: data
 - (void)cmdOtaDataReceive:(NSData *)data;
 
-/// 查询设备OTA信息
-/// 所有情况下都需要执行，而且是在连上后（认证完成）第一步执行
+/// Query the device OTA information
+/// Must be executed in all cases, and as the first step after connecting (authentication complete)
 - (void)cmdTargetFeature;
 
-/// 查询设备系统状态
-/// 当设备需要挂载外置flash才能正常升级时需要执行，其他情况则无需执行
+/// Query the device system status
+/// Must be executed when the device needs to mount external flash to upgrade properly; not needed otherwise
 - (void)cmdSystemFunction;
 
-/// OTA单备份，是否正在回连
+/// OTA single backup, whether reconnecting
 - (BOOL)cmdOtaIsRelinking;
 
-#pragma mark---> OTA升级
+#pragma mark---> OTA upgrade
 /**
- 开始OTA升级
- @param data 升级数据
- @param result 升级结果
+ Start the OTA upgrade
+ @param data Upgrade data
+ @param result Upgrade result
  */
 - (void)cmdOTAData:(NSData *)data
             Result:(JL_OTA_RT __nullable)result;
 
-/// OTA升级II
-/// 单备份升级特有！！！！
-/// 此接口可用于 OTA 回连成功后，再次发起升级使用
-/// @param result 升级结果回调
+/// OTA upgrade II
+/// Specific to single backup upgrade!!!!
+/// This interface can be used to start the upgrade again after OTA reconnection succeeds
+/// @param result Upgrade result callback
 - (void)cmdOtaDataIIResult:(JL_OTA_RT __nullable)result;
 
-/// OTA升级III
-/// 单备份升级特有！！！
-/// 此接口免去了公版 OTA 的外边回连策略，内部实现回连
-/// ⚠️使用此方法时不可使用 delegate 的回调信息，要使用 Result 的回调信息
-/// @param data OTA数据
-/// @param option 回连选项
-/// @param result 回复
+/// OTA upgrade III
+/// Specific to single backup upgrade!!!
+/// This interface removes the need for the external reconnect strategy of the standard OTA; reconnection is implemented internally
+/// ⚠️When using this method, do not use the delegate callback information; use the Result callback information
+/// @param data OTA data
+/// @param option Reconnect options
+/// @param result reply
 -(void)cmdUpgrade:(NSData *)data Option:(JLOtaReConnectOption *_Nullable)option Result:(JL_OTA_RT _Nonnull)result;
 
 /**
- OTA升级取消
- @param result 回复
+ Cancel the OTA upgrade
+ @param result reply
  */
 - (void)cmdOTACancelResult:(JL_OTA_RESULT __nullable)result;
 
-/// 重启设备
+/// Restart the device
 - (void)cmdRebootDevice;
 
-/// 强制重启设备
+/// Force restart the device
 - (void)cmdRebootForceDevice;
 
-/// 重置OTA manager
+/// Reset the OTA manager
 - (void)resetOTAManager;
 
-/// 打印OTA SDK版本
+/// Print the OTA SDK version
 + (NSString *)logSDKVersion;
 
 @end

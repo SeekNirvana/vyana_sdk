@@ -11,147 +11,147 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-/// 表盘操作类型
+/// Watch face operation type
 typedef NS_ENUM(NSUInteger, FlashDialOperationType) {
-    ///< 读取当前表盘
+    ///< Read the current watch face
     FlashDialOperationTypeReadCurrent = 0,
-    ///< 设置表盘
+    ///< Set the watch face
     FlashDialOperationTypeSet,
-    ///< 通知表盘
+    ///< Notify the watch face
     FlashDialOperationTypeNotify,
-    ///< 获取表盘额外信息
+    ///< Get extra watch face information
     FlashDialOperationTypeGetExtraInfo,
-    ///< 激活自定义表盘（设置表盘背景）
+    ///< Activate a custom watch face (set the watch face background)
     FlashDialOperationTypeActivateCustom,
-    ///< 获取表盘背景
+    ///< Get the watch face background
     FlashDialOperationTypeGetBackground
 };
 
-/// 设备 Flash 操作
+/// Device Flash operations
 @interface JLFlashOpMgr : NSObject
 
-/// 超时
+/// Timeout
 @property(nonatomic, assign)NSInteger timeOutMax;
 
-/// 获取Flash信息
+/// Get Flash information
 /// - Parameters:
-///   - managerM: 蓝牙管理对象
-///   - result: 回调
+///   - managerM: Bluetooth management object
+///   - result: callback
 -(void)flashGetInfoMode:(JL_ManagerM *)managerM
                  Result:(void (^)(JLModel_Flash *_Nullable model, NSError *_Nullable error))result;
-/// 写数据
-/// @param managerM 蓝牙管理器
-/// @param offset 偏移
-/// @param data 写入数据
-/// @param isLast 是否是最后一次
-/// @param result 回调
+/// Write data
+/// @param managerM Bluetooth manager
+/// @param offset Offset
+/// @param data Data to write
+/// @param isLast Whether this is the last time
+/// @param result Callback
 - (void)flashWriteData:(JL_ManagerM *)managerM
                 Offset:(uint32_t)offset
                   Data:(NSData*)data
                 isLast:(BOOL)isLast
                 Result:(void (^)(BOOL success, NSError *error))result;
-/// 插入文件
-/// @param managerM 蓝牙管理器
-/// @param fileName 文件名称
-/// @param fileSize 文件大小
-/// @param isLast 是否是最后一次
-/// @param result 回调
+/// Insert a file
+/// @param managerM Bluetooth manager
+/// @param fileName File name
+/// @param fileSize File size
+/// @param isLast Whether this is the last time
+/// @param result Callback
 - (void)flashInsertFile:(JL_ManagerM *)managerM
                fileName:(NSString *)fileName
                fileSize:(uint32_t)fileSize
                  isLast:(BOOL)isLast
                  Result:(void (^)(BOOL, NSError * _Nullable error))result;
-/// 操作表盘
-/// @param managerM 蓝牙管理器
-/// @param type 操作类型
-/// @param filePath 文件路径
-/// @param result 回调
+/// Operate on a watch face
+/// @param managerM Bluetooth manager
+/// @param type Operation type
+/// @param filePath File path
+/// @param result Callback
 - (void)flashDialOperation:(JL_ManagerM *)managerM
                       type:(FlashDialOperationType)type
                   filePath:(nullable NSString *)filePath
                     result:(void (^)(BOOL success, NSData *_Nullable response, NSError *_Nullable error))result;
-/// 擦除数据
-/// @param managerM 蓝牙管理器
-/// @param offset 偏移
-/// @param clusterSize 簇大小
-/// @param result 回调
+/// Erase data
+/// @param managerM Bluetooth manager
+/// @param offset Offset
+/// @param clusterSize Cluster size
+/// @param result Callback
 - (void)flashEraseData:(JL_ManagerM *)managerM
                 Offset:(uint32_t)offset
            ClusterSize:(uint16_t)clusterSize
                 Result:(void (^)(BOOL success, NSError *_Nullable error))result;
 
-/// 删除文件
-/// @param managerM 蓝牙管理器
-/// @param filePath 文件路径
-/// @param isStart 是否是最后一次
-/// @param result 回调
+/// Delete a file
+/// @param managerM Bluetooth manager
+/// @param filePath File path
+/// @param isStart Whether this is the last time
+/// @param result Callback
 - (void)flashDeleteFile:(JL_ManagerM *)managerM
                FilePath:(nullable NSString *)filePath
                 isStart:(BOOL)isStart
                  Result:(void (^)(BOOL success, NSError *_Nullable error))result;
-/// 写保护
-/// @param managerM 蓝牙管理器
-/// @param isEnable 是否启用
-/// @param result 回调
+/// Write protection
+/// @param managerM Bluetooth manager
+/// @param isEnable Whether to enable
+/// @param result Callback
 - (void)flashWriteProtect:(JL_ManagerM *)managerM
                  isEnable:(BOOL)isEnable
                    Result:(void (^)(BOOL success, NSError *_Nullable error))result;
-/// 更新表盘标记
-/// @param managerM 蓝牙管理器
-/// @param isStart 是否开启
-/// @param result 回调
+/// Update the watch face flag
+/// @param managerM Bluetooth manager
+/// @param isStart Whether to turn on
+/// @param result Callback
 - (void)flashUpdateWatchFace:(JL_ManagerM *)managerM
                      isStart:(BOOL)isStart
                       Result:(void (^)(BOOL success, NSError *_Nullable error))result;
-/// 查询写入是否成功 版本 0
-/// @param managerM 蓝牙管理器
+/// Query whether the write succeeded, version 0
+/// @param managerM Bluetooth manager
 /// @param crc16 crc
-/// @param result 回调
+/// @param result Callback
 - (void)flashCheckWriteSuccessV0:(JL_ManagerM *)managerM
                           crc16:(uint16_t)crc16
                          Result:(void (^)(BOOL success, NSError *_Nullable error))result;
 
-/// 查询写入是否成功 版本 1
-/// @param managerM 蓝牙管理器
+/// Query whether the write succeeded, version 1
+/// @param managerM Bluetooth manager
 /// @param crc16 crc
-/// @param isSplit 是否分包
-/// @param result 回调
+/// @param isSplit Whether to split into packets
+/// @param result Callback
 - (void)flashCheckWriteSuccessV1:(JL_ManagerM *)managerM
                            crc16:(uint16_t)crc16
                          isSplit:(BOOL)isSplit
                           Result:(void (^)(BOOL success, uint16_t leftSize, NSError *_Nullable error))result;
-/// 设置升级资源标志
-/// @param managerM 蓝牙管理器
+/// Set the upgrade resource flag
+/// @param managerM Bluetooth manager
 /// @param flag flag 0-2
-/// flag 0：结束
-/// flag 1：开始
-/// flag 2：特殊升级流程开启
-/// @param result 回调
+/// flag 0: end
+/// flag 1: start
+/// flag 2: special upgrade flow enabled
+/// @param result Callback
 - (void)flashSetUpgradeFlag:(JL_ManagerM *)managerM
                        flag:(uint8_t)flag
                      result:(void (^)(BOOL success, NSError *_Nullable error))result;
-/// 获取文件信息
-/// @param managerM 蓝牙管理器
-/// @param filePath 文件路径
-/// @param result 回调
+/// Get file information
+/// @param managerM Bluetooth manager
+/// @param filePath File path
+/// @param result Callback
 - (void)flashGetFileInfo:(JL_ManagerM *)managerM
                 filePath:(NSString *)filePath
                   result:(void (^)(uint32_t size, uint16_t crc16, NSError *_Nullable error))result;
 
-/// 获取 Flash 剩余空间
-/// @param managerM 蓝牙管理器
-/// @param result 回调
+/// Get the remaining Flash space
+/// @param managerM Bluetooth manager
+/// @param result Callback
 - (void)flashGetRemainingSpace:(JL_ManagerM *)managerM
                         result:(void (^)(uint32_t clusterLeftNum, NSError *_Nullable error))result;
-/// 还原系统
-/// @param managerM 蓝牙管理器
-/// @param result 回调
+/// Restore the system
+/// @param managerM Bluetooth manager
+/// @param result Callback
 - (void)flashRestoreSystem:(JL_ManagerM *)managerM
                     result:(void (^)(BOOL success, NSError *_Nullable error))result;
 
-/// 获取资源存储空间
-/// @param managerM 蓝牙管理器
-/// @param result 回调
+/// Get the resource storage space
+/// @param managerM Bluetooth manager
+/// @param result Callback
 - (void)flashGetResourceSpace:(JL_ManagerM *)managerM
                        result:(void (^)(uint32_t resSpace, NSError *_Nullable error))result;
 

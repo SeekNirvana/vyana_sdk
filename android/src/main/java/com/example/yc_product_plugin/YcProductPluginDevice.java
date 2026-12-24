@@ -17,6 +17,7 @@ import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.Looper;
 import android.provider.CalendarContract;
 import android.text.TextUtils;
 import android.util.Log;
@@ -54,6 +55,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 
@@ -85,20 +87,20 @@ public class YcProductPluginDevice {
         public void onInit(int code) {
             Log.d("test onInit", "SpeechRecognizer init() code = " + code);
             if (code != ErrorCode.SUCCESS) {
-                Log.d("test onInit","初始化失败，错误码：" + code);
+                Log.d("test onInit","Initialization failed, error code: " + code);
             }
         }
     };
 
     /**
-     * 连接设备
+     * Connect a device
      *
      * @param arguments
      * @param result
      */
     public static void connectDevice(Object arguments, @NonNull MethodChannel.Result result) {
 
-        Log.d("MARK-", "发起设备连接 Android connectDevice : ");
+        Log.d("MARK-", "Connecting to the device, Android connectDevice : ");
         stopNamelessRingScan();
         isNeedReplay = true;
         String macAddress = (String) arguments;
@@ -125,7 +127,7 @@ public class YcProductPluginDevice {
                         return;
                     }
 
-                    Log.d("MARK-", "设备连接 onConnectResponse: " + i);
+                    Log.d("MARK-", "Device connection onConnectResponse: " + i);
 
                     isNeedReplay = false;
                     result.success(0 == i ||
@@ -137,8 +139,61 @@ public class YcProductPluginDevice {
         }
     }
 
+    // The SDK gives one connect attempt 10 s and may retry; past this, answer and
+    // let the caller fall back to a scan.
+    private static final long RECONNECT_TIMEOUT_MS = 15000;
+
     /**
-     * 断开设备连接
+     * Reconnects to a saved ring by its MAC address, without a scan.
+     * Answers exactly once: true when that ring is connected, false otherwise.
+     *
+     * YCBTClient.reconnectDevice is not used: it starts a scan of its own and may
+     * answer more than once or not at all. This is the SDK's own auto-reconnect
+     * path instead (BluetoothAdapter.getRemoteDevice, then connectBleDevice).
+     */
+    public static void reconnectDevice(Context context, Object arguments, @NonNull MethodChannel.Result result) {
+        final Handler main = new Handler(Looper.getMainLooper());
+        final OneAnswer answer = new OneAnswer(value -> main.post(() -> result.success(value)));
+
+        final String mac = arguments instanceof String
+                ? ((String) arguments).trim().toUpperCase(Locale.ROOT) : "";
+        BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
+        if (!BluetoothAdapter.checkBluetoothAddress(mac) || adapter == null
+                || !hasPermission(context) || !adapter.isEnabled()) {
+            answer.give(false);
+            return;
+        }
+        if (isConnectedTo(mac)) {
+            answer.give(true);
+            return;
+        }
+
+        stopNamelessRingScan();
+        BluetoothDevice device = null;
+        for (Map<String, BluetoothDevice> scanned : deviceList) {
+            if (scanned.containsKey(mac)) device = scanned.get(mac);
+        }
+        try {
+            if (device == null) device = adapter.getRemoteDevice(mac);
+            main.postDelayed(() -> answer.give(isConnectedTo(mac)), RECONNECT_TIMEOUT_MS);
+            // false means the SDK did not start and will not call back: another
+            // ring is connected or connecting, or a permission is missing.
+            boolean started = YCBTClient.connectBleDevice(device,
+                    code -> answer.give(0 == code || isConnectedTo(mac)));
+            if (!started) answer.give(isConnectedTo(mac));
+        } catch (RuntimeException e) { // a permission revoked meanwhile, or an SDK failure
+            Log.d("LHY", "reconnectDevice failed: " + e);
+            answer.give(false);
+        }
+    }
+
+    private static boolean isConnectedTo(String mac) {
+        return YCBTClient.connectState() == Constants.BLEState.ReadWriteOK
+                && mac.equalsIgnoreCase(YCBTClient.getBindDeviceMac());
+    }
+
+    /**
+     * Disconnect the device
      *
      * @param arguments
      * @param result
@@ -151,7 +206,7 @@ public class YcProductPluginDevice {
 
 
     /**
-     * 停止扫描
+     * Stop scanning
      *
      * @param result
      */
@@ -163,7 +218,7 @@ public class YcProductPluginDevice {
     }
 
     /**
-     * 搜索设备
+     * Scan for devices
      *
      * @param result
      */
@@ -176,7 +231,7 @@ public class YcProductPluginDevice {
             return;
         }
         YCBTClient.stopScanBle();
-        int time = (int) arguments; // 这里是秒
+        int time = (int) arguments; // In seconds
 
         list.clear();
         deviceList.clear();
@@ -185,10 +240,10 @@ public class YcProductPluginDevice {
 //        YCBTClient.startScanBle(new BleScanResponse() {
 //            @Override
 //            public void onScanResponse(int i, ScanDeviceBean scanDeviceBean) {
-//                Log.d("LHY", "获取设备: onScanResponse");
+//                Log.d("LHY", "Devices found: onScanResponse");
 //                if (scanDeviceBean != null) {
 //
-//                    Log.d("LHY", "获取设备: " + scanDeviceBean.getDeviceName() + ", " +
+//                    Log.d("LHY", "Device found: " + scanDeviceBean.getDeviceName() + ", " +
 //                            scanDeviceBean.getDeviceMac() + "," + scanDeviceBean.getDeviceRssi());
 //
 //                    Map<String, Object> deviceInfo =
@@ -223,7 +278,7 @@ public class YcProductPluginDevice {
 //                  //  }
 //
 //                } else {
-//                    Log.d("LHY", "获取设备: null");
+//                    Log.d("LHY", "Device found: null");
 //                }
 //            }
 //        }, time);
@@ -235,10 +290,10 @@ public class YcProductPluginDevice {
             @Override
             public void onScanResponse(int code, ScanDeviceBean scanDeviceBean) {
 
-                Log.d("LHY", "获取设备: onScanResponse");
+                Log.d("LHY", "Devices found: onScanResponse");
                 if (scanDeviceBean != null) {
 
-                    Log.d("LHY", "获取设备: " + scanDeviceBean.getDeviceName() + ", " +
+                    Log.d("LHY", "Device found: " + scanDeviceBean.getDeviceName() + ", " +
                             scanDeviceBean.getDeviceMac() + "," + scanDeviceBean.getDeviceRssi());
 
                     Map<String, Object> deviceInfo =
@@ -282,7 +337,7 @@ public class YcProductPluginDevice {
                     //  }
 
                 } else {
-                    Log.d("LHY", "获取设备: null");
+                    Log.d("LHY", "Device found: null");
                 }
             }
 
@@ -300,7 +355,7 @@ public class YcProductPluginDevice {
             }
         }, timeOut, 0);//0x7810
 
-        // 定时任务
+        // Timed task
         new Handler().postDelayed(new Runnable() {
             @Override
             public void run() {
@@ -412,7 +467,7 @@ public class YcProductPluginDevice {
 
 
     /**
-     * 设置蓝牙状态监听
+     * Listen for Bluetooth state changes
      */
     public static void setupDeviceStateObserver(
             Handler handler,
@@ -420,12 +475,12 @@ public class YcProductPluginDevice {
 
         YCBTClient.registerBleStateChange(code -> {
             int state = setupBlutetoothState(code);
-            Log.d("LHY", "setupDeviceStateObserver: 蓝牙状态" + state);
+            Log.d("LHY", "setupDeviceStateObserver: Bluetooth state " + state);
 
             Map map = new HashMap();
             map.put(YcProductPluginFlutterType.NativeEventType.bluetoothStateChange, state);
 
-            // 如果是DFU怎么办
+            // What to do for DFU?
             if (code == Constants.BLEState.ReadWriteOK) {
 
                 Map<String, Object> deviceInfo =
@@ -462,7 +517,7 @@ public class YcProductPluginDevice {
     }
 
     /**
-     * 获取当前状态
+     * Get the current state
      *
      * @param result
      */
@@ -472,7 +527,7 @@ public class YcProductPluginDevice {
     }
 
     /**
-     * 关机
+     * Shut down
      */
 
     public static void shutdown(@NonNull MethodChannel.Result result) {
@@ -486,7 +541,7 @@ public class YcProductPluginDevice {
     }
 
     /**
-     * 适配蓝牙状态
+     * Map the Bluetooth state
      *
      * @param getState
      * @return
@@ -513,7 +568,7 @@ public class YcProductPluginDevice {
 
     public static void startListening(ActivityPluginBinding activityPluginBinding,Context context,@NonNull MethodChannel.Result result) {
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
-            // 请求权限
+            // Request permissions
             ActivityCompat.requestPermissions(activityPluginBinding.getActivity(), new String[]{Manifest.permission.RECORD_AUDIO}, 1);
         } else {
             setParam(context);
@@ -538,7 +593,7 @@ public class YcProductPluginDevice {
                 public void onResult(RecognizerResult results, boolean isLast) {
                     Log.d("test", results.getResultString());
                     if (isLast) {
-                        Log.d("test", "onResult 结束");
+                        Log.d("test", "onResult finished");
                     }
                   //  result.success(results.getResultString());
                      printResult(results,result);
@@ -560,12 +615,12 @@ public class YcProductPluginDevice {
 
 
     /**
-     * 显示结果
+     * Show the result
      */
     private static void printResult(RecognizerResult results,@NonNull MethodChannel.Result result) {
         String text = JsonParser.parseIatResult(results.getResultString());
         String sn = null;
-        // 读取json结果中的sn字段
+        // Read the sn field of the JSON result
         try {
             JSONObject resultJson = new JSONObject(results.getResultString());
             sn = resultJson.optString("sn");
@@ -587,7 +642,7 @@ public class YcProductPluginDevice {
 
 
     /**
-     * 听写UI监听器
+     * Listener for the dictation UI
      */
 //    private val mRecognizerDialogListener: RecognizerDialogListener =
 //        object : RecognizerDialogListener {
@@ -602,32 +657,32 @@ public class YcProductPluginDevice {
 //        }
 
     /**
-     * 参数设置
+     * Parameters
      *
      * @return
      */
     public static void setParam(Context context) {
         mIat = SpeechRecognizer.createRecognizer(context, mInitListener);
-        // 清空参数
+        // Clear the parameters
         mIat.setParameter(SpeechConstant.PARAMS, null);
-        // 设置听写引擎
+        // Set the dictation engine
         mIat.setParameter(SpeechConstant.ENGINE_TYPE, SpeechConstant.TYPE_CLOUD);
-        // 设置返回结果格式
+        // Set the result format
         mIat.setParameter(SpeechConstant.RESULT_TYPE, "json");
 
         mIat.setParameter(SpeechConstant.LANGUAGE, "zh_cn");
         mIat.setParameter(SpeechConstant.ACCENT, "mandarin");
 
-        //此处用于设置dialog中不显示错误码信息
+        // Do not show error codes in the dialog
         //mIat.setParameter("view_tips_plain","false");
 
-        // 设置语音前端点:静音超时时间，即用户多长时间不说话则当做超时处理
+        // Start-of-speech timeout: how long the user may stay silent before it counts as a timeout
         mIat.setParameter(SpeechConstant.VAD_BOS, "4000");
 
-        // 设置语音后端点:后端点静音检测时间，即用户停止说话多长时间内即认为不再输入， 自动停止录音
+        // End-of-speech timeout: how long after the user stops speaking the input counts as finished and recording stops by itself
         mIat.setParameter(SpeechConstant.VAD_EOS, "1000");
 
-        // 设置标点符号,设置为"0"返回结果无标点,设置为"1"返回结果有标点
+        // Punctuation: "0" returns results without punctuation, "1" with punctuation
         mIat.setParameter(SpeechConstant.ASR_PTT, "1");
     }
 

@@ -24,9 +24,9 @@ public class YcProductPluginHealthData {
 
 
     /**
-     * 查询健康历史数据
+     * Query the health history
      *
-     * @param arguments YcProductPluginFlutterType.HealthDataType 类型
+     * @param arguments a YcProductPluginFlutterType.HealthDataType value
      * @param result
      */
     public static void queryDeviceHealthData(Object arguments, @NonNull MethodChannel.Result result) {
@@ -70,7 +70,7 @@ public class YcProductPluginHealthData {
 
                             } catch (Exception e) {
 
-                                // 返回空值, 什么都不处理
+                                // Returned nothing; do nothing
 
                             }
                         }
@@ -111,7 +111,7 @@ public class YcProductPluginHealthData {
                                     int remSleepSeconds = (int) obj.get("rapidEyeMovementTotal");
 
 
-                                    // 详细数据
+                                    // Detailed data
                                     ArrayList detailList = (ArrayList) obj.get("sleepData");
                                     ArrayList allData = new ArrayList();
                                     for (int j = 0; j < detailList.size(); j++) {
@@ -145,7 +145,7 @@ public class YcProductPluginHealthData {
 
                             } catch (Exception e) {
 
-                                // 返回空值, 什么都不处理
+                                // Returned nothing; do nothing
                             }
                         }
 
@@ -187,7 +187,7 @@ public class YcProductPluginHealthData {
 
                             } catch (Exception e) {
 
-                                // 返回空值, 什么都不处理
+                                // Returned nothing; do nothing
                             }
                         }
 
@@ -233,7 +233,7 @@ public class YcProductPluginHealthData {
 
                             } catch (Exception e) {
 
-                                // 返回空值, 什么都不处理
+                                // Returned nothing; do nothing
                             }
                         }
 
@@ -308,7 +308,7 @@ public class YcProductPluginHealthData {
 
                             } catch (Exception e) {
 
-                                // 返回空值, 什么都不处理
+                                // Returned nothing; do nothing
                             }
                         }
 
@@ -340,23 +340,23 @@ public class YcProductPluginHealthData {
 
                                     long startTimeStamp = (long) obj.get("time") / 1000;
 
-                                    // 血糖
+                                    // Blood glucose
                                     int bloodGlucoseMode = (int) obj.get("bloodSugarModel");
                                     int bloodSugarInteger = (int) obj.get("bloodSugarInteger");
                                     int bloodSugarFloat = (int) obj.get("bloodSugarFloat");
                                     String bloodGlucose = bloodSugarInteger + "." + bloodSugarFloat;
 
-                                    // 尿酸
+                                    // Uric acid
                                     int uricAcidMode = (int) obj.get("uricAcidModel");
                                     int uricAcid = (int) obj.get("uricAcid");
 
-                                    // 血酮
+                                    // Blood ketones
                                     int bloodKetoneMode = (int) obj.get("bloodKetoneModel");
                                     int bloodKetoneInteger = (int) obj.get("bloodKetoneInteger");
                                     int bloodKetoneFloat = (int) obj.get("bloodKetoneFloat");
                                     String bloodKetone = bloodKetoneInteger + "." + bloodKetoneFloat;
 
-                                    // 血脂
+                                    // Blood lipids
                                     int bloodFatMode = (int) obj.get("bloodFatModel");
 
                                     int totalCholesterolInt = (int) obj.get("cholesterolInteger");
@@ -406,7 +406,7 @@ public class YcProductPluginHealthData {
 
                             } catch (Exception e) {
 
-                                // 返回空值, 什么都不处理
+                                // Returned nothing; do nothing
                             }
                         }
 
@@ -472,7 +472,7 @@ public class YcProductPluginHealthData {
 
                             } catch (Exception e) {
 
-                                // 返回空值, 什么都不处理
+                                // Returned nothing; do nothing
                             }
                         }
 
@@ -604,9 +604,9 @@ public class YcProductPluginHealthData {
 
 
     /**
-     * 删除历史健康数据
+     * Delete the health history
      *
-     * @param arguments YcProductPluginFlutterType.HealthDataType 类型
+     * @param arguments a YcProductPluginFlutterType.HealthDataType value
      * @param result
      */
     public static void deleteDeviceHealthData(Object arguments, @NonNull MethodChannel.Result result) {

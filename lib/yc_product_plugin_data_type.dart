@@ -1,179 +1,179 @@
-// 插件中需要到的类的定义
+// Classes that the plugin needs
 
 import 'dart:core';
 
-/// OTA回调
-/// code -  状态码 DeviceUpdateState
-/// process - 进度 0.0 ~ 1.0
-/// errorString - 错误信息
+/// OTA callback
+/// code -  a DeviceUpdateState status code
+/// process - progress, 0.0 ~ 1.0
+/// errorString - error information
 typedef OTAProcessCallback = void Function(
     int code, double process, String? errorString);
 
-/// 普通进度条
+/// Ordinary progress
 typedef ProcessCallback = OTAProcessCallback;
 
-/// 升级状态
+/// Upgrade state
 class DeviceUpdateState {
-  static const int start = 0; // 开始
-  static const int upgradingResources = 1; // 升级资源
-  static const int upgradeResourcesFinished = 2; // 升级资源结束
-  static const int upgradingFirmware = 3; // 升级固件
+  static const int start = 0; // Start
+  static const int upgradingResources = 1; // Upgrading the resources
+  static const int upgradeResourcesFinished = 2; // Finished upgrading the resources
+  static const int upgradingFirmware = 3; // Upgrading the firmware
   static const int succeed = 4;
   static const int failed = 5;
 
-  static const int installingWatchFace = 6; // 安装表盘
+  static const int installingWatchFace = 6; // Installing the watch face
 }
 
-/// 插件结果
+/// Result of a plugin call
 class PluginResponse<T> {
-  /// 结果状态  PluginState
+  /// Status of the result, a PluginState
   final int statusCode;
 
-  /// 结果列表
+  /// List of results
   final T data;
 
-  /// 构造
+  /// Constructor
   PluginResponse(this.statusCode, this.data);
 }
 
-/// 插件API的状态
+/// Status of the plugin's API
 class PluginState {
-  static const int succeed = 0; // 执行成功
-  static const int failed = 1; // 执行失败
-  static const int unavailable = 2; // 设备不支持
+  static const int succeed = 0; // Succeeded
+  static const int failed = 1; // Failed
+  static const int unavailable = 2; // Not supported by the device
 }
 
-/// 原生传递事件类型
+/// Types of event sent by the native side
 class NativeEventType {
-  /// 连接设备信息
+  /// Connected device's information
   static const String deviceInfo = "deviceInfo";
 
-  /// 蓝牙状态变化
+  /// Bluetooth state changed
   static const String bluetoothStateChange = "bluetoothStateChange";
 
-  /// 设备拍照状态变化
+  /// The device's photo state changed
   static const String deviceControlPhotoStateChange =
       "deviceControlPhotoStateChange";
 
-  /// 设备找手机状态变化
+  /// The device's find-phone state changed
   static const String deviceControlFindPhoneStateChange =
       "deviceControlFindPhoneStateChange";
 
-  /// 设备一键测量状态变化
+  /// The device's one-tap measurement state changed
   static const String deviceHealthDataMeasureStateChange =
       "deviceHealthDataMeasureStateChange";
 
-  /// 设备运动状态变化
+  /// The device's sport state changed
   static const String deviceSportStateChange = "deviceSportStateChange";
 
-  /// 设备表盘切换变更
+  /// The device's watch face was switched
   static const String deviceWatchFaceChange = "deviceWatchFaceChange";
 
-  /// 杰理表盘切换变更
+  /// JieLi watch face was switched
   static const String deviceJieLiWatchFaceChange = "deviceJieLiWatchFaceChange";
 
-  // MARK: - 实时数据
+  // MARK: - Real-time data
 
-  /// 计步
+  /// Steps
   static const String deviceRealStep = "deviceRealStep";
 
-  /// 运动
+  /// Sport
   static const String deviceRealSport = "deviceRealSport";
 
-  /// 心率
+  /// Heart rate
   static const String deviceRealHeartRate = "deviceRealHeartRate";
 
-  /// 血压
+  /// Blood pressure
   static const String deviceRealBloodPressure = "deviceRealBloodPressure";
 
-  /// 血氧
+  /// Blood oxygen
   static const String deviceRealBloodOxygen = "deviceRealBloodOxygen";
 
-  /// 温度
+  /// Temperature
   static const String deviceRealTemperature = "deviceRealTemperature";
 
-  /// 压力
+  /// Stress
   static const String deviceRealPressure = "deviceRealPressure";
 
-  /// 最大摄氧量
+  /// Maximal oxygen uptake (VO2 max)
   static const String deviceRealVo2max = "deviceRealVo2max";
 
-  /// 血糖
+  /// Blood glucose
   static const String deviceRealBloodGlucose = "deviceRealBloodGlucose";
 
   /// HRV
   static const String deviceRealHRV = "deviceRealHRV";
 
-  /// 实时ECG数据
+  /// Real-time ECG data
   static const String deviceRealECGData = "deviceRealECGData";
 
-  /// 实时ACC数据
+  /// Real-time ACC data
   static const String deviceRealACCData = "deviceRealACCData";
 
-  /// 实时ECG数据滤波数据
+  /// Real-time ECG data, filtered
   static const String deviceRealECGFilteredData = "deviceRealECGFilteredData";
 
-  /// 实时PPG数据
+  /// Real-time PPG data
   static const String deviceRealPPGData = "deviceRealPPGData";
 
-  /// 多通道PPG数据
+  /// Multi-channel PPG data
   static const String deviceMultiChannelPPGData = "deviceMultiChannelPPGData";
 
-  /// 实时RR数据
+  /// Real-time RR data
   static const String deviceRealECGAlgorithmRR = "deviceRealECGAlgorithmRR";
 
-  /// 实时HRV数据
+  /// Real-time HRV data
   static const String deviceRealECGAlgorithmHRV = "deviceRealECGAlgorithmHRV";
 
   static final String deviceEndECG = "deviceEndECG";
 
   static final String appECGPPGStatus = "appECGPPGStatus";
 
-  /// 杰理语音识别状态
+  /// JieLi speech recognition state
   static final String deviceJLAudioState = "deviceJLAudioState";
 
-  /// 杰理语音识别完成
+  /// JieLi speech recognition finished
   static final String deviceJLAudioComplete = "deviceJLAudioComplete";
 }
 
-// ============     蓝牙相关 ================
+// ============     Bluetooth ================
 
-/// 蓝牙状态
+/// Bluetooth state
 class BluetoothState {
-  static const int off = 0; // 蓝牙关闭
-  static const int on = 1; // 蓝牙开启
-  static const int connected = 2; // 连接
-  static const int connectFailed = 3; // 连接失败
-  static const int disconnected = 4; // 断开连接
+  static const int off = 0; // Bluetooth off
+  static const int on = 1; // Bluetooth on
+  static const int connected = 2; // Connected
+  static const int connectFailed = 3; // Connection failed
+  static const int disconnected = 4; // Disconnected
 }
 
-/// 蓝牙属性
+/// Bluetooth properties
 class BluetoothDevice {
-  /// mac地址(iOS可能会获取不到)
+  /// MAC address (may be unavailable on iOS)
   String macAddress = "";
 
-  /// 设备的标示(iOS, Android上与macAddress相同， 连接蓝牙使用)
+  /// The device's identifier (on iOS; the same as macAddress on Android; used to connect)
   String deviceIdentifier = "";
 
-  /// 设备名称
+  /// Device name
   String name = "";
 
-  /// 信号值
+  /// Signal strength
   int rssiValue = 0;
 
-  /// 设备固件版本号
+  /// The device's firmware version
   int firmwareVersion = 0;
 
-  /// 设备圈号
+  /// The device's ring size
   int deviceSize = 0;
 
-  /// 设备颜色
+  /// The device's color
   int deviceColor = 0;
 
-  /// 图片索引值
+  /// Image index
   int imageIndex = 0;
 
-  // 实例化蓝牙设备
+  // Create a Bluetooth device
   BluetoothDevice.formJson(Map json) {
     macAddress = json["macAddress"];
     deviceIdentifier = json["deviceIdentifier"];
@@ -193,103 +193,103 @@ class BluetoothDevice {
     }
   }
 
-  /// 功能列表
+  /// Feature list
   DeviceFeature? deviceFeature;
 
-  /// 设备平台
+  /// Device platform
   DeviceMcuPlatform? mcuPlatform;
 
-  /// 设备型号
+  /// Device model
   String? deviceModel;
 }
 
-/// 芯片型号
+/// Chip model
 enum DeviceMcuPlatform { nrf52832, rtk8762c, rtk8762d, jl701n, jl632n }
 
-/// 功能列表
+/// Feature list
 class DeviceFeature {
-  /// 血压
+  /// Blood pressure
   bool isSupportBloodPressure = false;
 
-  /// 语言设置
+  /// Language setting
   bool isSupportLanguageSettings = false;
 
-  /// 消息推送 (总开关)
+  /// Message push (master switch)
   bool isSupportInformationPush = false;
 
-  /// 心率
+  /// Heart rate
   bool isSupportHeartRate = false;
 
-  /// OTA升级
+  /// OTA upgrade
   bool isSupportOta = true;
 
-  /// 实时数据上传
+  /// Real-time data upload
   bool isSupportRealTimeDataUpload = false;
 
-  /// 睡眠
+  /// Sleep
   bool isSupportSleep = false;
 
-  /// 计步
+  /// Steps
   bool isSupportStep = false;
 
-  // MARK: - === 主要功能2 ===
+  // MARK: - === Main features 2 ===
 
-  /// 多运动
+  /// Multiple sports
   bool isSupportSport = false;
 
   /// HRV
   bool isSupportHRV = false;
 
-  /// 呼吸率
+  /// Respiratory rate
   bool isSupportRespirationRate = false;
 
-  /// 血氧
+  /// Blood oxygen
   bool isSupportBloodOxygen = false;
 
-  /// 历史ECG
+  /// ECG history
   bool isSupportHistoricalECG = false;
 
-  /// 实时ECG
+  /// Real-time ECG
   bool isSupportRealTimeECG = false;
 
-  /// 血压告警
+  /// Blood pressure alert
   bool isSupportBloodPressureAlarm = false;
 
-  /// 心率告警
+  /// Heart rate alert
   bool isSupportHeartRateAlarm = false;
 
-  // MARK: - === 闹钟类型 ====
+  // MARK: - === Alarm types ====
 
-  /// 闹钟数量( alarmClockCount 0表示不支持闹钟)
+  /// Number of alarms (alarmClockCount 0 means alarms are not supported)
   bool isSupportAlarm = false;
 
-  /// 闹钟类型 起床
+  /// Alarm type: wake up
   bool isSupportAlarmTypeWakeUp = false;
 
-  /// 闹钟类型 起床
+  /// Alarm type: wake up
   bool isSupportAlarmTypeSleep = false;
 
-  /// 闹钟类型 锻炼
+  /// Alarm type: exercise
   bool isSupportAlarmTypeExercise = false;
 
-  /// 闹钟类型 吃药
+  /// Alarm type: take medicine
   bool isSupportAlarmTypeMedicine = false;
 
-  /// 闹钟类型 约会
+  /// Alarm type: appointment
   bool isSupportAlarmTypeAppointment = false;
 
-  /// 闹钟类型 聚会
+  /// Alarm type: party
   bool isSupportAlarmTypeParty = false;
 
-  /// 闹钟类型 会议
+  /// Alarm type: meeting
   bool isSupportAlarmTypeMeeting = false;
 
-  /// 闹钟类型 自定义
+  /// Alarm type: custom
   bool isSupportAlarmTypeCustom = false;
 
-  // MARK: - === 消息推送 ===
+  // MARK: - === Message push ===
 
-  // 第一组
+  // Group 1
   bool isSupportInformationTypeTwitter = false;
   bool isSupportInformationTypeFacebook = false;
   bool isSupportInformationTypeWeiBo = false;
@@ -299,7 +299,7 @@ class DeviceFeature {
   bool isSupportInformationTypeSMS = false;
   bool isSupportInformationTypeCall = false;
 
-  // 第二组
+  // Group 2
   bool isSupportInformationTypeTelegram = false;
   bool isSupportInformationTypeSkype = false;
   bool isSupportInformationTypeSnapchat = false;
@@ -309,437 +309,437 @@ class DeviceFeature {
   bool isSupportInformationTypeMessenger = false;
   bool isSupportInformationTypeWhatsApp = false;
 
-  // MARK: - === 其它功能1 ===
+  // MARK: - === Other features 1 ===
 
-  /// 翻腕亮屏
+  /// Turn the wrist to wake the screen
   bool isSupportWristBrightScreen = false;
 
-  /// 勿扰模式
+  /// Do not disturb
   bool isSupportDoNotDisturbMode = false;
 
-  /// 血压水平设置
+  /// Blood pressure level setting
   bool isSupportBloodPressureLevelSetting = false;
 
-  /// 出厂设置
+  /// Factory settings
   bool isSupportFactorySettings = false;
 
-  /// 找设备
+  /// Find the device
   bool isSupportFindDevice = false;
 
-  /// 找手机
+  /// Find the phone
   bool isSupportFindPhone = false;
 
-  /// 防丢提醒
+  /// Anti-loss reminder
   bool isSupportAntiLostReminder = false;
 
-  /// 久坐提醒
+  /// Sedentary reminder
   bool isSupportSedentaryReminder = false;
 
-  // MARK: - === 其它功能2 ===
+  // MARK: - === Other features 2 ===
 
-  /// 上传数据 加密
+  /// Encrypted data upload
   bool isSupportUploadDataEncryption = false;
 
-  /// 通话
+  /// Calls
   bool isSupportCall = false;
 
-  /// 心电诊断
+  /// ECG diagnosis
   bool isSupportECGDiagnosis = false;
 
-  /// 明日天气
+  /// Tomorrow's weather
   bool isSupportTomorrowWeather = false;
 
-  /// 今日天气
+  /// Today's weather
   bool isSupportTodayWeather = false;
 
-  /// 搜周边
+  /// Search nearby
   bool isSupportSearchAround = false;
 
-  /// 微信运动
+  /// WeChat Sport
   bool isSupportWeChatSports = false;
 
-  /// 肤色设置
+  /// Skin color setting
   bool isSupportSkinColorSettings = false;
 
-  // MARK: - === 其它功能3 ===
+  // MARK: - === Other features 3 ===
 
-  /// 温度
+  /// Temperature
   bool isSupportTemperature = false;
 
-  /// 压力
+  /// Stress
   bool isSupportPressure = false;
 
-  /// 最大摄据量
+  /// Maximal oxygen uptake (VO2 max)
   bool isSupportVo2max = false;
 
-  /// 音乐控制
+  /// Music control
   bool isSupportMusicControl = false;
 
-  /// 主题
+  /// Theme
   bool isSupportTheme = false;
 
-  /// 电极位置
+  /// Electrode position
   bool isSupportElectrodePosition = false;
 
-  /// 血压校准
+  /// Blood pressure calibration
   bool isSupportBloodPressureCalibration = false;
 
   /// CVRR
   bool isSupportCVRR = false;
 
-  /// 腋温测量
+  /// Armpit temperature measurement
   bool isSupportAxillaryTemperatureMeasurement = false;
 
-  /// 温度预警
+  /// Temperature warning
   bool isSupportTemperatureAlarm = false;
 
-  // MARK: - === 其它功能4 ===
+  // MARK: - === Other features 4 ===
 
-  /// 温度校准
+  /// Temperature calibration
   bool isSupportTemperatureCalibration = false;
 
-  /// 机主信息编辑
+  /// Edit the owner's information
   bool isSupportHostInfomationEdit = false;
 
-  /// 手动拍照
+  /// Take a photo by hand
   bool isSupportManualPhotographing = false;
 
-  /// 摇一摇拍照
+  /// Shake to take a photo
   bool isSupportShakePhotographing = false;
 
-  /// 女性生理周期
+  /// Menstrual cycle
   bool isSupportFemalePhysiologicalCycle = false;
 
-  /// 表盘功能
+  /// Watch faces
   bool isSupportWatchFace = false;
 
-  /// 通讯录
+  /// Contacts
   bool isSupportAddressBook = false;
 
-  /// ECG结果精准
+  /// Precise ECG result
   bool isECGResultsAccurate = true;
 
-  // MARK: - 运动模式
+  // MARK: - Sport modes
 
-  /// 登山
+  /// Mountain climbing
   bool isSupportMountaineering = false;
 
-  /// 足球
+  /// Football
   bool isSupportFootball = false;
 
-  /// 乒乓球
+  /// Table tennis
   bool isSupportPingPang = false;
 
-  /// 户外跑步
+  /// Outdoor running
   bool isSupportOutdoorRunning = false;
 
-  /// 室内跑步
+  /// Indoor running
   bool isSupportIndoorRunning = false;
 
-  /// 户外步行
+  /// Outdoor walking
   bool isSupportOutdoorWalking = false;
 
-  /// 室内步行
+  /// Indoor walking
   bool isSupportIndoorWalking = false;
 
-  /// 实时监护模式
+  /// Real-time monitoring mode
   bool isSupportRealTimeMonitoring = false;
 
-  /// 羽毛球
+  /// Badminton
   bool isSupportBadminton = false;
 
-  /// 健走
+  /// Brisk walking
   bool isSupportWalk = false;
 
-  /// 游泳
+  /// Swimming
   bool isSupportSwimming = false;
 
-  /// 篮球
+  /// Basketball
   bool isSupportPlayBall = false;
 
-  /// 跳绳
+  /// Rope skipping
   bool isSupportRopeSkipping = false;
 
-  /// 骑行
+  /// Cycling
   bool isSupportRiding = false;
 
-  /// 健身
+  /// Fitness
   bool isSupportFitness = false;
 
-  /// 跑步
+  /// Running
   bool isSupportRun = false;
 
-  /// 室内骑行
+  /// Indoor cycling
   bool isSupportIndoorRiding = false;
 
-  /// 踏步机
+  /// Stepper
   bool isSupportStepper = false;
 
-  /// 划船机
+  /// Rowing machine
   bool isSupportRowingMachine = false;
 
-  /// 仰卧起坐
+  /// Sit-ups
   bool isSupportSitUps = false;
 
-  /// 跳跃运动
+  /// Jumping
   bool isSupportJumping = false;
 
-  /// 重量训练
+  /// Weight training
   bool isSupportWeightTraining = false;
 
-  /// 瑜伽
+  /// Yoga
   bool isSupportYoga = false;
 
-  /// 徒步
+  /// Hiking
   bool isSupportOnFoot = false;
 
-  // MARK: - === 扩充功能
+  // MARK: - === Additional features
 
-  /// 同步运动实时数据
+  /// Sync real-time sport data
   bool isSupportSyncRealSportData = false;
 
-  /// 启动心率测量
+  /// Start a heart rate measurement
   bool isSupportStartHeartRateMeasurement = false;
 
-  /// 启动血压测量
+  /// Start a blood pressure measurement
   bool isSupportStartBloodPressureMeasurement = false;
 
-  /// 启动血氧测量
+  /// Start a blood oxygen measurement
   bool isSupportStartBloodOxygenMeasurement = false;
 
-  /// 启动体温测量
+  /// Start a body temperature measurement
   bool isSupportStartBodyTemperatureMeasurement = false;
 
-  /// 启动压力测量
+  /// Start a stress measurement
   bool isSupportStartPressureMeasurement = false;
 
-  /// 启动呼吸率测量
+  /// Start a respiratory rate measurement
   bool isSupportStartRespirationRateMeasurement = false;
 
-  /// 启动血糖测量
+  /// Start a blood glucose measurement
   bool isSupportStartBloodGlucoseMeasurement = false;
 
-  /// 启动hrv测量
+  /// Start an HRV measurement
   bool isSupportStartHRVMeasurement = false;
 
-  /// 自定义表盘
+  /// Custom watch face
   bool isSupportCustomWatchface = false;
 
   // =================================================================
 
-  /// 精准血压测量
+  /// Precise blood pressure measurement
   bool isSupportAccurateBloodPressureMeasurement = false;
 
-  /// SOS开关
+  /// SOS switch
   bool isSupportSOS = false;
 
-  /// 血氧报警
+  /// Blood oxygen alarm
   bool isSupportBloodOxygenAlarm = false;
 
-  /// 精准血压实时数据上传
+  /// Upload precise blood pressure data in real time
   bool isSupportAccurateBloodPressureRealTimeDataUpload = false;
 
-  /// Viber消息推送
+  /// Viber message push
   bool isSupportInformationTypeViber = false;
 
-  /// 其它消息推送
+  /// Other message push
   bool isSupportInformationTypeOther = false;
 
-  /// 自定义表盘颜色翻转
+  /// Swap the colors of a custom watch face
   bool isFlipCustomDialColor = false;
 
-  /// 手表亮度调节五档
+  /// Five levels of watch brightness
   bool isSupportFiveSpeedBrightness = false;
 
   // =================================================================
 
-  /// 震动强度设置
+  /// Vibration strength setting
   bool isSupportVibrationIntensitySetting = false;
 
-  /// 亮屏时间设置
+  /// Screen-on time setting
   bool isSupportScreenTimeSetting = false;
 
-  /// 亮屏亮度调节
+  /// Screen brightness setting
   bool isSupportScreenBrightnessAdjust = true;
 
-  /// 血糖测量
+  /// Blood glucose measurement
   bool isSupportBloodGlucose = false;
 
-  /// 运动暂停
+  /// Pause a sport
   bool isSupportSportPause = false;
 
-  /// 是否支持运动断开延迟
+  /// Whether a delay is supported when a sport disconnects
   bool isSupportMotionDelayDisconnect = false;
 
-  /// 喝水提醒
+  /// Reminder to drink water
   bool isSupportDrinkWaterReminder = false;
 
-  /// 发送名片
+  /// Send a business card
   bool isSupportBusinessCard = false;
 
-  /// 尿酸测量
+  /// Uric acid measurement
   bool isSupportUricAcid = false;
 
-  // MARK: - 运动模式4
+  // MARK: - Sport modes 4
 
-  /// 网球
+  /// Tennis
   bool isSupportVolleyball = false;
 
-  /// 皮划艇
+  /// Kayaking
   bool isSupportKayak = false;
 
-  /// 轮滑
+  /// Roller skating
   bool isSupportRollerSkating = false;
 
-  /// 网球
+  /// Tennis
   bool isSupportTennis = false;
 
-  /// 高尔夫
+  /// Golf
   bool isSupportGolf = false;
 
-  /// 椭圆机
+  /// Elliptical trainer
   bool isSupportEllipticalMachine = false;
 
-  /// 舞蹈
+  /// Dancing
   bool isSupportDance = false;
 
-  /// 攀岩
+  /// Rock climbing
   bool isSupportRockClimbing = false;
 
-  /// 健身操
+  /// Aerobics
   bool isSupportAerobics = false;
 
-  /// 其它运动
+  /// Other sports
   bool isSupportOtherSports = false;
 
-  /// 血酮测量
+  /// Blood ketone measurement
   bool isSupportBloodKetone = false;
 
-  /// 支持支付宝
+  /// Supports Alipay
   bool isSupportAliPay = false;
 
-  /// 安卓绑定
+  /// Android bonding
   bool isSupportAndroidBind = false;
 
-  /// 呼吸率告警
+  /// Respiratory rate alert
   bool isSupportRespirationRateAlarm = false;
 
-  /// 血脂测量
+  /// Blood lipid measurement
   bool isSupportBloodFat = false;
 
-  /// 独立监测时间(E200测量)
+  /// Separate monitoring times (E200 measurement)
   bool isSupportIndependentMonitoringTime = false;
 
-  /// 本地录音上传
+  /// Upload of local recordings
   bool isSupportLocalRecordingFileUpload = false;
 
-  /// 理疗记录
+  /// Physiotherapy records
   bool isSupportPhysiotherapyRecords = false;
 
-  /// 是否支持消息推送 Zoom
+  /// Whether Zoom message push is supported
   bool isSupportInformationTypeZoom = false;
 
-  /// 是否支持消息推送 TikTok
+  /// Whether TikTok message push is supported
   bool isSupportInformationTypeTikTok = false;
 
-  /// 是否支持消息推送 KakaoTalk
+  /// Whether KakaoTalk message push is supported
   bool isSupportInformationTypeKaKaoTalk = false;
 
   // MARK: -
 
-  /// 是否支持睡眠提醒
+  /// Whether sleep reminders are supported
   bool isSupportSleepReminder = false;
 
-  /// 是否支持设备规格设置
+  /// Whether device specification settings are supported
   bool isSupportDeviceSpecificationsSetting = false;
 
-  /// 是否支持设备本地运动上传
+  /// Whether uploading sports recorded on the device is supported
   bool isSupportLocalSportDataUpload = false;
 
-  /// 构造
+  /// Constructor
   DeviceFeature.fromJson(Map map) {
-    /// 血压
+    /// Blood pressure
     isSupportBloodPressure = map["isSupportBloodPressure"];
 
-    /// 语言设置
+    /// Language setting
     isSupportLanguageSettings = map["isSupportLanguageSettings"];
 
-    /// 消息推送 (总开关)
+    /// Message push (master switch)
     isSupportInformationPush = map["isSupportInformationPush"];
 
-    /// 心率
+    /// Heart rate
     isSupportHeartRate = map["isSupportHeartRate"];
 
-    /// OTA升级
+    /// OTA upgrade
     isSupportOta = map["isSupportOta"];
 
-    /// 实时数据上传
+    /// Real-time data upload
     isSupportRealTimeDataUpload = map["isSupportRealTimeDataUpload"];
 
-    /// 睡眠
+    /// Sleep
     isSupportSleep = map["isSupportSleep"];
 
-    /// 计步
+    /// Steps
     isSupportStep = map["isSupportStep"];
 
-    // MARK: - === 主要功能2 ===
+    // MARK: - === Main features 2 ===
 
-    /// 多运动
+    /// Multiple sports
     isSupportSport = map["isSupportSport"];
 
     /// HRV
     isSupportHRV = map["isSupportHRV"];
 
-    /// 呼吸率
+    /// Respiratory rate
     isSupportRespirationRate = map["isSupportRespirationRate"];
 
-    /// 血氧
+    /// Blood oxygen
     isSupportBloodOxygen = map["isSupportBloodOxygen"];
 
-    /// 历史ECG
+    /// ECG history
     isSupportHistoricalECG = map["isSupportHistoricalECG"];
 
-    /// 实时ECG
+    /// Real-time ECG
     isSupportRealTimeECG = map["isSupportRealTimeECG"];
 
-    /// 血压告警
+    /// Blood pressure alert
     isSupportBloodPressureAlarm = map["isSupportBloodPressureAlarm"];
 
-    /// 心率告警
+    /// Heart rate alert
     isSupportHeartRateAlarm = map["isSupportHeartRateAlarm"];
 
-    // MARK: - === 闹钟类型 ====
+    // MARK: - === Alarm types ====
 
-    /// 闹钟数量( alarmClockCount 0表示不支持闹钟)
+    /// Number of alarms (alarmClockCount 0 means alarms are not supported)
     isSupportAlarm = map["isSupportAlarm"];
 
-    /// 闹钟类型 起床
+    /// Alarm type: wake up
     isSupportAlarmTypeWakeUp = map["isSupportAlarmTypeWakeUp"];
 
-    /// 闹钟类型 起床
+    /// Alarm type: wake up
     isSupportAlarmTypeSleep = map["isSupportAlarmTypeSleep"];
 
-    /// 闹钟类型 锻炼
+    /// Alarm type: exercise
     isSupportAlarmTypeExercise = map["isSupportAlarmTypeExercise"];
 
-    /// 闹钟类型 吃药
+    /// Alarm type: take medicine
     isSupportAlarmTypeMedicine = map["isSupportAlarmTypeMedicine"];
 
-    /// 闹钟类型 约会
+    /// Alarm type: appointment
     isSupportAlarmTypeAppointment = map["isSupportAlarmTypeAppointment"];
 
-    /// 闹钟类型 聚会
+    /// Alarm type: party
     isSupportAlarmTypeParty = map["isSupportAlarmTypeParty"];
 
-    /// 闹钟类型 会议
+    /// Alarm type: meeting
     isSupportAlarmTypeMeeting = map["isSupportAlarmTypeMeeting"];
 
-    /// 闹钟类型 自定义
+    /// Alarm type: custom
     isSupportAlarmTypeCustom = map["isSupportAlarmTypeCustom"];
 
-    // MARK: - === 消息推送 ===
+    // MARK: - === Message push ===
 
-    // 第一组
+    // Group 1
     isSupportInformationTypeTwitter = map["isSupportInformationTypeTwitter"];
     isSupportInformationTypeFacebook = map["isSupportInformationTypeFacebook"];
     isSupportInformationTypeWeiBo = map["isSupportInformationTypeWeiBo"];
@@ -749,7 +749,7 @@ class DeviceFeature {
     isSupportInformationTypeSMS = map["isSupportInformationTypeSMS"];
     isSupportInformationTypeCall = map["isSupportInformationTypeCall"];
 
-    // 第二组
+    // Group 2
     isSupportInformationTypeTelegram = map["isSupportInformationTypeTelegram"];
     isSupportInformationTypeSkype = map["isSupportInformationTypeSkype"];
     isSupportInformationTypeSnapchat = map["isSupportInformationTypeSnapchat"];
@@ -761,409 +761,409 @@ class DeviceFeature {
         map["isSupportInformationTypeMessenger"];
     isSupportInformationTypeWhatsApp = map["isSupportInformationTypeWhatsApp"];
 
-    // MARK: - === 其它功能1 ===
+    // MARK: - === Other features 1 ===
 
-    /// 翻腕亮屏
+    /// Turn the wrist to wake the screen
     isSupportWristBrightScreen = map["isSupportWristBrightScreen"];
 
-    /// 勿扰模式
+    /// Do not disturb
     isSupportDoNotDisturbMode = map["isSupportDoNotDisturbMode"];
 
-    /// 血压水平设置
+    /// Blood pressure level setting
     isSupportBloodPressureLevelSetting =
         map["isSupportBloodPressureLevelSetting"];
 
-    /// 出厂设置
+    /// Factory settings
     isSupportFactorySettings = map["isSupportFactorySettings"];
 
-    /// 找设备
+    /// Find the device
     isSupportFindDevice = map["isSupportFindDevice"];
 
-    /// 找手机
+    /// Find the phone
     isSupportFindPhone = map["isSupportFindPhone"];
 
-    /// 防丢提醒
+    /// Anti-loss reminder
     isSupportAntiLostReminder = map["isSupportAntiLostReminder"];
 
-    /// 久坐提醒
+    /// Sedentary reminder
     isSupportSedentaryReminder = map["isSupportSedentaryReminder"];
 
-    // MARK: - === 其它功能2 ===
+    // MARK: - === Other features 2 ===
 
-    /// 上传数据 加密
+    /// Encrypted data upload
     isSupportUploadDataEncryption = map["isSupportUploadDataEncryption"];
 
-    /// 通话
+    /// Calls
     isSupportCall = map["isSupportCall"];
 
-    /// 心电诊断
+    /// ECG diagnosis
     isSupportECGDiagnosis = map["isSupportECGDiagnosis"];
 
-    /// 明日天气
+    /// Tomorrow's weather
     isSupportTomorrowWeather = map["isSupportTomorrowWeather"];
 
-    /// 今日天气
+    /// Today's weather
     isSupportTodayWeather = map["isSupportTodayWeather"];
 
-    /// 搜周边
+    /// Search nearby
     isSupportSearchAround = map["isSupportSearchAround"];
 
-    /// 微信运动
+    /// WeChat Sport
     isSupportWeChatSports = map["isSupportWeChatSports"];
 
-    /// 肤色设置
+    /// Skin color setting
     isSupportSkinColorSettings = map["isSupportSkinColorSettings"];
 
-    // MARK: - === 其它功能3 ===
+    // MARK: - === Other features 3 ===
 
-    /// 温度
+    /// Temperature
     isSupportTemperature = map["isSupportTemperature"];
 
-    ///压力
+    /// Stress
     isSupportPressure = map["isSupportPressure"];
 
-    ///最大摄氧量
+    /// Maximal oxygen uptake (VO2 max)
     isSupportVo2max = map["isSupportVo2max"];
 
-    /// 音乐控制
+    /// Music control
     isSupportMusicControl = map["isSupportMusicControl"];
 
-    /// 主题
+    /// Theme
     isSupportTheme = map["isSupportTheme"];
 
-    /// 电极位置
+    /// Electrode position
     isSupportElectrodePosition = map["isSupportElectrodePosition"];
 
-    /// 血压校准
+    /// Blood pressure calibration
     isSupportBloodPressureCalibration =
         map["isSupportBloodPressureCalibration"];
 
     /// CVRR
     isSupportCVRR = map["isSupportCVRR"];
 
-    /// 腋温测量
+    /// Armpit temperature measurement
     isSupportAxillaryTemperatureMeasurement =
         map["isSupportAxillaryTemperatureMeasurement"];
 
-    /// 温度预警
+    /// Temperature warning
     isSupportTemperatureAlarm = map["isSupportTemperatureAlarm"];
 
-    // MARK: - === 其它功能4 ===
+    // MARK: - === Other features 4 ===
 
-    /// 温度校准
+    /// Temperature calibration
     isSupportTemperatureCalibration = map["isSupportTemperatureCalibration"];
 
-    /// 机主信息编辑
+    /// Edit the owner's information
     isSupportHostInfomationEdit = map["isSupportHostInfomationEdit"];
 
-    /// 手动拍照
+    /// Take a photo by hand
     isSupportManualPhotographing = map["isSupportManualPhotographing"];
 
-    /// 摇一摇拍照
+    /// Shake to take a photo
     isSupportShakePhotographing = map["isSupportShakePhotographing"];
 
-    /// 女性生理周期
+    /// Menstrual cycle
     isSupportFemalePhysiologicalCycle =
         map["isSupportFemalePhysiologicalCycle"];
 
-    /// 表盘功能
+    /// Watch faces
     isSupportWatchFace = map["isSupportWatchFace"];
 
-    /// 通讯录
+    /// Contacts
     isSupportAddressBook = map["isSupportAddressBook"];
 
-    /// ECG结果精准
+    /// Precise ECG result
     isECGResultsAccurate = map["isECGResultsAccurate"];
 
-    // MARK: - 运动模式
+    // MARK: - Sport modes
 
-    /// 登山
+    /// Mountain climbing
     isSupportMountaineering = map["isSupportMountaineering"];
 
-    /// 足球
+    /// Football
     isSupportFootball = map["isSupportFootball"];
 
-    /// 乒乓球
+    /// Table tennis
     isSupportPingPang = map["isSupportPingPang"];
 
-    /// 户外跑步
+    /// Outdoor running
     isSupportOutdoorRunning = map["isSupportOutdoorRunning"];
 
-    /// 室内跑步
+    /// Indoor running
     isSupportIndoorRunning = map["isSupportIndoorRunning"];
 
-    /// 户外步行
+    /// Outdoor walking
     isSupportOutdoorWalking = map["isSupportOutdoorWalking"];
 
-    /// 室内步行
+    /// Indoor walking
     isSupportIndoorWalking = map["isSupportIndoorWalking"];
 
-    /// 实时监护模式
+    /// Real-time monitoring mode
     isSupportRealTimeMonitoring = map["isSupportRealTimeMonitoring"];
 
-    /// 羽毛球
+    /// Badminton
     isSupportBadminton = map["isSupportBadminton"];
 
-    /// 健走
+    /// Brisk walking
     isSupportWalk = map["isSupportWalk"];
 
-    /// 游泳
+    /// Swimming
     isSupportSwimming = map["isSupportSwimming"];
 
-    /// 篮球
+    /// Basketball
     isSupportPlayBall = map["isSupportPlayBall"];
 
-    /// 跳绳
+    /// Rope skipping
     isSupportRopeSkipping = map["isSupportRopeSkipping"];
 
-    /// 骑行
+    /// Cycling
     isSupportRiding = map["isSupportRiding"];
 
-    /// 健身
+    /// Fitness
     isSupportFitness = map["isSupportFitness"];
 
-    /// 跑步
+    /// Running
     isSupportRun = map["isSupportRun"];
 
-    /// 室内骑行
+    /// Indoor cycling
     isSupportIndoorRiding = map["isSupportIndoorRiding"];
 
-    /// 踏步机
+    /// Stepper
     isSupportStepper = map["isSupportStepper"];
 
-    /// 划船机
+    /// Rowing machine
     isSupportRowingMachine = map["isSupportRowingMachine"];
 
-    /// 仰卧起坐
+    /// Sit-ups
     isSupportSitUps = map["isSupportSitUps"];
 
-    /// 跳跃运动
+    /// Jumping
     isSupportJumping = map["isSupportJumping"];
 
-    /// 重量训练
+    /// Weight training
     isSupportWeightTraining = map["isSupportWeightTraining"];
 
-    /// 瑜伽
+    /// Yoga
     isSupportYoga = map["isSupportYoga"];
 
-    /// 徒步
+    /// Hiking
     isSupportOnFoot = map["isSupportOnFoot"];
 
-    // MARK: - === 扩充功能
+    // MARK: - === Additional features
 
-    /// 同步运动实时数据
+    /// Sync real-time sport data
     isSupportSyncRealSportData = map["isSupportSyncRealSportData"];
 
-    /// 启动心率测量
+    /// Start a heart rate measurement
     isSupportStartHeartRateMeasurement =
         map["isSupportStartHeartRateMeasurement"];
 
-    /// 启动血压测量
+    /// Start a blood pressure measurement
     isSupportStartBloodPressureMeasurement =
         map["isSupportStartBloodPressureMeasurement"];
 
-    /// 启动血氧测量
+    /// Start a blood oxygen measurement
     isSupportStartBloodOxygenMeasurement =
         map["isSupportStartBloodOxygenMeasurement"];
 
-    /// 启动体温测量
+    /// Start a body temperature measurement
     isSupportStartBodyTemperatureMeasurement =
         map["isSupportStartBodyTemperatureMeasurement"];
 
-    /// 启动压力测量
+    /// Start a stress measurement
     isSupportStartPressureMeasurement =
         map["isSupportStartPressureMeasurement"];
 
-    /// 启动呼吸率测量
+    /// Start a respiratory rate measurement
     isSupportStartRespirationRateMeasurement =
         map["isSupportStartRespirationRateMeasurement"];
 
-    /// 启动血糖测量
+    /// Start a blood glucose measurement
     isSupportStartBloodGlucoseMeasurement =
         map["isSupportStartBloodGlucoseMeasurement"];
 
-    /// 启动HRV测量
+    /// Start an HRV measurement
     isSupportStartHRVMeasurement = map["isSupportStartHRVMeasurement"];
 
-    /// 自定义表盘
+    /// Custom watch face
     isSupportCustomWatchface = map["isSupportCustomWatchface"];
 
     // =========
 
-    /// 精准血压测量
+    /// Precise blood pressure measurement
     isSupportAccurateBloodPressureMeasurement =
         map["isSupportAccurateBloodPressureMeasurement"];
 
-    /// SOS开关
+    /// SOS switch
     isSupportSOS = map["isSupportSOS"];
 
-    /// 血氧报警
+    /// Blood oxygen alarm
     isSupportBloodOxygenAlarm = map["isSupportBloodOxygenAlarm"];
 
-    /// 精准血压实时数据上传
+    /// Upload precise blood pressure data in real time
     isSupportAccurateBloodPressureRealTimeDataUpload =
         map["isSupportAccurateBloodPressureRealTimeDataUpload"];
 
-    /// Viber消息推送
+    /// Viber message push
     isSupportInformationTypeViber = map["isSupportInformationTypeViber"];
 
-    /// 其它消息推送
+    /// Other message push
     isSupportInformationTypeOther = map["isSupportInformationTypeOther"];
 
-    /// 自定义表盘颜色翻转
+    /// Swap the colors of a custom watch face
     isFlipCustomDialColor = map["isFlipCustomDialColor"];
 
-    /// 手表亮度调节五档
+    /// Five levels of watch brightness
     isSupportFiveSpeedBrightness = map["isSupportFiveSpeedBrightness"];
 
     // =============
 
-    /// 震动强度设置
+    /// Vibration strength setting
     isSupportVibrationIntensitySetting =
         map["isSupportVibrationIntensitySetting"];
 
-    /// 亮屏时间设置
+    /// Screen-on time setting
     isSupportScreenTimeSetting = map["isSupportScreenTimeSetting"];
 
-    /// 亮屏亮度调节
+    /// Screen brightness setting
     isSupportScreenBrightnessAdjust = map["isSupportScreenBrightnessAdjust"];
 
-    /// 血糖测量
+    /// Blood glucose measurement
     isSupportBloodGlucose = map["isSupportBloodGlucose"];
 
-    /// 运动暂停
+    /// Pause a sport
     isSupportSportPause = map["isSupportSportPause"];
 
-    /// 是否支持运动断开延迟
+    /// Whether a delay is supported when a sport disconnects
     isSupportMotionDelayDisconnect = map["isSupportMotionDelayDisconnect"];
 
-    /// 喝水提醒
+    /// Reminder to drink water
     isSupportDrinkWaterReminder = map["isSupportDrinkWaterReminder"];
 
-    /// 发送名片
+    /// Send a business card
     isSupportBusinessCard = map["isSupportBusinessCard"];
 
-    /// 尿酸测量
+    /// Uric acid measurement
     isSupportUricAcid = map["isSupportUricAcid"];
 
-    // MARK: - 运动模式4
+    // MARK: - Sport modes 4
 
-    /// 网球
+    /// Tennis
     isSupportVolleyball = map["isSupportVolleyball"];
 
-    /// 皮划艇
+    /// Kayaking
     isSupportKayak = map["isSupportKayak"];
 
-    /// 轮滑
+    /// Roller skating
     isSupportRollerSkating = map["isSupportRollerSkating"];
 
-    /// 网球
+    /// Tennis
     isSupportTennis = map["isSupportTennis"];
 
-    /// 高尔夫
+    /// Golf
     isSupportGolf = map["isSupportGolf"];
 
-    /// 椭圆机
+    /// Elliptical trainer
     isSupportEllipticalMachine = map["isSupportEllipticalMachine"];
 
-    /// 舞蹈
+    /// Dancing
     isSupportDance = map["isSupportDance"];
 
-    /// 攀岩
+    /// Rock climbing
     isSupportRockClimbing = map["isSupportRockClimbing"];
 
-    /// 健身操
+    /// Aerobics
     isSupportAerobics = map["isSupportAerobics"];
 
-    /// 其它运动
+    /// Other sports
     isSupportOtherSports = map["isSupportOtherSports"];
 
-    /// 血酮测量
+    /// Blood ketone measurement
     isSupportBloodKetone = map["isSupportBloodKetone"];
 
-    /// 支持支付宝
+    /// Supports Alipay
     isSupportAliPay = map["isSupportAliPay"];
 
-    /// 安卓绑定
+    /// Android bonding
     isSupportAndroidBind = map["isSupportAndroidBind"];
 
-    /// 呼吸率告警
+    /// Respiratory rate alert
     isSupportRespirationRateAlarm = map["isSupportRespirationRateAlarm"];
 
-    /// 血脂测量
+    /// Blood lipid measurement
     isSupportBloodFat = map["isSupportBloodFat"];
 
-    /// 独立监测时间(E200测量)
+    /// Separate monitoring times (E200 measurement)
     isSupportIndependentMonitoringTime =
         map["isSupportIndependentMonitoringTime"];
 
-    /// 本地录音上传
+    /// Upload of local recordings
     isSupportLocalRecordingFileUpload =
         map["isSupportLocalRecordingFileUpload"];
 
-    /// 理疗记录
+    /// Physiotherapy records
     isSupportPhysiotherapyRecords = map["isSupportPhysiotherapyRecords"];
 
-    /// 是否支持消息推送 Zoom
+    /// Whether Zoom message push is supported
     isSupportInformationTypeZoom = map["isSupportInformationTypeZoom"];
 
-    /// 是否支持消息推送 TikTok
+    /// Whether TikTok message push is supported
     isSupportInformationTypeTikTok = map["isSupportInformationTypeTikTok"];
 
-    /// 是否支持消息推送 KakaoTalk
+    /// Whether KakaoTalk message push is supported
     isSupportInformationTypeKaKaoTalk =
         map["isSupportInformationTypeKaKaoTalk"];
 
     // MARK: -
 
-    /// 是否支持睡眠提醒
+    /// Whether sleep reminders are supported
     isSupportSleepReminder = map["isSupportSleepReminder"];
 
-    /// 是否支持设备规格设置
+    /// Whether device specification settings are supported
     isSupportDeviceSpecificationsSetting =
         map["isSupportDeviceSpecificationsSetting"];
 
-    /// 是否支持设备本地运动上传
+    /// Whether uploading sports recorded on the device is supported
     isSupportLocalSportDataUpload = map["isSupportLocalSportDataUpload"];
   }
 }
 
-// MARK: ===========  健康数据  ===========
+// MARK: ===========  Health data  ===========
 
-/// 健康数据类型
+/// Health data types
 class HealthDataType {
-  static const step = 0; // 步数(步数、距离、卡咱里)
-  static const sleep = 1; // 睡眠
-  static const heartRate = 2; // 心率
-  static const bloodPressure = 3; // 血压
-  static const combinedData = 4; // 组合数据(体温、血氧、呼吸率、血糖等)
-  static const invasiveComprehensiveData = 5; // 有创数据 (血脂和尿酸)
+  static const step = 0; // Steps (steps, distance, calories)
+  static const sleep = 1; // Sleep
+  static const heartRate = 2; // Heart rate
+  static const bloodPressure = 3; // Blood pressure
+  static const combinedData = 4; // Combined data (body temperature, blood oxygen, respiratory rate, blood glucose and so on)
+  static const invasiveComprehensiveData = 5; // Invasive data (blood lipids and uric acid)
   static const sportHistoryData = 6;
-  static const bodyIndexData = 7; // 运动历史记录
-  static const historyWearData = 8; // 设备佩戴历史记录
+  static const bodyIndexData = 7; // Sport history
+  static const historyWearData = 8; // The device's wearing history
 }
 
-/// 佩戴装袋
+/// Wearing state
 class HistoryWearInfo {
   int startTimeStamp = 0;
   int wearType = 0;
 
-  /// 0: 放置, 1: 充电, 2: 佩戴
+  /// 0: put down, 1: charging, 2: worn
   HistoryWearInfo.fromJson(Map map) {
     if (map == null) return;
 
-    // 处理 startTimeStamp（可能是 String 或 int）
+    // Read startTimeStamp (may be a String or an int)
     dynamic timeValue = map["startTimeStamp"];
     if (timeValue is String) {
-      // 尝试将字符串转为整数（如 "1620000000" -> 1620000000）
+      // Try to convert the string to an integer (for example "1620000000" -> 1620000000)
       startTimeStamp = int.tryParse(timeValue) ?? 0;
     } else if (timeValue is int) {
       startTimeStamp = timeValue;
     } else {
-      startTimeStamp = 0; // 无效类型时默认值
+      startTimeStamp = 0; // Default for an invalid type
     }
 
-    // 处理 wearType（可能是 String 或 int）
+    // Read wearType (may be a String or an int)
     dynamic typeValue = map["YCWearingType"];
     print("map: $map");
     if (typeValue is String) {
@@ -1171,7 +1171,7 @@ class HistoryWearInfo {
     } else if (typeValue is int) {
       wearType = typeValue;
     } else {
-      wearType = 0; // 无效类型时默认值
+      wearType = 0; // Default for an invalid type
     }
   }
 
@@ -1181,7 +1181,7 @@ class HistoryWearInfo {
   }
 }
 
-/// 步数
+/// Steps
 class StepDataInfo {
   int startTimeStamp = 0;
   int endTimeStamp = 0;
@@ -1207,7 +1207,7 @@ class StepDataInfo {
   }
 }
 
-/// 睡眠状态
+/// Sleep state
 class SleepType {
   static const int deepSleep = 0xF1;
   static const int lightSleep = 0xF2;
@@ -1215,15 +1215,15 @@ class SleepType {
   static const int awake = 0xF4;
 }
 
-/// 睡眠的详细状态
+/// Detailed sleep state
 class SleepDetailDataInfo {
-  /// 开始时间
+  /// Start time
   int startTimeStamp = 0;
 
-  /// 时长
+  /// Duration
   int duration = 0;
 
-  /// 类型 使用 SleepType 判断
+  /// Type, compare with SleepType
   int sleepType = 0;
 
   SleepDetailDataInfo.fromJson(Map map) {
@@ -1240,27 +1240,27 @@ class SleepDetailDataInfo {
   }
 }
 
-/// 睡眠信息
+/// Sleep information
 class SleepDataInfo {
-  /// 新旧睡眠区分标记
+  /// Tells old and new sleep data apart
   bool isNewSleepProtocol = false;
 
-  /// 开始时间
+  /// Start time
   int startTimeStamp = 0;
 
-  /// 结束时间
+  /// End time
   int endTimeStamp = 0;
 
-  /// 深睡
+  /// Deep sleep
   int deepSleepSeconds = 0;
 
-  /// 浅睡
+  /// Light sleep
   int lightSleepSeconds = 0;
 
   /// rem
   int remSleepSeconds = 0;
 
-  /// 详细数据
+  /// Detailed data
   List<SleepDetailDataInfo> list = [];
 
   SleepDataInfo.fromJson(Map map) {
@@ -1296,7 +1296,7 @@ class SleepDataInfo {
   }
 }
 
-/// 心率数据
+/// Heart rate data
 class HeartRateDataInfo {
   int startTimeStamp = 0;
   int heartRate = 0;
@@ -1314,30 +1314,30 @@ class HeartRateDataInfo {
   }
 }
 
-/// 健康数据测量模式
+/// How the health data was measured
 class HealthDataMeasureMode {
-  /// 单次测量
+  /// Single measurement
   static const int single = 0;
 
-  /// 自动监测
+  /// Automatic monitoring
   static const int monitor = 1;
 
-  /// 外接模块测量
+  /// Measured by an external module
   static const int inflated = 2;
 }
 
-/// 血压数据
+/// Blood pressure data
 class BloodPressureDataInfo {
-  /// 开始时间(秒)
+  /// Start time (seconds)
   int startTimeStamp = 0;
 
-  /// 收缩压
+  /// Systolic pressure
   int systolicBloodPressure = 0;
 
-  /// 舒张压
+  /// Diastolic pressure
   int diastolicBloodPressure = 0;
 
-  /// HealthDataMeasureMode 等价
+  /// Same as HealthDataMeasureMode
   int mode = 0;
 
   BloodPressureDataInfo.fromJson(Map map) {
@@ -1355,7 +1355,7 @@ class BloodPressureDataInfo {
   }
 }
 
-/// 组合数据
+/// Combined data
 class CombinedDataDataInfo {
   int startTimeStamp = 0;
   int step = 0;
@@ -1376,7 +1376,7 @@ class CombinedDataDataInfo {
     if (map != null) {
       startTimeStamp = map["startTimeStamp"];
 
-      // 这个参数用不上，先注释
+      // This parameter is not needed, so it is commented out for now
       // step = map["step"];
       // heartRate = map["heartRate"];
       // systolicBloodPressure = map["systolicBloodPressure"];
@@ -1411,7 +1411,7 @@ class CombinedDataDataInfo {
   }
 }
 
-/// 身体恢复指数数据
+/// Body recovery index data
 class BodyIndexDataInfo {
   String? startTimeStamp;
   String? endTimeStamp;
@@ -1466,45 +1466,45 @@ class BodyIndexDataInfo {
   }
 }
 
-/// 有创组合数据
+/// Combined invasive data
 class InvasiveComprehensiveDataInfo {
-  /// 时间戳
+  /// Timestamp
   int startTimeStamp = 0;
 
-  /// 血糖测量模式 HealthDataMeasureMode
+  /// Blood glucose measurement mode, HealthDataMeasureMode
   int bloodGlucoseMode = 0;
 
-  /// 血糖值
+  /// Blood glucose value
   double bloodGlucose = 0.0;
 
-  /// 尿酸模式 HealthDataMeasureMode
+  /// Uric acid mode, HealthDataMeasureMode
   int uricAcidMode = 0;
 
-  /// 尿酸
+  /// Uric acid
   int uricAcid = 0;
 
-  /// 血酮模式 HealthDataMeasureMode
+  /// Blood ketone mode, HealthDataMeasureMode
   int bloodKetoneMode = 0;
 
-  /// 血酮
+  /// Blood ketones
   double bloodKetone = 0.0;
 
-  /// 血酯模式 HealthDataMeasureMode
+  /// Blood lipid mode, HealthDataMeasureMode
   int bloodFatMode = 0;
 
-  /// 总胆固醇
+  /// Total cholesterol
   double totalCholesterol = 0.0;
 
-  /// 高密度脂蛋白胆固醇
+  /// HDL cholesterol
   double hdlCholesterol = 0.0;
 
-  /// 低密度脂蛋白胆固醇
+  /// LDL cholesterol
   double ldlCholesterol = 0.0;
 
-  /// 甘油三酯
+  /// Triglycerides
   double triglycerides = 0.0;
 
-  /// 构造函数
+  /// Constructor
   InvasiveComprehensiveDataInfo.fromJson(Map map) {
     if (map != null) {
       startTimeStamp = map["startTimeStamp"];
@@ -1532,97 +1532,97 @@ class InvasiveComprehensiveDataInfo {
   }
 }
 
-/// 运动类型定义
+/// Sport types
 class DeviceSportType {
-  static const int none = 0; // 保留
-  static const int run = 0x01; // 跑步 (户外)
-  static const int swimming = 0x02; // 游泳
-  static const int riding = 0x03; // 户外骑行
-  static const int fitness = 0x04; // 健身
+  static const int none = 0; // Reserved
+  static const int run = 0x01; // Running (outdoor)
+  static const int swimming = 0x02; // Swimming
+  static const int riding = 0x03; // Outdoor cycling
+  static const int fitness = 0x04; // Fitness
 
-  static const int ropeskipping = 0x06; // 跳绳
-  static const int playball = 0x07; // 篮球(打球)
-  static const int walk = 0x08; // 健走
-  static const int badminton = 0x09; // 羽毛球
+  static const int ropeskipping = 0x06; // Rope skipping
+  static const int playball = 0x07; // Basketball (ball games)
+  static const int walk = 0x08; // Brisk walking
+  static const int badminton = 0x09; // Badminton
 
-  static const int football = 0x0A; // 足球
-  static const int mountaineering = 0x0B; // 登山
-  static const int pingPang = 0x0C; // 乒乓球
-  static const int freeMode = 0x0D; // 自由模式
-  static const int indoorRunning = 0x0E; // 室内跑步
-  static const int outdoorRunning = 0x0F; // 户外跑步
-  static const int outdoorWalking = 0x10; // 户外步行
-  static const int indoorWalking = 0x11; // 室内步行
-  static const int runMode = 0x12; // 走跑模式
-  static const int indoorRiding = 0x13; // 室内骑行
-  static const int stepper = 0x14; // 踏步机
-  static const int rowingMachine = 0x15; // 划船机
-  static const int realTimeMonitoring = 0x16; // 实时监护
-  static const int situps = 0x17; // 仰卧起坐
-  static const int jumping = 0x18; // 跳跃运动
-  static const int weightTraining = 0x19; // 重量训练
-  static const int yoga = 0x1A; // 瑜伽
+  static const int football = 0x0A; // Football
+  static const int mountaineering = 0x0B; // Mountain climbing
+  static const int pingPang = 0x0C; // Table tennis
+  static const int freeMode = 0x0D; // Free mode
+  static const int indoorRunning = 0x0E; // Indoor running
+  static const int outdoorRunning = 0x0F; // Outdoor running
+  static const int outdoorWalking = 0x10; // Outdoor walking
+  static const int indoorWalking = 0x11; // Indoor walking
+  static const int runMode = 0x12; // Walking and running mode
+  static const int indoorRiding = 0x13; // Indoor cycling
+  static const int stepper = 0x14; // Stepper
+  static const int rowingMachine = 0x15; // Rowing machine
+  static const int realTimeMonitoring = 0x16; // Real-time monitoring
+  static const int situps = 0x17; // Sit-ups
+  static const int jumping = 0x18; // Jumping
+  static const int weightTraining = 0x19; // Weight training
+  static const int yoga = 0x1A; // Yoga
 
-  static const int onfoot = 0x1B; // 徒步
-  static const int volleyball = 0x1C; // 排球
-  static const int kayak = 0x1D; // 皮划艇
-  static const int rollerSkating = 0x1E; // 轮滑
-  static const int tennis = 0x1F; // 网球
-  static const int golf = 0x20; // 高尔夫
-  static const int ellipticalMachine = 0x21; // 椭圆机
-  static const int dance = 0x22; // 舞蹈
-  static const int rockClimbing = 0x23; // 攀岩
-  static const int aerobics = 0x24; // 健身操
-  static const int otherSports = 0x25; // 其它运动
+  static const int onfoot = 0x1B; // Hiking
+  static const int volleyball = 0x1C; // Volleyball
+  static const int kayak = 0x1D; // Kayaking
+  static const int rollerSkating = 0x1E; // Roller skating
+  static const int tennis = 0x1F; // Tennis
+  static const int golf = 0x20; // Golf
+  static const int ellipticalMachine = 0x21; // Elliptical trainer
+  static const int dance = 0x22; // Dancing
+  static const int rockClimbing = 0x23; // Rock climbing
+  static const int aerobics = 0x24; // Aerobics
+  static const int otherSports = 0x25; // Other sports
 }
 
-/// 运动启动方式
+/// How the sport was started
 class DeviceSportModeStartMethod {
   static const int app = 0;
   static const int device = 1;
 }
 
-/// 运动状态
+/// Sport state
 enum DeviceSportState {
-  stop, // 停止
-  start, // 开始
-  pause, // 暂停
-  continueSport, // 继续
+  stop, // Stop
+  start, // Start
+  pause, // Pause
+  continueSport, // Continue
 }
 
-/// 运动信息
+/// Sport information
 class SportModeDataInfo {
-  /// 开始时间戳(秒)
+  /// Start timestamp (seconds)
   int startTimeStamp = 0;
 
-  /// 结束时间戳(秒)
+  /// End timestamp (seconds)
   int endTimeStamp = 0;
 
-  /// 运动启动方式 DeviceSportModeStartMethod
+  /// How the sport was started, DeviceSportModeStartMethod
   int flag = 0;
 
-  /// 运动方式 DeviceSportType 类型
+  /// Type of sport, DeviceSportType
   int sportType = 0;
 
-  /// 运动时间
+  /// Sport time
   int sportTime = 0;
 
-  /// 步数 (步)
+  /// Steps (steps)
   int step = 0;
 
-  /// 距离 (米)
+  /// Distance (meters)
   int distance = 0;
 
-  /// 卡路里(千卡)
+  /// Calories (kcal)
   int calories = 0;
 
-  /// 心率
+  /// Heart rate
   int heartRate = 0;
 
-  /// 最小心率
+  /// Lowest heart rate
   int minimumHeartRate = 0;
 
-  /// 最大心率
+  /// Highest heart rate
   int maximumHeartRate = 0;
 
   SportModeDataInfo.fromJson(Map map) {
@@ -1647,12 +1647,12 @@ class SportModeDataInfo {
   }
 }
 
-// ================  查询设备信息 ================
+// ================  Device information ================
 
-/// 设备种类
+/// Kind of device
 enum DeviceType { watch, ring, touchRing, bodyTemperatureSticker, ecgStickers }
 
-/// 设备电量状态
+/// The device's battery state
 enum DeviceBatteryState {
   normal,
   low,
@@ -1661,37 +1661,37 @@ enum DeviceBatteryState {
 }
 
 class DeviceBasicInfo {
-  /// 设备id
+  /// Device id
   int deviceID = 0;
 
-  /// 设备类别
+  /// Device category
   DeviceType deviceType = DeviceType.watch;
 
-  /// 电池状态
+  /// Battery state
   DeviceBatteryState batteryStatus = DeviceBatteryState.normal;
 
-  /// 电量
+  /// Battery level
   int batteryPower = 0;
 
-  /// 固件主版本
+  /// Major firmware version
   int firmwareMajorVersion = 0;
 
-  /// 固件子版本
+  /// Minor firmware version
   int firmwareSubVersion = 0;
 
-  /// 显示固件版本
+  /// Firmware version to show
   String get firmwareVersion {
     return "$firmwareMajorVersion.${firmwareSubVersion.toString().padLeft(2, '0')}";
   }
 
-  /// 构造
+  /// Constructor
   DeviceBasicInfo.fromJson(Map map) {
     if (map != null && map.isNotEmpty) {
       deviceID = map["deviceID"];
       int deviceTypeValue = map["deviceType"];
       deviceType = DeviceType.values[deviceTypeValue];
 
-      // 充电状态
+      // Charging state
       int batteryStatusValue = map["batteryStatus"];
       batteryStatus = DeviceBatteryState.values[batteryStatusValue];
 
@@ -1707,10 +1707,10 @@ class DeviceBasicInfo {
   }
 }
 
-/// 用户性别
+/// The user's gender
 enum DeviceUserGender { male, female }
 
-/// 皮肤颜色
+/// Skin color
 enum DeviceSkinColorLevel {
   white,
   whiteYellow,
@@ -1721,28 +1721,28 @@ enum DeviceSkinColorLevel {
   other
 }
 
-/// 距离单位
+/// Unit of distance
 enum DeviceDistanceUnit { km, mile }
 
-/// 体重单位
+/// Unit of weight
 enum DeviceWeightUnit { kg, lb }
 
-/// 温度单位
+/// Unit of temperature
 enum DeviceTemperatureUnit { celsius, fahrenheit }
 
-/// 时间格式
+/// Time format
 enum DeviceTimeFormat { h24, h12 }
 
-/// 血糖或血脂单位
+/// Unit of blood glucose or blood lipids
 enum DeviceBloodGlucoseOrBloodFatUnit {
   millimolePerLiter,
   milligramsPerDeciliter
 }
 
-/// 尿酸单位 umol/l mg/dl
+/// Unit of uric acid umol/l mg/dl
 enum DeviceUricAcidUnit { microMolePerLiter, milligramsPerDeciliter }
 
-/// 语言类型
+/// Language type
 class DeviceLanguageType {
   static const int english = 0x00;
   static const int chineseSimplified = 0x01;
@@ -1783,7 +1783,7 @@ class DeviceLanguageType {
   static const int slovak = 0x34;
 }
 
-/// 星期重复
+/// Days of the week to repeat on
 class DeviceWeekDay {
   static const int monday = 1 << 0;
   static const int tuesday = 1 << 1;
@@ -1794,15 +1794,15 @@ class DeviceWeekDay {
   static const int sunday = 1 << 6;
 }
 
-/// 左右手
+/// Left or right hand
 enum DeviceWearingPositionType { left, right }
 
-/// 表盘信息
+/// Watch face information
 class DeviceThemeInfo {
-  /// 总数
+  /// Total
   int count = 0;
 
-  /// 索引
+  /// Index
   int index = 0;
 
   DeviceThemeInfo(this.count, this.index);
@@ -1818,9 +1818,9 @@ class DeviceThemeInfo {
   }
 }
 
-/// 消息推送类型
+/// Message push types
 enum DeviceInfoPushType {
-  // 第一组
+  // Group 1
   call,
   sms,
   email,
@@ -1830,7 +1830,7 @@ enum DeviceInfoPushType {
   facebook,
   twitter,
 
-  // 第二组
+  // Group 2
   messenger,
   whatsAPP,
   linkedIn,
@@ -1840,7 +1840,7 @@ enum DeviceInfoPushType {
   snapchat,
   telegram,
 
-  // 第三组
+  // Group 3
   other,
   viber,
   zoom,
@@ -1848,12 +1848,12 @@ enum DeviceInfoPushType {
   kaKaoTalk,
 }
 
-/// 通知类型
+/// Notification type
 enum AndroidDevicePushNotificationType {
   call,
   sms,
   email,
-  app, // 注意与 other 有相关的功能，取决于手表支持的固件。
+  app, // Note: this relates to "other" and depends on the firmware the watch supports.
   qq,
   wechat,
   weibo,
@@ -1873,23 +1873,23 @@ enum AndroidDevicePushNotificationType {
   other
 }
 
-/// 设备操作
+/// Device actions
 enum DeviceSystemOperator {
   shutDown,
   transportation,
   resetRestart,
 }
 
-/// 血糖标定模式
+/// Blood glucose calibration mode
 enum DeviceBloodGlucoseCalibrationaMode { beforeMeal, afterMeal }
 
-/// 天气
+/// Weather
 enum DeviceWeatherDay {
   today,
   tomorrow,
 }
 
-/// 天气类型
+/// Weather type
 enum DeviceWeatherType {
   unKnow,
   sunny,
@@ -1900,7 +1900,7 @@ enum DeviceWeatherType {
   foggy,
 }
 
-/// 波形上传控制
+/// Waveform upload control
 enum YCWaveUploadState { off, uploadWithOutSerialnumber, uploadSerialnumber }
 
 enum YCWaveDataType {
@@ -1908,11 +1908,11 @@ enum YCWaveDataType {
   ecg,
   multiAxisSensor,
   ambientLight,
-  multiChannelPPG, // 多通道PPG
+  multiChannelPPG, // Multi-channel PPG
 
-  hengAiBPData, //恒爱高科血压透传数据
-  hengAiPressure, //恒爱高科情绪压力透传数据
-  hengAiMultiBOData //多通道光电波形（血氧）
+  hengAiBPData, // Hengai Gaoke blood pressure data, passed through
+  hengAiPressure, // Hengai Gaoke emotional stress data, passed through
+  hengAiMultiBOData // Multi-channel optical waveform (blood oxygen)
 }
 
 extension rawValue on DeviceWeatherType {
@@ -1927,7 +1927,7 @@ extension rawValue on DeviceWeatherType {
   }
 }
 
-/// 名片类型
+/// Business card type
 class DeviceBusinessCardType {
   static const int wechat = 0;
   static const int qq = 1;
@@ -1941,38 +1941,38 @@ class DeviceBusinessCardType {
   static const int dynamicCode = 0xF2;
 }
 
-/// 拍照状态变化
+/// Photo state changed
 enum DeviceControlPhotoState {
-  exit, // 退出拍照
-  enter, // 进入拍照
-  photo, // 执行拍照
+  exit, // Leave photo mode
+  enter, // Enter photo mode
+  photo, // Take the photo
 }
 
-/// 设备控制状态
+/// Device control state
 enum DeviceControlState {
   stop,
   start,
 }
 
-/// 一键测量类型
+/// One-tap measurement type
 enum DeviceAppControlMeasureHealthDataType {
-  heartRate, // 心率
-  bloodPressure, // 血压
-  bloodOxygen, // 血氧
-  respirationRate, // 呼吸率
-  bodyTemperature, // 体温
-  bloodGlucose, // 血糖
-  uricAcid, // 尿酸
-  bloodKetone, // 血酮
+  heartRate, // Heart rate
+  bloodPressure, // Blood pressure
+  bloodOxygen, // Blood oxygen
+  respirationRate, // Respiratory rate
+  bodyTemperature, // Body temperature
+  bloodGlucose, // Blood glucose
+  uricAcid, // Uric acid
+  bloodKetone, // Blood ketones
   eda,
   bloodFat,
   hrv,
   ppg,
-  pressure, //压力
-  vo2max, //最大摄氧量
+  pressure, // Stress
+  vo2max, // Maximal oxygen uptake (VO2 max)
 }
 
-/// 设备实时数据类型 (除了step，其它类型一般不需要使用)
+/// The device's real-time data types (except for step, the others are normally not needed)
 enum DeviceRealTimeDataType {
   step,
   heartRate,
@@ -1984,7 +1984,7 @@ enum DeviceRealTimeDataType {
   combinedData,
 }
 
-/// ECG诊断结果
+/// ECG diagnosis
 class DeviceECGResult {
   int hearRate = 0;
   int qrsType = 0;
@@ -1999,7 +1999,7 @@ class DeviceECGResult {
 
   DeviceECGResult();
 
-  /// 转换值
+  /// Convert the value
   DeviceECGResult.fromMap(Map map) {
     hearRate = map["hearRate"];
     qrsType = map["qrsType"];
@@ -2022,39 +2022,39 @@ class DeviceECGResult {
   }
 }
 
-/// 历史数据
+/// Historical data
 enum DeviceCollectDataType {
   ecg,
   ppg,
 }
 
-/// 表盘信息
+/// Watch face information
 class DeviceWatchInfo {
-  /// 表盘id
+  /// Watch face id
   int dialID = 0;
 
-  /// 版本，保留参数
+  /// Version, a reserved parameter
   int version = 0;
 
-  /// 表盘包数
+  /// Number of packets in the watch face
   int blockCount = 0;
 
-  /// 是否可以删除(非预置表盘)
+  /// Whether it can be deleted (not a preset watch face)
   bool isSupportDelete = false;
 
-  /// 是否为自定义表盘
+  /// Whether it is a custom watch face
   bool get isCustomDial => ((dialID >> 8) & 0x7FFFFF) == 0x7FFFFF;
 
-  /// 是否为当前表盘
+  /// Whether it is the current watch face
   bool get isCurrentDial => blockCount == 0xFFFF;
 
-  /// 最大允许表盘数
+  /// Most watch faces allowed
   int limitCount = 0;
 
-  /// 当前已安装数
+  /// Number installed now
   int localCount = 0;
 
-  /// 构造
+  /// Constructor
   DeviceWatchInfo.fromMap(Map map) {
     dialID = map["dialID"];
     version = map["version"];
@@ -2071,30 +2071,30 @@ class DeviceWatchInfo {
   }
 }
 
-/// 自定义表盘的缩略图信息
+/// Thumbnail information of a custom watch face
 class DeviceCustomWatchFaceDataInfo {
-  /// 表盘宽度 (像素)
+  /// Watch face width (pixels)
   int width = 0;
 
-  /// 表盘高度 (像素)
+  /// Watch face height (pixels)
   int height = 0;
 
-  /// 表盘大小 (字节数)
+  /// Watch face size (bytes)
   int size = 0;
 
-  /// 表盘圆角半径 (像素)
+  /// Watch face corner radius (pixels)
   int radius = 0;
 
-  /// 表盘缩略图宽度 (像素)
+  /// Watch face thumbnail width (pixels)
   int thumbnailWidth = 0;
 
-  /// 表盘缩略图高度 (像素)
+  /// Watch face thumbnail height (pixels)
   int thumbnailHeight = 0;
 
-  /// 表盘缩略大小 (字节数)
+  /// Watch face thumbnail size (bytes)
   int thumbnailSize = 0;
 
-  /// 表盘缩略图半径 (像素)
+  /// Watch face thumbnail radius (pixels)
   int thumbnailRadius = 0;
 
   DeviceCustomWatchFaceDataInfo.fromMap(Map map) {
@@ -2115,36 +2115,36 @@ class DeviceCustomWatchFaceDataInfo {
   }
 }
 
-/// 屏幕类型
+/// Screen type
 enum DeviceScreenType {
-  round, //  圆形
-  square // 方法
+  round, //  Round
+  square // Square
 }
 
-/// 设备显示信息
+/// The device's display information
 class DeviceDisplayParametersInfo {
-  /// 屏幕类型
+  /// Screen type
   DeviceScreenType screenType = DeviceScreenType.round;
 
-  /// 宽度（像素）
+  /// Width (pixels)
   int widthPixels = 0;
 
-  /// 高度（像素）
+  /// Height (pixels)
   int heightPixels = 0;
 
-  /// 圆角半径 (像素)
+  /// Corner radius (pixels)
   int filletRadiusPixels = 0;
 
-  /// 缩略图宽度 (像素)
+  /// Thumbnail width (pixels)
   int thumbnailWidthPixels = 0;
 
-  /// 缩略图高度 (像素)
+  /// Thumbnail height (pixels)
   int thumbnailHeightPixels = 0;
 
-  /// 缩略图半径 (像素)
+  /// Thumbnail radius (pixels)
   int thumbnailRadiusPixels = 0;
 
-  /// 构造
+  /// Constructor
   DeviceDisplayParametersInfo.fromMap(Map map) {
     int screenKind = map["screenType"];
     screenType = DeviceScreenType.values[screenKind];
@@ -2164,7 +2164,7 @@ class DeviceDisplayParametersInfo {
   }
 }
 
-/// 时间位置
+/// Position of the time
 enum DeviceWatchFaceTimePosition {
   top,
   bottom,
@@ -2177,17 +2177,17 @@ enum DeviceWatchFaceTimePosition {
   center,
 }
 
-/// 通讯录信息
+/// Contact information
 class DeviceContactInfo {
-  /// 名称 (不超过六个中文)
+  /// Name (at most six Chinese characters)
   String name = "";
 
-  /// 电话
+  /// Phone number
   String phone = "";
 
   DeviceContactInfo(this.name, this.phone);
 
-  /// 转换为字典
+  /// Convert to a dictionary
   Map toJson() {
     return {
       "name": name,
@@ -2224,7 +2224,7 @@ class AlarmClockInfo {
   }
 }
 
-/// 亮度设置
+/// Brightness setting
 enum DeviceDisplayBrightnessLevel {
   low,
   middle,
@@ -2234,15 +2234,15 @@ enum DeviceDisplayBrightnessLevel {
   higher,
 }
 
-/// 定时提醒任务
+/// Timed reminder
 enum DevicePeriodicReminderType {
-  drinkWater, // 喝水
-  takeMedicine // 提醒
+  drinkWater, // Drink water
+  takeMedicine // Reminder
 }
 
-/// 日志类型
+/// Log type
 enum LoggerType {
-  appSdkLog, // sdk日志
-  jlDeviceLog, // 杰理日志
-  deviceLog //设备日志
+  appSdkLog, // SDK log
+  jlDeviceLog, // JieLi log
+  deviceLog // Device log
 }
