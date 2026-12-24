@@ -1,36 +1,20 @@
 # Integration Guide
 
-Use this SDK when building a Flutter app that needs to discover, connect to, and interface with PRANA version rings from Seek Nirvana.
+How to use Vyana SDK 3.0 in a Flutter app, for PRANA and SVARA rings. The [README](../README.md) has a short example for each task.
 
 ## Add the SDK
-
-Use the public GitHub repository and pin to a release tag:
 
 ```yaml
 dependencies:
   vyana_sdk:
     git:
       url: https://github.com/SeekNirvana/vyana_sdk.git
-      ref: v0.2.6
+      ref: v3.0.0
 ```
 
-Then run:
+Import `package:vyana_sdk/vyana_sdk.dart`. The package `vyana_svara` inside this repository is added by itself; do not import it.
 
-```sh
-flutter pub get
-```
-
-## Import the SDK
-
-```dart
-import 'package:vyana_sdk/vyana_sdk.dart';
-```
-
-The package name is `vyana_sdk`. The original lower-level API surface is still exported, so existing classes such as `YcProductPlugin` remain available.
-
-## Local Development
-
-For local SDK work, point your app at a local checkout:
+For work on the SDK, point the app at a local copy instead, and switch back before a release build:
 
 ```yaml
 dependencies:
@@ -38,39 +22,73 @@ dependencies:
     path: ../vyana_sdk
 ```
 
-Switch back to the Git dependency before release builds unless you intentionally ship from a local path.
+## Android
 
-## Native Registration
+- `minSdk` 26, `compileSdk` 36, Kotlin 2.2 or newer.
+- SVARA's library has ARM code only. On an x86_64 emulator the app builds, but SVARA audio does not work.
+- Ask for `BLUETOOTH_SCAN` and `BLUETOOTH_CONNECT` on Android 12 and later, and for location on older versions, before scanning.
+- SVARA may ask to be paired in system Bluetooth after it connects. Listen to `RingManager().pairingPrompts` and explain the prompt.
+- SVARA's vendor library would limit your app's `ACCESS_FINE_LOCATION` to Android 11 and older. This SDK removes that limit, so location keeps working for apps that use it.
+- If you turn on R8 code shrinking, it reports missing classes that PRANA's libraries mention but do not include. Add the `-dontwarn` rules that the build writes to `build/app/outputs/mapping/release/missing_rules.txt`.
 
-These identifiers are intentionally unchanged:
+## iOS
 
-- Android package: `com.example.yc_product_plugin`
-- Android plugin class: `YcProductPlugin`
-- iOS plugin class: `YcProductPlugin`
-- Method channel: `ycaviation.com/yc_product_plugin_method_channel`
-- Event channel: `ycaviation.com/yc_product_plugin_event_channel`
+- iOS 15.0 or newer. Build for a real iPhone: the PRANA libraries have no simulator version.
+- Add `NSBluetoothAlwaysUsageDescription` to `Info.plist`. Ring audio needs no microphone permission.
+- An app cannot remove a ring from the iPhone's Bluetooth settings. `unpair()` tells you when the user has to do it.
 
-Changing these values is a breaking SDK migration.
+## Upgrade from 0.2
 
-## Verification Checklist
+1. Replace `VyanaSdk()` with `RingManager()`. The method names, arguments and results are the same.
+2. Replace `initPlugin` with `initialize(savedRing: ...)`.
+3. Save the ring's kind: `SavedRing.toJson()` includes it as `ringKind`. Rings saved without it are read as PRANA.
+4. Use `reconnect(savedRing)` at launch. For PRANA it connects without a scan. If it answers `false` for a PRANA ring, scan and connect as before.
+5. Replace disconnect plus `resetBond` with `unpair()`. If `manualStepNeeded` is true, ask the user to forget the ring in Bluetooth settings. If `unpaired` is false, offer `forget()`.
+6. Decide what to show from `RingManager().capabilities`, not from the ring's name.
 
-Before shipping an app with a new SDK tag:
+`VyanaSdk` still works on its own for apps that support PRANA only. It must not be used while a SVARA ring is paired.
 
-- `flutter pub get`
-- `flutter analyze`
-- `flutter test`
-- `flutter build apk --debug`
-- Real PRANA ring scan
-- Real PRANA ring connect/disconnect
-- Bluetooth off/on UI state refresh
-- Ring rename with a hardware-valid name
-- Charging status check
-- History sync check
+## Data from SVARA
 
-Add iOS real-device verification before using the SDK in an iOS production build.
+It arrives in the types PRANA's data already has.
+
+- **Steps**: the ring sends running totals. The SDK turns them into amounts per record; a day's records add up to the ring's total. Replace a day's records at each sync, never merge two syncs.
+- **HRV**: milliseconds (RMSSD) on both platforms.
+- **Sleep**: `sleepType` 0 means the ring did not know the stage. Show it as unknown.
+- **Live readings**: `RingManager().readings` gives each one with the time it was taken.
+- **History**: up to seven days, read once per sync. Ask for each type in turn. Ignore records from before the ring was paired.
+- **Battery**: on Android the ring does not report whether it is charging.
+
+## Voice
+
+See the README for the code. Three things matter:
+
+- Call `armHoldToTalk` as soon as the ring connects, after every reconnect, and when the destination changes. The ring waits only 350 ms after a press.
+- Only the `completed` event means the file is saved.
+- Files are WAV: 16 kHz, mono, 16-bit.
+
+## Native names
+
+These stay as they are. Changing them breaks existing apps:
+
+- Android package `com.example.yc_product_plugin`, class `YcProductPlugin`
+- iOS class `YcProductPlugin`
+- Channels `ycaviation.com/yc_product_plugin_method_channel` and `ycaviation.com/yc_product_plugin_event_channel`
+
+SVARA uses the package `com.seeknirvana.vyana_svara`, the class `VyanaSvaraPlugin`, and the channels `vyana_svara/methods` and `vyana_svara/events`.
+
+## Before You Ship
+
+Run `flutter analyze`, `flutter test` and release builds for both platforms. Then, on real rings and on both Android and iPhone:
+
+**PRANA**: scan, connect, reconnect after an app restart, Bluetooth off and on, sync, a live reading, ECG, rename, battery and charging, unpair.
+
+**SVARA**: scan, connect and the pairing prompt, reconnect after an app restart, sync compared with the ring's own totals, each on-demand reading, live heart rate, hold to talk, a recording from the ring, unpair.
+
+**Both**: with both rings nearby, each is listed once and with the right name; unpair one and pair the other, in both directions.
 
 ## License Notices
 
 Apps that distribute this SDK must preserve required LGPL-3.0 notices and license copies. If you modify the SDK itself, provide the modified SDK source as required by LGPL-3.0.
 
-This SDK also preserves Yucheng-originated Mulan PSL v2 notices in `LICENSE-MULANPSL-2.0.txt` and `THIRD_PARTY_NOTICES.md`.
+This SDK also preserves Yucheng-originated Mulan PSL v2 notices in `LICENSE-MULANPSL-2.0.txt` and `THIRD_PARTY_NOTICES.md`. The notices for SVARA's library are in `packages/vyana_svara/third_party_licenses`.

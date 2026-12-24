@@ -1,0 +1,58 @@
+name: CI
+
+# Analyzes and tests both packages. It never tags or publishes: a release is a
+# tag pushed by hand after the ring tests.
+on:
+  push:
+    branches: ['**']
+    tags-ignore: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The version the Vyana app builds with.
+  FLUTTER_VERSION: '3.47.7'
+
+jobs:
+  check:
+    name: Analyze and test (${{ matrix.package }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - package: vyana_sdk
+            directory: .
+            strict: lib/src lib/vyana_sdk.dart test
+          - package: vyana_svara
+            directory: packages/vyana_svara
+            strict: lib test
+    defaults:
+      run:
+        working-directory: ${{ matrix.directory }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+
+      # The bridge to the PRANA SDK has older warnings and style notes. There,
+      # only errors fail the check; in newer code everything does.
+      - run: flutter analyze --no-fatal-infos --no-fatal-warnings
+
+      - name: Analyze newer code strictly
+        run: flutter analyze ${{ matrix.strict }}
+
+      - run: flutter test

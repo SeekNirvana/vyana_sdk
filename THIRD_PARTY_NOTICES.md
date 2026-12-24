@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-Vyana SDK is maintained by Seek Nirvana for apps that support PRANA version rings.
+Vyana SDK is maintained by Seek Nirvana for apps that support PRANA and SVARA rings.
 
 ## Seek Nirvana
 
@@ -28,6 +28,17 @@ The native artifacts are inventoried in `docs/NATIVE_ARTIFACTS.md`.
 
 Before removing, replacing, or redistributing native artifacts outside the PRANA app use case, complete a separate legal and security review.
 
+## SVARA Ring Library
+
+SVARA support includes the compiled JY Ring SDK: `jy-ring-android-0.3.1.aar` for Android and `JyBleSdk.xcframework` 1.0.7 for iOS, in `packages/vyana_svara`. It is included as supplied by its vendor, and its source is not in this repository.
+
+It is not covered by this repository's LGPL-3.0 or Mulan PSL v2 licenses. Its own terms:
+
+- Copyright holder: _to be completed by Seek Nirvana's legal team_
+- License or agreement, and redistribution terms: _to be completed by Seek Nirvana's legal team_
+
+According to its vendor, the library contains these open-source components: WebRTC and WebRTC Audio Processing, Abseil, Ooura FFT, SPL sqrt floor, WebRTC FFT, PFFFT, RNNoise and Opus. Their license texts, and the WebRTC patent notice, are in `packages/vyana_svara/third_party_licenses`. Keep them with any copy of the library, including apps that contain it.
+
 ## Trademark Notice
 
-Seek Nirvana, Vyana, PRANA, Yucheng, YCBT, JieLi, Realtek, Nordic, and other names may be trademarks of their respective owners. This package does not grant trademark rights except as required for license notice and attribution.
+Seek Nirvana, Vyana, PRANA, SVARA, Yucheng, YCBT, JieLi, Realtek, Nordic, and other names may be trademarks of their respective owners. This package does not grant trademark rights except as required for license notice and attribution.
