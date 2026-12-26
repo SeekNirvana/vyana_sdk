@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = 'vyana_svara'
-  s.version          = '3.0.0'
+  s.version          = '3.1.0'
   s.summary          = 'SVARA smart ring support for vyana_sdk.'
   s.description      = 'The part of vyana_sdk that talks to SVARA smart rings. Apps use it through vyana_sdk.'
   s.homepage         = 'https://github.com/SeekNirvana/vyana_sdk'
@@ -9,6 +9,7 @@ Pod::Spec.new do |s|
   s.source           = { :path => '.' }
   s.source_files     = 'Classes/**/*'
   s.dependency 'Flutter'
+  s.frameworks       = 'CoreBluetooth'
 
   # Required by the ring SDK.
   s.platform = :ios, '15.0'

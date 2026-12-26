@@ -1372,6 +1372,10 @@ class CombinedDataDataInfo {
   double fat = 0;
   double temperature = 0;
 
+  /// The ring's own stress index from its history, 1 to 100, higher is more
+  /// stress. SVARA only: null for PRANA, and when the ring stored none.
+  int? stress;
+
   CombinedDataDataInfo.fromJson(Map map) {
     if (map != null) {
       startTimeStamp = map["startTimeStamp"];

@@ -39,6 +39,7 @@ class SvaraNative {
             'stress': true,
             'hrv': true,
             'history': true,
+            'steps': true,
             'holdToTalk': true,
             'ringRecordings': true,
             'factoryReset': true,

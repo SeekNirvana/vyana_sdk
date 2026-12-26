@@ -1,5 +1,5 @@
 group 'com.seeknirvana.vyana_svara'
-version '3.0.0'
+version '3.1.0'
 
 // The app resolves this package's local AAR too, so the folder is added to every project.
 rootProject.allprojects {

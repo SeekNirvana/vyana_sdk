@@ -1,15 +1,19 @@
 package com.seeknirvana.vyana_svara
 
 import android.bluetooth.BluetoothAdapter
+import android.bluetooth.BluetoothDevice
+import android.bluetooth.BluetoothManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.SystemClock
+import android.util.Log
 import com.jy.ring.AutoMeasurementMetric
 import com.jy.ring.AutoMeasurementSchedule
 import com.jy.ring.CombinedHealthHistorySample
 import com.jy.ring.ConnectionState
+import com.jy.ring.DeviceSummary
 import com.jy.ring.HealthEvent
 import com.jy.ring.HealthReading
 import com.jy.ring.JyRingClient
@@ -21,6 +25,7 @@ import com.jy.ring.OpusListener
 import com.jy.ring.OpusPacket
 import com.jy.ring.RecordingAckResult
 import com.jy.ring.RecordingDownloadOptions
+import com.jy.ring.RingCapabilities
 import com.jy.ring.RingDevice
 import com.jy.ring.RingErrorCode
 import com.jy.ring.RingException
@@ -195,13 +200,41 @@ internal class SvaraClient(
         val stop = CompletableDeferred<Unit>()
         scanStop = stop
         client.startScan()
+        addPairedRings()
         try {
             withTimeoutOrNull(millis) { stop.await() }
         } finally {
             // Not if it was stopped already: a newer scan may be running.
             if (scanStop === stop) stopScan()
         }
-        return client.scannedDevices.value.filter { it.isRing }.map { it.toMap() }
+        return foundRings().map { it.toMap() }
+    }
+
+    // Rings the last scan got from system Bluetooth rather than from the SDK.
+    private var pairedRings = emptyList<RingDevice>()
+
+    private fun foundRings(): List<RingDevice> =
+        (client.scannedDevices.value + pairedRings).filter { it.isRing }.distinctBy { it.id }
+
+    /**
+     * A ring paired in system Bluetooth stays connected to the phone and does
+     * not advertise, so a scan misses it. The SDK adds those it connected to
+     * before, and paired ones with two kinds of names. This adds the others.
+     */
+    private fun addPairedRings() {
+        pairedRings = try {
+            val adapter = context.getSystemService(BluetoothManager::class.java)?.adapter
+            adapter?.bondedDevices.orEmpty().mapNotNull { device ->
+                if (device.type == BluetoothDevice.DEVICE_TYPE_CLASSIC) return@mapNotNull null
+                val isDualMode = device.type == BluetoothDevice.DEVICE_TYPE_DUAL
+                pairedRing(device.name, device.address, isDualMode)
+                    ?.also { RingSdkInternals.addPaired(client, it, device) }
+            }
+        } catch (error: ReflectiveOperationException) {
+            emptyList()
+        } catch (error: SecurityException) {
+            emptyList() // no permission to see paired devices
+        }
     }
 
     fun stopScan() {
@@ -213,7 +246,8 @@ internal class SvaraClient(
 
     suspend fun connect(id: String) = connecting.withLock {
         stopScan()
-        device = client.scannedDevices.value.find { it.id == id }
+        device = foundRings().find { it.id == id }
+        known = null
         try {
             client.connect(id)
         } catch (error: RingException) {
@@ -255,6 +289,7 @@ internal class SvaraClient(
                 }
                 if (found == null) return false
                 device = found
+                known = null
                 client.connect(found.id)
                 onConnectionState(ConnectionState.CONNECTED)
                 true
@@ -343,9 +378,74 @@ internal class SvaraClient(
         action()
     }
 
-    suspend fun summary(): Map<String, Any?> = command {
+    // Set when the connected ring's feature list has to be corrected.
+    private var known: KnownRing? = null
+
+    private suspend fun readSummary(): DeviceSummary {
         val summary = client.readDeviceSummary()
-        val can = summary.capabilities
+        known = KnownRing.find(
+            summary.device.customerId,
+            summary.device.productId,
+            summary.firmwareVersion,
+            summary.capabilities.raw,
+        )
+        Log.d(
+            "VyanaSvara",
+            "Ring ${summary.device.customerId}/${summary.device.productId}, " +
+                "firmware ${summary.firmwareVersion}, features " +
+                summary.capabilities.raw.joinToString("") { "%02x".format(it) } +
+                if (known == null) "" else ", corrected",
+        )
+        return summary
+    }
+
+    /**
+     * Corrects the feature list of a known ring, and returns what the SDK then
+     * holds for true: it refuses what is not in its list.
+     */
+    private fun correctFeatures(): RingCapabilities? = try {
+        val listed = RingSdkInternals.capabilities(client)
+        val corrected = known?.let { known -> listed?.let { it.copy(raw = known.correct(it.raw)) } }
+        if (corrected != null) RingSdkInternals.setCapabilities(client, corrected)
+        corrected ?: listed
+    } catch (error: ReflectiveOperationException) {
+        null
+    }
+
+    /**
+     * Runs one command with one more feature allowed. Not for longer: a feature
+     * can stand for several commands, of which others do not work.
+     */
+    private suspend fun <T> allowing(feature: RingFeature, action: suspend () -> T): T {
+        try {
+            val known = known
+            val listed = RingSdkInternals.capabilities(client)
+            if (known != null && listed != null) {
+                RingSdkInternals.setCapabilities(client, listed.copy(raw = known.correctAnd(feature, listed.raw)))
+            }
+        } catch (error: ReflectiveOperationException) {
+            // The SDK then refuses the command, as it does for other rings.
+        }
+        try {
+            return action()
+        } finally {
+            correctFeatures()
+        }
+    }
+
+    /** A command that the SDK refuses if the ring's feature list does not allow it. */
+    private suspend fun <T> healthCommand(action: suspend () -> T): T = command {
+        // The SDK forgets the corrected list when the connection is lost.
+        if (known != null && correctFeatures() == null) {
+            readSummary()
+            correctFeatures()
+        }
+        action()
+    }
+
+    suspend fun summary(): Map<String, Any?> = command {
+        val summary = readSummary()
+        val can = correctFeatures() ?: summary.capabilities
         mapOf(
             "batteryPercent" to summary.batteryPercent,
             // The SDK gives the version as one number on Android.
@@ -356,8 +456,9 @@ internal class SvaraClient(
                 "bloodOxygen" to can.bloodOxygen,
                 "temperature" to can.temperature,
                 "stress" to can.pressure,
-                "hrv" to can.hrv,
-                "history" to can.healthData,
+                "hrv" to (can.hrv || known?.hasSlotHistory == true),
+                "history" to (can.healthData || known?.hasSlotHistory == true),
+                "steps" to (can.healthData || known?.countsSteps == true),
                 "holdToTalk" to can.longPressRingMicrophone,
                 "ringRecordings" to (can.localOfflineRecording && can.offlineUpload),
                 "factoryReset" to true,
@@ -367,14 +468,38 @@ internal class SvaraClient(
 
     suspend fun factoryReset(): Unit = command { client.factoryResetAndReboot() }
 
-    suspend fun history(days: Int): List<Map<String, Any?>> = command {
-        (0 until days.coerceIn(1, 7)).flatMap { day ->
+    suspend fun history(days: Int): List<Map<String, Any?>> = healthCommand {
+        if (known == null) readSummary()
+        if (known?.hasSlotHistory == true) {
+            val link = try {
+                RingSdkInternals.link(client)
+            } catch (error: ReflectiveOperationException) {
+                throw RingException(
+                    RingErrorCode.UNSUPPORTED_OPERATION, "No way to ask for history", false, error, null,
+                )
+            } ?: throw RingException(RingErrorCode.NOT_CONNECTED, "Not connected", true, null, null)
+            return@healthCommand SlotHistory(link).read(days.coerceIn(1, 7))
+        }
+        val watched = try {
+            RingSdkInternals.watchHistory(client)
+        } catch (error: ReflectiveOperationException) {
+            null // a ring that does not know the command may then disconnect
+        }
+        val records = (0 until days.coerceIn(1, 7)).flatMap { day ->
             client.health.readCombinedHistory(day).map { it.toMap() }
         }
+        if (watched != null && !watched.hasAnswered()) {
+            throw RingException(
+                RingErrorCode.UNSUPPORTED_OPERATION, "The ring does not answer for history", false, null, null,
+            )
+        }
+        records
     }
 
-    suspend fun activity(): Map<String, Any?> = command {
-        val activity = client.health.readCurrentActivity()
+    suspend fun activity(): Map<String, Any?> = healthCommand {
+        val read = suspend { client.health.readCurrentActivity() }
+        // The SDK wants the feature for history here.
+        val activity = if (known?.countsSteps == true) allowing(RingFeature.HISTORY, read) else read()
         mapOf(
             "t" to activity.timestamp.deviceLocalSeconds,
             "steps" to activity.steps,
@@ -384,43 +509,54 @@ internal class SvaraClient(
     }
 
     suspend fun setMonitoring(metric: String, enabled: Boolean, interval: Int): Map<String, Any?> =
-        command {
-            val stored = client.health.setAutoMeasurement(
-                enumByName<AutoMeasurementMetric>(metric),
-                AutoMeasurementSchedule(
-                    startHour = 0,
-                    startMinute = 0,
-                    endHour = 23,
-                    endMinute = 59,
-                    enabled = enabled,
-                    intervalMinutes = interval,
-                ),
+        healthCommand {
+            val kind = enumByName<AutoMeasurementMetric>(metric)
+            val schedule = AutoMeasurementSchedule(
+                startHour = 0,
+                startMinute = 0,
+                endHour = 23,
+                endMinute = 59,
+                enabled = enabled,
+                intervalMinutes = interval,
             )
+            val set = suspend { client.health.setAutoMeasurement(kind, schedule) }
+            // A schedule for what does not work only costs battery, so it can
+            // always be switched off.
+            val stored = if (enabled) set() else allowing(RingFeature.valueOf(kind.name), set)
             mapOf("enabled" to stored.enabled, "interval" to stored.intervalMinutes)
         }
 
     // Live readings
 
     suspend fun startMeasurement(kind: String) =
-        command { client.health.startMeasurement(enumByName<LiveMeasurementKind>(kind)) }
+        healthCommand { client.health.startMeasurement(enumByName<LiveMeasurementKind>(kind)) }
 
     suspend fun stopMeasurement(kind: String) =
-        command { client.health.stopMeasurement(enumByName<LiveMeasurementKind>(kind)) }
+        healthCommand { client.health.stopMeasurement(enumByName<LiveMeasurementKind>(kind)) }
+
+    // Kinds with a start or a reading since they last ended. The ring also
+    // measures by itself, on its schedule, and the SDK's states do not show that.
+    private val unfinished = mutableSetOf<LiveMeasurementKind>()
 
     private suspend fun watchHealth(): Unit = client.health.events.collect { event ->
+        if (event is HealthEvent.MeasurementFinished) {
+            if (unfinished.remove(event.kind)) reportMeasurement(event.kind, "completed")
+            return@collect
+        }
         val reading = (event as? HealthEvent.Reading)?.value ?: return@collect
         val (kind, value) = when (reading) {
-            is HealthReading.HeartRate -> "heartRate" to reading.bpm
-            is HealthReading.BloodOxygen -> "bloodOxygen" to reading.percent
-            is HealthReading.Temperature -> "temperature" to reading.celsius
+            is HealthReading.HeartRate -> LiveMeasurementKind.HEART_RATE to reading.bpm
+            is HealthReading.BloodOxygen -> LiveMeasurementKind.BLOOD_OXYGEN to reading.percent
+            is HealthReading.Temperature -> LiveMeasurementKind.TEMPERATURE to reading.celsius
             // Only the stress index. The blood pressure and glucose in the same
             // message are not measured by this ring.
-            is HealthReading.Combined -> "stress" to reading.pressure
+            is HealthReading.Combined -> LiveMeasurementKind.STRESS to reading.pressure
         }
+        unfinished += kind
         emit(
             mapOf(
                 "type" to "reading",
-                "kind" to kind,
+                "kind" to channelName(kind),
                 "value" to value,
                 "t" to reading.timestamp.deviceLocalSeconds,
             ),
@@ -433,17 +569,21 @@ internal class SvaraClient(
             for ((kind, state) in states) {
                 if (last.put(kind, state.status) == state.status) continue
                 val name = when (state.status) {
-                    LiveMeasurementStatus.IDLE -> continue
+                    // The ring's own message says that it is completed.
+                    LiveMeasurementStatus.IDLE, LiveMeasurementStatus.COMPLETED -> continue
                     LiveMeasurementStatus.MEASURING -> "measuring"
-                    LiveMeasurementStatus.COMPLETED -> "completed"
                     LiveMeasurementStatus.STOPPED -> "stopped"
                     LiveMeasurementStatus.TIMED_OUT,
                     LiveMeasurementStatus.DISCONNECTED -> "failed"
                 }
-                emit(mapOf("type" to "measurement", "kind" to channelName(kind), "state" to name))
+                if (name == "measuring") unfinished += kind else unfinished -= kind
+                reportMeasurement(kind, name)
             }
         }
     }
+
+    private fun reportMeasurement(kind: LiveMeasurementKind, state: String) =
+        emit(mapOf("type" to "measurement", "kind" to channelName(kind), "state" to state))
 
     // Hold to talk
 

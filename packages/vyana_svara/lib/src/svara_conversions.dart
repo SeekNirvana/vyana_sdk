@@ -18,6 +18,11 @@ int svaraEpochSeconds(int deviceLocalSeconds) {
 /// so it is doubled here and nowhere else.
 int svaraHrvMillis(int rawHrv) => rawHrv <= 0 ? 0 : rawHrv * 2;
 
+/// The ring's own stress index, 1 to 100 and not rescaled, or null when the
+/// record has none.
+int? svaraStress(int rawStress) =>
+    rawStress >= 1 && rawStress <= 100 ? rawStress : null;
+
 /// The amounts walked in one interval.
 class SvaraSteps {
   const SvaraSteps({
@@ -136,7 +141,8 @@ const int _missingRecordSeconds = svaraSlotSeconds * 3 ~/ 2;
 /// so sleep that starts within [svaraSleepGapSeconds] of it is left out.
 List<SvaraSleepSession> svaraSleepSessions(Iterable<SvaraSample> samples,
     {int? historyStart}) {
-  final sorted = svaraSorted(samples);
+  final sorted =
+      svaraSorted(samples.where((sample) => sample.sleepStage != null));
   final sessions = <SvaraSleepSession>[];
   // Records of the open session, and awake/unknown ones that join it only if
   // sleep follows.
@@ -180,8 +186,9 @@ List<SvaraSleepSession> svaraSleepSessions(Iterable<SvaraSample> samples,
   return sessions;
 }
 
-SvaraSleepStage _stageOf(int raw) =>
-    raw > 0 && raw < 5 ? SvaraSleepStage.values[raw] : SvaraSleepStage.unknown;
+SvaraSleepStage _stageOf(int? raw) => raw != null && raw > 0 && raw < 5
+    ? SvaraSleepStage.values[raw]
+    : SvaraSleepStage.unknown;
 
 List<SvaraSleepSegment> _segments(List<_Slot> slots) {
   final segments = <SvaraSleepSegment>[];

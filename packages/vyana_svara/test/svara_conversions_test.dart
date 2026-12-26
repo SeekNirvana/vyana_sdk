@@ -37,6 +37,11 @@ void main() {
     expect(svaraHrvMillis(0), 0);
   });
 
+  test('stress is passed on as it is, and only from 1 to 100', () {
+    expect([for (final raw in [-1, 0, 1, 42, 100, 101, 255]) svaraStress(raw)],
+        [null, null, 1, 42, 100, null, null]);
+  });
+
   group('steps', () {
     test('become amounts that add up to the running total', () {
       final records = svaraStepRecords([
@@ -134,6 +139,20 @@ void main() {
       expect(
           svaraSleepSessions(night(10, 13, 0, [3, ...List.filled(20, 1), 3])),
           hasLength(2));
+    });
+
+    test('records of another kind do not cut or change a night', () {
+      final sessions = svaraSleepSessions([
+        ...night(10, 23, 0, [3, 3, 4, 4]),
+        steps(10, 23, 7, 4000),
+        steps(10, 23, 30, 4000),
+      ]);
+      expect([
+        for (final s in sessions.single.segments) (s.stage, s.duration)
+      ], [
+        (SvaraSleepStage.light, 600),
+        (SvaraSleepStage.deep, 600),
+      ]);
     });
 
     test('a night cut by the start of the history is left out', () {

@@ -62,6 +62,7 @@ class SvaraFeatures {
     this.stress = false,
     this.hrv = false,
     this.history = false,
+    this.steps = false,
     this.holdToTalk = false,
     this.ringRecordings = false,
     this.factoryReset = false,
@@ -73,6 +74,9 @@ class SvaraFeatures {
   final bool stress;
   final bool hrv;
   final bool history;
+
+  /// Today's step total. A ring can have it without [history].
+  final bool steps;
   final bool holdToTalk;
   final bool ringRecordings;
   final bool factoryReset;
@@ -84,6 +88,7 @@ class SvaraFeatures {
         stress: map['stress'] == true,
         hrv: map['hrv'] == true,
         history: map['history'] == true,
+        steps: map['steps'] == true,
         holdToTalk: map['holdToTalk'] == true,
         ringRecordings: map['ringRecordings'] == true,
         factoryReset: map['factoryReset'] == true,
@@ -125,7 +130,7 @@ class SvaraSample {
     this.steps = 0,
     this.calories = 0,
     this.distance = 0,
-    this.sleepStage = 0,
+    this.sleepStage,
     this.heartRate = 0,
     this.bloodOxygen = 0,
     this.temperature,
@@ -142,8 +147,9 @@ class SvaraSample {
   final int calories;
   final int distance;
 
-  /// 0 unknown, 1 awake, 2 REM, 3 light, 4 deep.
-  final int sleepStage;
+  /// 0 unknown, 1 awake, 2 REM, 3 light, 4 deep. Null when the ring kept no
+  /// sleep record for this moment, only others.
+  final int? sleepStage;
   final int heartRate;
   final int bloodOxygen;
   final double? temperature;
@@ -158,7 +164,7 @@ class SvaraSample {
         steps: _int(map['steps']),
         calories: _int(map['calories']),
         distance: _int(map['distance']),
-        sleepStage: _int(map['sleep']),
+        sleepStage: (map['sleep'] as num?)?.toInt(),
         heartRate: _int(map['hr']),
         bloodOxygen: _int(map['spo2']),
         temperature: (map['temp'] as num?)?.toDouble(),
