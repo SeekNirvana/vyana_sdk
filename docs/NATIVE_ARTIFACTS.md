@@ -69,6 +69,7 @@ These are in the nested package `packages/vyana_svara`, copied unchanged from th
 | `7ce93d693d070fe9aa2de656fb1249f3ebcd0c8803a12eca15b028bdd036c670` | `ios/Frameworks/JyBleSdk.xcframework/ios-arm64-simulator/JyBleSdk.framework/JyBleSdk` |
 
 - Android: needs `compileSdk` 36 and API 23 or newer. Its native code is for `arm64-v8a` and `armeabi-v7a` only. It needs `org.jetbrains.kotlinx:kotlinx-coroutines-android` (1.10.2 here).
+- Android: `RingSdkInternals.java` uses private parts of this exact version, by name. When the AAR changes, run `RingSdkInternalsTest` and check every method in that file. If a name is gone, the SDK goes on without that correction.
 - iOS: a dynamic framework for iOS 15.0 or newer, for arm64 iPhones and arm64 simulators.
 - The notices for the open-source code inside it are in `packages/vyana_svara/third_party_licenses`.
 - No firmware files or vendor demo apps are included.

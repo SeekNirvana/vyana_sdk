@@ -1,3 +1,47 @@
+## 3.1.0
+
+- Android: sleep stages, HRV, heart rate, blood oxygen, steps, distance and
+  calories from the history of the SVARA ring described under 3.0.1. That ring
+  keeps them in its own format, which its vendor's library does not read.
+  `capabilities.sleep` and `capabilities.hrvHistory` are now true for it.
+- The scale of that ring's HRV is unconfirmed. The SDK doubles the stored value,
+  as it does for other SVARA rings, but nothing shows yet that this is right for
+  this ring. Do not rely on the absolute values.
+- `CombinedDataDataInfo.stress`: the stress index the SVARA ring works out
+  itself, 1 to 100, for each history record. It is null for PRANA and when the
+  ring stored none. `capabilities.stress` still says only whether a stress
+  reading can be started.
+- The times in that history are the start of each five minutes, although the ring
+  stores the end.
+- Not given, because the ring only fills them in: temperature (always the same
+  value) and breathing (a quarter of the heart rate).
+- iOS still gives no health data for that ring.
+
+## 3.0.1
+
+SVARA fixes, found on a ring with firmware 152 that answers with customer 42458
+and product 40961 (it advertises 58 and 72).
+
+- Android: heart rate and blood oxygen work on that ring, on demand and as
+  automatic monitoring, and so does today's step total. The ring lists only
+  stress as a feature, so they were refused. The SDK now has a table of rings whose list is known to be wrong.
+  Other rings, and this one with other firmware, are taken at their word.
+- That ring no longer offers stress, on Android and iOS: it gives no value.
+- The ring's message that a reading on its own schedule is finished now arrives,
+  as the reading itself did.
+- Automatic monitoring switches off schedules for what the ring does not
+  support.
+- Android: a ring that does not know the command for history no longer loses its
+  connection when history is read. The answer is `unavailable`. An empty list
+  means that the ring has no records.
+- Android: a scan also lists a ring that is paired in system Bluetooth but was
+  not used by this app before, for example after a reinstall.
+- `capabilities.steps` no longer means that the ring also gives history. That
+  ring gives only today's total, through `realTimeDataUpload`; asking it for step
+  history answers `unavailable`.
+- iOS still refuses heart rate, blood oxygen and steps on that ring. The vendor's
+  library offers no way to change it.
+
 ## 3.0.0
 
 SVARA support: a second kind of ring, with a microphone. PRANA rings work as

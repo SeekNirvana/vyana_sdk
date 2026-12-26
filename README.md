@@ -36,7 +36,7 @@ dependencies:
   vyana_sdk:
     git:
       url: https://github.com/SeekNirvana/vyana_sdk.git
-      ref: v3.0.0
+      ref: v3.1.0
 ```
 
 | | Minimum |
@@ -157,7 +157,7 @@ To build without SVARA, pass `--dart-define=VYANA_SVARA=false`.
 - Live heart rate on SVARA comes from repeated readings, so there are gaps between values.
 - SVARA fills gaps in its HRV history with its own estimates and does not mark them.
 - SVARA gives access to its oldest recording only. The next one is available after that one is deleted.
-- SVARA keeps about seven days of history, which can include days before it was paired with your app.
+- SVARA keeps about seven days of history, which can include days before it was paired with your app. Some rings give no history: check `capabilities`, and save live readings as they arrive.
 - Android allows an app five scan starts in 30 seconds. `scanDelay` tells you how long the next scan will wait.
 - **Not a medical device.** The data is for general wellness. Do not use it for diagnosis, treatment or emergencies.
 

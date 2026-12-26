@@ -38,7 +38,7 @@ class SvaraDriver implements RingDriver {
       temperature: features.temperature,
       stress: features.stress,
       hrvHistory: features.hrv,
-      steps: features.history,
+      steps: features.steps,
       sleep: features.history,
       factoryReset: features.factoryReset,
       holdToTalk: features.holdToTalk,
@@ -193,7 +193,8 @@ class SvaraDriver implements RingDriver {
         'isSupportStartPressureMeasurement',
       ],
       if (features.hrv) 'isSupportHRV',
-      if (features.history) ...['isSupportStep', 'isSupportSleep'],
+      if (features.steps) 'isSupportStep',
+      if (features.history) 'isSupportSleep',
       if (features.factoryReset) 'isSupportFactorySettings',
     }));
   }
@@ -335,6 +336,7 @@ class SvaraDriver implements RingDriver {
         for (final sample in svaraSorted(samples))
           if (sample.bloodOxygen > 0 ||
               sample.rawHrv > 0 ||
+              svaraStress(sample.stress) != null ||
               sample.temperature != null)
             CombinedDataDataInfo.fromJson({
               'startTimeStamp': svaraEpochSeconds(sample.deviceLocalSeconds),
@@ -346,6 +348,7 @@ class SvaraDriver implements RingDriver {
               'fat': '0',
               'temperature': (sample.temperature ?? 0).toStringAsFixed(1),
             })
+              ..stress = svaraStress(sample.stress)
       ];
 
   /// The ring has no call that erases its history.
@@ -354,7 +357,8 @@ class SvaraDriver implements RingDriver {
       _unavailable();
 
   /// The ring keeps one schedule per metric. All supported ones are set, and
-  /// the answer is success only if the ring stored each of them.
+  /// the answer is success only if the ring stored each of them. Those it does
+  /// not support are switched off where possible: they would only cost battery.
   @override
   Future<PluginResponse?> setDeviceHealthMonitoringMode(
           {required bool isEnable, required int interval}) =>
@@ -379,6 +383,15 @@ class SvaraDriver implements RingDriver {
         }
         if (metrics.isEmpty) {
           throw const SvaraException('unsupportedOperation', 'No monitoring');
+        }
+        for (final metric in SvaraMonitor.values) {
+          if (metrics.contains(metric)) continue;
+          try {
+            await ring.setMonitoring(metric,
+                enabled: false, intervalMinutes: minutes);
+          } on SvaraException {
+            // Most rings refuse it: there is nothing to switch off.
+          }
         }
       });
 

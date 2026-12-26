@@ -45,6 +45,68 @@ void main() {
     expect(none!.statusCode, PluginState.unavailable);
   });
 
+  test('monitoring sets only what the ring supports', () async {
+    native.answers['summary'] = {
+      'batteryPercent': 77,
+      'firmwareVersion': '152',
+      'features': {'heartRate': true, 'bloodOxygen': true, 'steps': true},
+    };
+    native.answers['setMonitoring'] = (MethodCall call) =>
+        call.arguments['metric'] == 'temperature'
+            ? throw PlatformException(code: 'UNSUPPORTED_OPERATION')
+            : {'enabled': true, 'interval': 30};
+    await driver.queryDeviceBasicInfo();
+    expect(driver.capabilities.heartRate, isTrue);
+    expect(driver.capabilities.bloodOxygen, isTrue);
+    expect(driver.capabilities.stress, isFalse);
+    expect(driver.capabilities.temperature, isFalse);
+    expect(driver.capabilities.holdToTalk, isFalse);
+    expect(driver.capabilities.steps, isTrue, reason: 'without a history');
+    expect(driver.capabilities.sleep, isFalse);
+    final feature = (await driver.getDeviceFeature())!;
+    expect(feature.isSupportStep, isTrue);
+    expect(feature.isSupportSleep, isFalse);
+
+    final answer = await driver.setDeviceHealthMonitoringMode(
+        isEnable: true, interval: 30);
+    expect(answer!.statusCode, PluginState.succeed);
+    expect({
+      for (final call in native.calls)
+        if (call.method == 'setMonitoring')
+          call.arguments['metric']: call.arguments['enabled']
+    }, {
+      'heartRate': true,
+      'bloodOxygen': true,
+      'temperature': false,
+    }, reason: 'the rest is switched off, and may be refused');
+  });
+
+  test('what the ring measures on its own schedule arrives too', () async {
+    await emit({
+      'type': 'reading',
+      'kind': 'bloodOxygen',
+      'value': 98,
+      't': ringTime(16, 11, 40),
+    });
+    await emit(
+        {'type': 'measurement', 'kind': 'bloodOxygen', 'state': 'completed'});
+    expect(native.names, isNot(contains('startMeasurement')));
+    expect(events, [
+      {
+        NativeEventType.deviceRealBloodOxygen: 98,
+        kReadingTakenAtKey:
+            DateTime(2026, 7, 16, 11, 40).millisecondsSinceEpoch,
+      },
+      {
+        NativeEventType.deviceHealthDataMeasureStateChange: {
+          'state': 1,
+          'healthDataType':
+              DeviceAppControlMeasureHealthDataType.bloodOxygen.index,
+        },
+      },
+    ]);
+  });
+
   group('history', () {
     setUp(() {
       native.answers['history'] = [
@@ -116,6 +178,74 @@ void main() {
       expect(vitals.temperature, 36.4);
       expect(vitals.startTimeStamp,
           DateTime(2026, 7, 16, 1).millisecondsSinceEpoch ~/ 1000);
+    });
+
+    test('a ring without records is a success without records', () async {
+      native.answers['history'] = <Object?>[];
+      for (final type in [
+        HealthDataType.step,
+        HealthDataType.sleep,
+        HealthDataType.heartRate,
+        HealthDataType.combinedData,
+      ]) {
+        final answer = (await driver.queryDeviceHealthData(type))!;
+        expect(answer.statusCode, PluginState.succeed);
+        expect(answer.data, isEmpty);
+      }
+    });
+
+    test("the ring's own stress comes with the vitals, also alone", () async {
+      native.answers['history'] = [
+        {'t': ringTime(16, 1), 'spo2': 97, 'hrv': 24, 'stress': 5},
+        {'t': ringTime(16, 1, 5), 'spo2': 96, 'stress': 0},
+        {'t': ringTime(16, 1, 10), 'spo2': 0, 'hrv': 0, 'stress': 100},
+        {'t': ringTime(16, 1, 15), 'spo2': 0, 'hrv': 0, 'stress': 255},
+      ];
+      final vitals =
+          (await driver.queryDeviceHealthData(HealthDataType.combinedData))!
+              .data
+              .cast<CombinedDataDataInfo>();
+      expect([for (final record in vitals) record.stress], [5, null, 100]);
+      expect([for (final record in vitals) record.bloodOxygen], [97, 96, 0]);
+    });
+
+    test('a PRANA record has no stress, whatever the ring sends', () {
+      final record = CombinedDataDataInfo.fromJson({
+        'startTimeStamp': 1,
+        'bloodOxygen': 97,
+        'respirationRate': 15,
+        'hrv': 40,
+        'cvrr': 0,
+        'stress': 50,
+      });
+      expect(record.stress, isNull);
+    });
+
+    test('sleep, vitals and activity kept apart give all kinds', () async {
+      native.answers['history'] = [
+        {'t': ringTime(16, 1), 'sleep': 3, 'hr': 52, 'spo2': 97, 'hrv': 24},
+        {'t': ringTime(16, 1, 5), 'sleep': 4},
+        {'t': ringTime(16, 9), 'steps': 30, 'calories': 1, 'distance': 23},
+      ];
+      Future<List> of(int type) async =>
+          (await driver.queryDeviceHealthData(type))!.data;
+      final SleepDataInfo night = (await of(HealthDataType.sleep)).single;
+      expect(night.lightSleepSeconds, 300);
+      expect(night.deepSleepSeconds, 300);
+      expect(await of(HealthDataType.heartRate), hasLength(1));
+      final CombinedDataDataInfo vitals =
+          (await of(HealthDataType.combinedData)).single;
+      expect(vitals.hrv, 48);
+      expect(vitals.bloodOxygen, 97);
+      final steps = await of(HealthDataType.step);
+      expect(steps.fold<int>(0, (sum, record) => sum + record.step as int), 30);
+    });
+
+    test('a ring that does not answer for history has none to give', () async {
+      native.errors['history'] =
+          PlatformException(code: 'UNSUPPORTED_OPERATION');
+      final answer = await driver.queryDeviceHealthData(HealthDataType.step);
+      expect(answer!.statusCode, PluginState.unavailable);
     });
 
     test('a failed read is a failure, never an empty day', () async {

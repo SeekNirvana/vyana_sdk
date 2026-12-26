@@ -115,6 +115,7 @@ final class SvaraClient {
             emit(["type": "recordingCount", "count": count])
         case .liveHealthReading(let reading): handle(reading)
         case .liveMeasurementStateChanged(let state): handle(state)
+        case .liveMeasurementFinished(let kind): report(kind, "completed")
         case .longPressVoice(let event): hold.button(event)
         default: break
         }
@@ -268,18 +269,29 @@ final class SvaraClient {
         try await command { [client] in
             let summary = try await client.readDeviceSummary()
             let can = summary.capabilities
+            let info = summary.deviceInfo
+            // This ring lists stress only, and gives no value for it. Heart rate,
+            // blood oxygen and steps do work on it, but the ring SDK refuses them
+            // and has no call to change that; Android has a correction.
+            // It advertises other ids than it answers with, so either pair counts.
+            let isThatRing = info.firmwareVersionCode == 152
+                && ((info.vendorId == 42458 && info.productId == 40961)
+                    || (info.vendorId == 58 && info.productId == 72))
+            let listsStressWrongly = isThatRing && !can.heartRate && !can.bloodOxygen
+                && !can.temperature && !can.healthData
             return [
                 "batteryPercent": summary.battery.percent,
                 "charging": summary.battery.charging,
-                "firmwareVersion": summary.deviceInfo.firmwareVersion,
-                "macAddress": summary.deviceInfo.macAddress,
+                "firmwareVersion": info.firmwareVersion,
+                "macAddress": info.macAddress,
                 "features": [
                     "heartRate": can.heartRate,
                     "bloodOxygen": can.bloodOxygen,
                     "temperature": can.temperature,
-                    "stress": can.pressure,
+                    "stress": can.pressure && !listsStressWrongly,
                     "hrv": can.hrv,
                     "history": can.healthData,
+                    "steps": can.healthData,
                     "holdToTalk": can.longPressRingMicrophone,
                     "ringRecordings": can.localOfflineRecording && can.offlineRecordingUpload,
                     "factoryReset": can.supportsMaintenance(.factoryResetAndReboot),
@@ -364,26 +376,31 @@ final class SvaraClient {
     }
 
     private func handle(_ reading: RingLiveHealthReading) {
-        let kind: String
+        let kind: RingLiveMeasurementKind
         let value: Any
         let seconds: UInt64
         switch reading {
         case .heartRate(let reading):
-            (kind, value, seconds) = ("heartRate", Int(reading.bpm), reading.deviceLocalSeconds)
+            (kind, value, seconds) = (.heartRate, Int(reading.bpm), reading.deviceLocalSeconds)
         case .bloodOxygen(let reading):
-            (kind, value, seconds) = ("bloodOxygen", Int(reading.percent), reading.deviceLocalSeconds)
+            (kind, value, seconds) = (.bloodOxygen, Int(reading.percent), reading.deviceLocalSeconds)
         case .temperature(let reading):
-            (kind, value, seconds) = ("temperature", reading.celsius, reading.deviceLocalSeconds)
+            (kind, value, seconds) = (.temperature, reading.celsius, reading.deviceLocalSeconds)
         case .healthData(let reading):
             // Only the stress index. The blood pressure and glucose in the same
             // message are not measured by this ring.
-            (kind, value, seconds) = ("stress", Int(reading.pressure), reading.deviceLocalSeconds)
+            (kind, value, seconds) = (.stress, Int(reading.pressure), reading.deviceLocalSeconds)
         @unknown default: return
         }
-        emit(["type": "reading", "kind": kind, "value": value, "t": Int(seconds)])
+        unfinished.insert(kind)
+        emit(["type": "reading", "kind": kind.rawValue, "value": value, "t": Int(seconds)])
     }
 
     private var phases: [RingLiveMeasurementKind: String] = [:]
+
+    // Kinds with a start or a reading since they last ended. The ring also
+    // measures by itself, on its schedule, and may then only say that it finished.
+    private var unfinished: Set<RingLiveMeasurementKind> = []
 
     private func handle(_ state: RingLiveMeasurementState) {
         let name: String
@@ -397,8 +414,19 @@ final class SvaraClient {
             return
         default: return
         }
-        if phases.updateValue(name, forKey: state.kind) == name { return }
-        emit(["type": "measurement", "kind": state.kind.rawValue, "state": name])
+        report(state.kind, name)
+    }
+
+    private func report(_ kind: RingLiveMeasurementKind, _ name: String) {
+        let isRepeated = phases.updateValue(name, forKey: kind) == name
+        if name == "completed" {
+            // Told twice: as a state and as an event.
+            if unfinished.remove(kind) == nil { return }
+        } else {
+            if isRepeated { return }
+            if name == "measuring" { unfinished.insert(kind) } else { unfinished.remove(kind) }
+        }
+        emit(["type": "measurement", "kind": kind.rawValue, "state": name])
     }
 
     // MARK: Hold to talk

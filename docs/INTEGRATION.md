@@ -9,7 +9,7 @@ dependencies:
   vyana_sdk:
     git:
       url: https://github.com/SeekNirvana/vyana_sdk.git
-      ref: v3.0.0
+      ref: v3.1.0
 ```
 
 Import `package:vyana_sdk/vyana_sdk.dart`. The package `vyana_svara` inside this repository is added by itself; do not import it.
@@ -52,11 +52,14 @@ dependencies:
 
 It arrives in the types PRANA's data already has.
 
-- **Steps**: the ring sends running totals. The SDK turns them into amounts per record; a day's records add up to the ring's total. Replace a day's records at each sync, never merge two syncs.
-- **HRV**: milliseconds (RMSSD) on both platforms.
-- **Sleep**: `sleepType` 0 means the ring did not know the stage. Show it as unknown.
+- **Steps**: the ring sends running totals. The SDK turns them into amounts per record; a day's records add up to the ring's total. Replace a day's records at each sync, never merge two syncs. A ring without step history (`capabilities.steps` true, step history `unavailable`) gives only today's total, through `realTimeDataUpload`.
+- **HRV**: milliseconds (RMSSD) on both platforms. For the ring in the changelog's 3.1.0 entry the scale is unconfirmed, so its values can be wrong by a constant factor. Say so if you show them, and do not work out stress from them.
+- **Stress**: `CombinedDataDataInfo.stress` is the index the ring works out itself, 1 to 100, exactly as stored. Null means that the ring stored none. A record can have stress and no blood oxygen or HRV, which are then 0. `capabilities.stress` is about starting a reading, not about this history.
+- **Sleep**: `sleepType` 0 means the ring did not know the stage. Show it as unknown. A short period of sleep during the day can be a mistake of the ring; the SDK passes it on.
 - **Live readings**: `RingManager().readings` gives each one with the time it was taken.
 - **History**: up to seven days, read once per sync. Ask for each type in turn. Ignore records from before the ring was paired.
+- **No records**: a successful answer with an empty list means that the ring has nothing stored. Keep what the app already saved. `unavailable` means that the ring gives no history through this SDK. It does not mean that nothing was measured: do not show it as zero.
+- **Features**: on Android the SDK corrects the feature list of rings known to send a wrong one, so the same ring can offer more there than on iOS. `capabilities` has the answer for this phone.
 - **Battery**: on Android the ring does not report whether it is charging.
 
 ## Voice

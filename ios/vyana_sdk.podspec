@@ -4,7 +4,7 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'vyana_sdk'
-  s.version          = '3.0.0'
+  s.version          = '3.1.0'
   s.summary          = 'Flutter SDK bridge for apps that interface with PRANA and SVARA smart rings.'
   s.description      = <<-DESC
 Flutter plugin bridge for apps that discover, connect to, and interface with PRANA and SVARA smart rings from Seek Nirvana.
