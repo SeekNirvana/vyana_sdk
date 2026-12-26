@@ -1,6 +1,6 @@
 ## 3.1.0
 
-- Android: sleep stages, HRV, heart rate, blood oxygen, steps, distance and
+- Android and iOS: sleep stages, HRV, heart rate, blood oxygen, steps, distance and
   calories from the history of the SVARA ring described under 3.0.1. That ring
   keeps them in its own format, which its vendor's library does not read.
   `capabilities.sleep` and `capabilities.hrvHistory` are now true for it.
@@ -15,7 +15,13 @@
   stores the end.
 - Not given, because the ring only fills them in: temperature (always the same
   value) and breathing (a quarter of the heart rate).
-- iOS still gives no health data for that ring.
+- iOS: heart rate and blood oxygen on demand and as automatic monitoring, and
+  today's step total, work on that ring too. The vendor's library refuses them
+  there, so the SDK sends these commands itself, over a second CoreBluetooth
+  connection next to the vendor's. Other rings do not use it.
+- iOS: `unpair()` of a SVARA ring also sets `manualStepNeeded` when the iPhone
+  stays connected to the ring although the vendor's library sees no pairing.
+- iOS: run `pod install` after updating, because the SDK has new files.
 
 ## 3.0.1
 
@@ -39,8 +45,7 @@ and product 40961 (it advertises 58 and 72).
 - `capabilities.steps` no longer means that the ring also gives history. That
   ring gives only today's total, through `realTimeDataUpload`; asking it for step
   history answers `unavailable`.
-- iOS still refuses heart rate, blood oxygen and steps on that ring. The vendor's
-  library offers no way to change it.
+- iOS refuses heart rate, blood oxygen and steps on that ring in this version.
 
 ## 3.0.0
 

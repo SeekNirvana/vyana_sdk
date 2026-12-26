@@ -9,6 +9,7 @@ Pod::Spec.new do |s|
   s.source           = { :path => '.' }
   s.source_files     = 'Classes/**/*'
   s.dependency 'Flutter'
+  s.frameworks       = 'CoreBluetooth'
 
   # Required by the ring SDK.
   s.platform = :ios, '15.0'

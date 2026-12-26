@@ -41,6 +41,7 @@ final class SvaraClient {
     func close() async {
         isClosed = true
         hold.disarm()
+        closeChannel()
         // The disconnect gets a moment to reach the ring; it must not hold up
         // the switch to another ring.
         await withCheckedContinuation { (done: CheckedContinuation<Void, Never>) in
@@ -65,6 +66,7 @@ final class SvaraClient {
     func closeNow() {
         isClosed = true
         hold.disarm()
+        closeChannel()
         client.dispose()
         listening?.cancel()
         try? FileManager.default.removeItem(at: rawFolder)
@@ -106,28 +108,39 @@ final class SvaraClient {
                 if lastReported == .off { report(.on) }
             case .poweredOff:
                 isConnected = false
+                closeChannel()
                 report(.off)
             default: break
             }
         case .connectionStateChanged(let state): handle(state)
-        case .discovered(let device): devices[device.id] = device
+        case .discovered(let device):
+            if devices.updateValue(device, forKey: device.id) == nil {
+                ringLog("found a ring, connected to the phone: \(device.isSystemConnected)")
+            }
         case .recordingFileCountChanged(let count):
             emit(["type": "recordingCount", "count": count])
-        case .liveHealthReading(let reading): handle(reading)
-        case .liveMeasurementStateChanged(let state): handle(state)
-        case .liveMeasurementFinished(let kind): report(kind, "completed")
-        case .longPressVoice(let event): hold.button(event)
+        // Not twice, if they also come through the channel.
+        case .liveHealthReading(let reading): if channel?.isReady != true { handle(reading) }
+        case .liveMeasurementStateChanged(let state): if channel?.isReady != true { handle(state) }
+        case .liveMeasurementFinished(let kind): if channel?.isReady != true { report(kind, "completed") }
+        case .longPressVoice(let event):
+            ringLog("ring SDK: button")
+            hold.button(event)
+        case .diagnostic(let text): ringLog("ring SDK says: \(text)")
         default: break
         }
     }
 
     private func handle(_ state: RingConnectionState) {
+        ringLog("ring SDK: \(logged(state))")
         switch state {
         case .connected(let id):
             current = id
             isConnected = true
             report(.connected)
+            listen()
         case .idle, .disconnected, .failed:
+            closeChannel()
             guard isConnected else { return }
             isConnected = false
             hold.connectionLost()
@@ -206,6 +219,7 @@ final class SvaraClient {
                         handle(.connected(connected))
                         return true
                     }
+                    closeChannel()
                     await client.disconnect()
                 }
                 devices.removeAll()
@@ -227,16 +241,23 @@ final class SvaraClient {
         return try await action()
     }
 
-    func disconnect() async { await client.disconnect() }
+    func disconnect() async {
+        closeChannel()
+        await client.disconnect()
+    }
 
     /// Returns whether the user has to forget the ring in system settings. iOS
     /// gives apps no way to do that.
     func unpair() async throws -> Bool {
+        let ring = current
         let isPairedWithPhone = client.hasCurrentHIDGattService()
+        ringLog("unpair: the ring SDK sees a phone pairing: \(isPairedWithPhone)")
         if isPairedWithPhone {
             do {
                 _ = try await client.clearSystemBluetoothBindingInfo()
+                ringLog("unpair: the ring forgot the phone")
             } catch let error as RingError {
+                ringLog("unpair: the ring was not told, \(error.category.rawValue)")
                 // A ring that is out of reach cannot be told, but can be let go of.
                 // One that refuses because it has no pairing needs nothing.
                 switch error.category {
@@ -245,9 +266,15 @@ final class SvaraClient {
                 }
             }
         }
+        closeChannel()
         await client.disconnect()
         current = nil
-        return isPairedWithPhone
+        if isPairedWithPhone { return true }
+        // The ring SDK does not see every pairing.
+        guard let ring else { return false }
+        let isHeld = await staysConnected(ring)
+        ringLog("unpair: the phone stays connected: \(isHeld)")
+        return isHeld
     }
 
     // MARK: Commands
@@ -266,37 +293,147 @@ final class SvaraClient {
     }
 
     func summary() async throws -> Values {
-        try await command { [client] in
-            let summary = try await client.readDeviceSummary()
+        try await command { [self] in
+            let summary = try await readSummary()
             let can = summary.capabilities
-            let info = summary.deviceInfo
-            // This ring lists stress only, and gives no value for it. Heart rate,
-            // blood oxygen and steps do work on it, but the ring SDK refuses them
-            // and has no call to change that; Android has a correction.
-            // It advertises other ids than it answers with, so either pair counts.
-            let isThatRing = info.firmwareVersionCode == 152
-                && ((info.vendorId == 42458 && info.productId == 40961)
-                    || (info.vendorId == 58 && info.productId == 72))
-            let listsStressWrongly = isThatRing && !can.heartRate && !can.bloodOxygen
-                && !can.temperature && !can.healthData
+            let isCorrected = needsChannel
+            listen()
             return [
                 "batteryPercent": summary.battery.percent,
                 "charging": summary.battery.charging,
-                "firmwareVersion": info.firmwareVersion,
-                "macAddress": info.macAddress,
+                "firmwareVersion": summary.deviceInfo.firmwareVersion,
+                "macAddress": summary.deviceInfo.macAddress,
                 "features": [
-                    "heartRate": can.heartRate,
-                    "bloodOxygen": can.bloodOxygen,
+                    "heartRate": can.heartRate || isCorrected,
+                    "bloodOxygen": can.bloodOxygen || isCorrected,
                     "temperature": can.temperature,
-                    "stress": can.pressure && !listsStressWrongly,
-                    "hrv": can.hrv,
-                    "history": can.healthData,
-                    "steps": can.healthData,
+                    "stress": can.pressure && !isCorrected,
+                    "hrv": can.hrv || isCorrected,
+                    "history": can.healthData || isCorrected,
+                    "steps": can.healthData || isCorrected,
                     "holdToTalk": can.longPressRingMicrophone,
                     "ringRecordings": can.localOfflineRecording && can.offlineRecordingUpload,
                     "factoryReset": can.supportsMaintenance(.factoryResetAndReboot),
                 ],
             ]
+        }
+    }
+
+    // MARK: The channel past the ring SDK
+
+    // Whether a ring's own feature list is wrong, for rings that were asked.
+    private var hasWrongList: [UUID: Bool] = [:]
+    private var channel: RingChannel?
+
+    private var needsChannel: Bool { current.flatMap { hasWrongList[$0] } ?? false }
+
+    private func readSummary() async throws -> RingDeviceSummary {
+        let summary = try await client.readDeviceSummary()
+        let can = summary.capabilities
+        let info = summary.deviceInfo
+        // This ring lists stress only, and gives no value for it. Heart rate,
+        // blood oxygen, steps and a history of its own do work, but the ring SDK
+        // refuses them. Android corrects the list; here the commands go through
+        // RingChannel. Only rings that were tried belong here, with the firmware
+        // they were tried with: KnownRings.kt has the same one.
+        // It advertises other ids than it answers with, so either pair counts.
+        let isThatRing = info.firmwareVersionCode == 152
+            && ((info.vendorId == 42458 && info.productId == 40961)
+                || (info.vendorId == 58 && info.productId == 72))
+        if let current {
+            hasWrongList[current] = isThatRing && can.pressure && !can.heartRate
+                && !can.bloodOxygen && !can.temperature && !can.healthData && !can.hrv
+        }
+        ringLog("summary: customer \(info.vendorId), product \(info.productId), "
+            + "firmware \(info.firmwareVersionCode), corrected \(needsChannel)")
+        return summary
+    }
+
+    /// The channel, or nil if the ring SDK can do everything for this ring.
+    private func openChannel() async throws -> RingChannel? {
+        guard isConnected, !isClosed, let current else {
+            throw RingError(.notConnected, "Not connected")
+        }
+        if hasWrongList[current] == nil { _ = try await readSummary() }
+        guard isConnected, !isClosed, needsChannel else { return nil }
+        let channel = self.channel ?? RingChannel(id: current)
+        self.channel = channel
+        channel.onFrame = { [weak self] in self?.handle($0) }
+        try await channel.start()
+        return channel
+    }
+
+    /// For the readings that the ring takes on its schedule.
+    private func listen() {
+        guard needsChannel, channel?.isReady != true else { return }
+        Task { @MainActor in _ = try? await openChannel() }
+    }
+
+    private func closeChannel() {
+        channel?.close()
+        channel = nil
+        for (kind, timer) in measuring {
+            timer.cancel()
+            if !isClosed { report(kind, "failed") }
+        }
+        measuring = [:]
+    }
+
+    /// One command that uses the channel for rings that need it.
+    private func command<T>(
+        channel own: @escaping @MainActor (RingChannel) async throws -> T,
+        otherwise: @escaping @MainActor (JyRingClient) async throws -> T
+    ) async throws -> T {
+        try await command { [self] in
+            do {
+                guard let channel = try await openChannel() else { return try await otherwise(client) }
+                return try await own(channel)
+            } catch let error as RingLinkError {
+                ringLog("command failed: \(error)")
+                switch error {
+                case .lost: throw RingError(.connectionLost, "The ring did not answer")
+                case .unsupported: throw RingError(.unsupportedOperation, "The ring does not know this command")
+                case .malformed: throw RingError(.protocolViolation, "Unexpected answer from the ring")
+                }
+            }
+        }
+    }
+
+    // Readings started through the channel, each with the end of its time.
+    private var measuring: [RingLiveMeasurementKind: Task<Void, Error>] = [:]
+
+    private func start(_ reading: RingReading, _ kind: RingLiveMeasurementKind, _ channel: RingChannel) async throws {
+        _ = try await channel.ask(reading.start.command, reading.start.payload)
+        measuring[kind]?.cancel()
+        measuring[kind] = Task { @MainActor [weak self] in
+            // The ring says when it is done, and is so within this time.
+            try await Task.sleep(nanoseconds: 60_000_000_000)
+            self?.measuring[kind] = nil
+            self?.report(kind, "failed")
+        }
+        report(kind, "measuring")
+    }
+
+    private func stop(_ reading: RingReading, _ kind: RingLiveMeasurementKind, _ channel: RingChannel) async throws {
+        _ = try await channel.ask(reading.stop.command, reading.stop.payload)
+        end(kind, "stopped")
+    }
+
+    private func end(_ kind: RingLiveMeasurementKind, _ name: String) {
+        measuring.removeValue(forKey: kind)?.cancel()
+        report(kind, name)
+    }
+
+    private func handle(_ frame: RingFrame) {
+        switch RingReading.event(frame) {
+        case .value(let reading, let value, let seconds):
+            guard let kind = RingLiveMeasurementKind(rawValue: reading.rawValue) else { return }
+            unfinished.insert(kind)
+            emit(["type": "reading", "kind": kind.rawValue, "value": value, "t": seconds])
+        case .finished(let reading):
+            guard let kind = RingLiveMeasurementKind(rawValue: reading.rawValue) else { return }
+            end(kind, "completed")
+        case nil: break
         }
     }
 
@@ -310,17 +447,20 @@ final class SvaraClient {
     }
 
     func history(days: Int) async throws -> [Values] {
-        try await command { [client] in
+        let days = min(max(days, 1), 7)
+        return try await command(channel: { channel in
+            try await SlotHistory(link: channel).read(days: days).map { $0.mapValues { $0 } }
+        }, otherwise: { client in
             var samples: [Values] = []
-            for day in 0..<min(max(days, 1), 7) {
+            for day in 0..<days {
                 samples += try await client.readCombinedHealthHistory(dayOffset: day).samples.map(values)
             }
             return samples
-        }
+        })
     }
 
     func activity() async throws -> Values {
-        try await command { [client] in
+        try await command(channel: { try await readActivity($0).mapValues { $0 } }, otherwise: { client in
             let step = try await client.readCurrentStep()
             return [
                 "t": Int(step.deviceLocalSeconds),
@@ -328,19 +468,25 @@ final class SvaraClient {
                 "calories": Int(step.caloriesKilocalories),
                 "distance": Int(step.distanceMeters),
             ]
-        }
+        })
     }
 
     func setMonitoring(metric: String, enabled: Bool, interval: Int) async throws -> Values {
-        guard let metric = RingAutoMeasurementMetric(rawValue: metric) else { throw unknown(metric) }
-        return try await command { [client] in
+        guard let known = RingAutoMeasurementMetric(rawValue: metric) else { throw unknown(metric) }
+        return try await command(channel: { channel in
+            // A schedule for what does not work only costs battery, so it can
+            // only be switched off.
+            if enabled, RingReading(rawValue: metric) == nil { throw RingLinkError.unsupported }
+            let stored = try await setSchedule(channel, metric: metric, enabled: enabled, interval: interval)
+            return ["enabled": stored.enabled, "interval": stored.interval]
+        }, otherwise: { client in
             let stored = try await client.setAutoMeasurement(
-                metric,
+                known,
                 schedule: RingAutoMeasurementSchedule(
                     startHour: 0, startMinute: 0, endHour: 23, endMinute: 59,
                     enabled: enabled, intervalMinutes: UInt8(clamping: interval)))
             return ["enabled": stored.enabled, "interval": Int(stored.intervalMinutes)]
-        }
+        })
     }
 
     private func unknown(_ name: String) -> RingError {
@@ -351,7 +497,10 @@ final class SvaraClient {
 
     func startMeasurement(_ name: String) async throws {
         guard let kind = RingLiveMeasurementKind(rawValue: name) else { throw unknown(name) }
-        try await command { [client] in
+        try await command(channel: { [self] channel in
+            guard let reading = RingReading(rawValue: name) else { throw RingLinkError.unsupported }
+            try await start(reading, kind, channel)
+        }, otherwise: { client in
             switch kind {
             case .heartRate: try await client.startHeartRateMeasurement()
             case .bloodOxygen: try await client.startBloodOxygenMeasurement()
@@ -359,12 +508,15 @@ final class SvaraClient {
             case .stress: try await client.startStressMeasurement()
             @unknown default: throw RingError(.unsupportedOperation, "Unknown measurement")
             }
-        }
+        })
     }
 
     func stopMeasurement(_ name: String) async throws {
         guard let kind = RingLiveMeasurementKind(rawValue: name) else { throw unknown(name) }
-        try await command { [client] in
+        try await command(channel: { [self] channel in
+            guard let reading = RingReading(rawValue: name) else { throw RingLinkError.unsupported }
+            try await stop(reading, kind, channel)
+        }, otherwise: { client in
             switch kind {
             case .heartRate: try await client.stopHeartRateMeasurement()
             case .bloodOxygen: try await client.stopBloodOxygenMeasurement()
@@ -372,7 +524,7 @@ final class SvaraClient {
             case .stress: try await client.stopStressMeasurement()
             @unknown default: throw RingError(.unsupportedOperation, "Unknown measurement")
             }
-        }
+        })
     }
 
     private func handle(_ reading: RingLiveHealthReading) {
@@ -587,12 +739,26 @@ private extension RingDevice {
     var isRing: Bool { productType <= 1 }
 }
 
+private func logged(_ state: RingConnectionState) -> String {
+    switch state {
+    case .idle: return "idle"
+    case .scanning: return "scanning"
+    case .connecting: return "connecting"
+    case .connected: return "connected"
+    case .disconnecting: return "disconnecting"
+    case .disconnected: return "disconnected"
+    case .failed(let error): return "failed, \(error.category.rawValue): \(error.message)"
+    @unknown default: return "another state"
+    }
+}
+
 private func values(_ device: RingDevice) -> Values {
     [
         "id": device.id.uuidString,
         "name": device.displayName,
         "macAddress": device.protocolMacAddress,
-        "rssi": device.rssi,
+        // The ring SDK has no real one for a ring that is connected to the phone.
+        "rssi": device.rssi < -127 ? 0 : device.rssi,
         "firmwareVersion": device.firmwareVersion,
     ]
 }

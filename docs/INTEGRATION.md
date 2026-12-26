@@ -35,7 +35,9 @@ dependencies:
 
 - iOS 15.0 or newer. Build for a real iPhone: the PRANA libraries have no simulator version.
 - Add `NSBluetoothAlwaysUsageDescription` to `Info.plist`. Ring audio needs no microphone permission.
-- An app cannot remove a ring from the iPhone's Bluetooth settings. `unpair()` tells you when the user has to do it.
+- Run `pod install` after updating this SDK. New native files are not found without it.
+- For rings whose features the SVARA vendor's library gets wrong, the SDK opens a second CoreBluetooth connection to the same ring. It needs no other permission, and closes with the first.
+- An app cannot remove a ring from the iPhone's Bluetooth settings. `unpair()` tells you when the user has to do it. It cannot tell a ring in the settings from one that another app keeps connected, so mention both.
 
 ## Upgrade from 0.2
 
@@ -59,7 +61,7 @@ It arrives in the types PRANA's data already has.
 - **Live readings**: `RingManager().readings` gives each one with the time it was taken.
 - **History**: up to seven days, read once per sync. Ask for each type in turn. Ignore records from before the ring was paired.
 - **No records**: a successful answer with an empty list means that the ring has nothing stored. Keep what the app already saved. `unavailable` means that the ring gives no history through this SDK. It does not mean that nothing was measured: do not show it as zero.
-- **Features**: on Android the SDK corrects the feature list of rings known to send a wrong one, so the same ring can offer more there than on iOS. `capabilities` has the answer for this phone.
+- **Features**: the SDK corrects the feature list of rings known to send a wrong one. `capabilities` has the answer.
 - **Battery**: on Android the ring does not report whether it is charging.
 
 ## Voice
