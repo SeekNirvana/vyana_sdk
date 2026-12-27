@@ -1,5 +1,6 @@
 package com.seeknirvana.vyana_svara
 
+import com.jy.ring.RingCapabilities
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -34,6 +35,17 @@ class KnownRingsTest {
         val list = ring.correctAnd(RingFeature.TEMPERATURE, byteArrayOf(0x00, 0x01))
         assertArrayEquals(byteArrayOf(0xb0.toByte(), 0x00), list)
         assertArrayEquals(byteArrayOf(0x30, 0x00), ring.correct(list))
+    }
+
+    @Test
+    fun `recordings are allowed although the ring does not list them`() {
+        val corrected = ring.correct(RingCapabilities(raw = stressOnly))
+        assertTrue(corrected.localOfflineRecording)
+        assertTrue(corrected.offlineUpload)
+        assertFalse(corrected.onlineRecording)
+        assertFalse(corrected.longPressRingMicrophone)
+        assertFalse(corrected.ota)
+        assertArrayEquals(byteArrayOf(0x30, 0x00), corrected.raw)
     }
 
     @Test

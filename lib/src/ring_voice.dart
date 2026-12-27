@@ -43,14 +43,18 @@ class RingVoice {
       .where((event) => event is SvaraRecordingCountEvent)
       .map((event) => (event as SvaraRecordingCountEvent).count);
 
+  /// Ends the recording the ring is making and keeps it, for example one that
+  /// was started by accident. Returns false when the ring makes none.
+  Future<bool> stopRecording() => _ring.stopRecording();
+
   /// Saves the oldest recording in [directory] as a WAV file. The ring gives
   /// out its oldest recording only; the next one becomes available after this
   /// one is deleted from the ring.
   ///
   /// The ring keeps its copy unless [deleteFromRing] is true. Then it is deleted
   /// after the file is completely saved, never before. Check
-  /// [SvaraAudioFile.deletedFromRing]: if the ring did not confirm, its oldest
-  /// recording is still this one.
+  /// [SvaraAudioFile.deletedFromRing]: if it is false, the ring's oldest
+  /// recording can still be this one.
   Future<SvaraAudioFile> downloadOldest(
           {required String directory, bool deleteFromRing = false}) =>
       _ring.downloadOldestRecording(
