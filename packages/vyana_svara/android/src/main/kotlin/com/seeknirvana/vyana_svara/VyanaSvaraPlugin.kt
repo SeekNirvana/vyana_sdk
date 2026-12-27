@@ -123,6 +123,7 @@ class VyanaSvaraPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, EventCh
             "disarmHoldToTalk" -> client.disarm()
             "voiceHandled" -> client.voiceHandled(text("destination"))
             "recordings" -> client.recordings()
+            "stopRecording" -> client.stopRecording()
             "downloadOldest" -> client.downloadOldest(text("directory"), flag("delete"))
             "deleteOldest" -> client.deleteOldest(text("id"))
             "cancelDownload" -> client.cancelDownload()

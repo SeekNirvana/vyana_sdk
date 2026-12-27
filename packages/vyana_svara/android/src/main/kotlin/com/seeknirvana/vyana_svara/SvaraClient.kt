@@ -405,7 +405,7 @@ internal class SvaraClient(
      */
     private fun correctFeatures(): RingCapabilities? = try {
         val listed = RingSdkInternals.capabilities(client)
-        val corrected = known?.let { known -> listed?.let { it.copy(raw = known.correct(it.raw)) } }
+        val corrected = known?.let { known -> listed?.let(known::correct) }
         if (corrected != null) RingSdkInternals.setCapabilities(client, corrected)
         corrected ?: listed
     } catch (error: ReflectiveOperationException) {
@@ -434,7 +434,7 @@ internal class SvaraClient(
     }
 
     /** A command that the SDK refuses if the ring's feature list does not allow it. */
-    private suspend fun <T> healthCommand(action: suspend () -> T): T = command {
+    private suspend fun <T> listedCommand(action: suspend () -> T): T = command {
         // The SDK forgets the corrected list when the connection is lost.
         if (known != null && correctFeatures() == null) {
             readSummary()
@@ -468,7 +468,7 @@ internal class SvaraClient(
 
     suspend fun factoryReset(): Unit = command { client.factoryResetAndReboot() }
 
-    suspend fun history(days: Int): List<Map<String, Any?>> = healthCommand {
+    suspend fun history(days: Int): List<Map<String, Any?>> = listedCommand {
         if (known == null) readSummary()
         if (known?.hasSlotHistory == true) {
             val link = try {
@@ -478,7 +478,7 @@ internal class SvaraClient(
                     RingErrorCode.UNSUPPORTED_OPERATION, "No way to ask for history", false, error, null,
                 )
             } ?: throw RingException(RingErrorCode.NOT_CONNECTED, "Not connected", true, null, null)
-            return@healthCommand SlotHistory(link).read(days.coerceIn(1, 7))
+            return@listedCommand SlotHistory(link).read(days.coerceIn(1, 7))
         }
         val watched = try {
             RingSdkInternals.watchHistory(client)
@@ -496,7 +496,7 @@ internal class SvaraClient(
         records
     }
 
-    suspend fun activity(): Map<String, Any?> = healthCommand {
+    suspend fun activity(): Map<String, Any?> = listedCommand {
         val read = suspend { client.health.readCurrentActivity() }
         // The SDK wants the feature for history here.
         val activity = if (known?.countsSteps == true) allowing(RingFeature.HISTORY, read) else read()
@@ -509,7 +509,7 @@ internal class SvaraClient(
     }
 
     suspend fun setMonitoring(metric: String, enabled: Boolean, interval: Int): Map<String, Any?> =
-        healthCommand {
+        listedCommand {
             val kind = enumByName<AutoMeasurementMetric>(metric)
             val schedule = AutoMeasurementSchedule(
                 startHour = 0,
@@ -529,10 +529,10 @@ internal class SvaraClient(
     // Live readings
 
     suspend fun startMeasurement(kind: String) =
-        healthCommand { client.health.startMeasurement(enumByName<LiveMeasurementKind>(kind)) }
+        listedCommand { client.health.startMeasurement(enumByName<LiveMeasurementKind>(kind)) }
 
     suspend fun stopMeasurement(kind: String) =
-        healthCommand { client.health.stopMeasurement(enumByName<LiveMeasurementKind>(kind)) }
+        listedCommand { client.health.stopMeasurement(enumByName<LiveMeasurementKind>(kind)) }
 
     // Kinds with a start or a reading since they last ended. The ring also
     // measures by itself, on its schedule, and the SDK's states do not show that.
@@ -727,9 +727,16 @@ internal class SvaraClient(
 
     // Recordings on the ring
 
-    suspend fun recordings(): Map<String, Any?> = command {
+    suspend fun recordings(): Map<String, Any?> = listedCommand {
         val state = client.readRecordingState()
         mapOf("count" to client.readRecordingFileCount(), "recording" to state.recording)
+    }
+
+    /** Ends the recording the ring is making and keeps it. False if it makes none. */
+    suspend fun stopRecording(): Boolean = listedCommand {
+        val isRecording = client.readRecordingState().recording
+        if (isRecording) client.stopRingRecording()
+        isRecording
     }
 
     /**
@@ -797,6 +804,8 @@ internal class SvaraClient(
 
     private suspend fun transfer(session: String, listener: OpusListener): Boolean {
         val raw = rawFile(session)
+        // Only the start is refused, and a transfer can take minutes.
+        listedCommand { }
         try {
             return client.downloadOldestRecording(raw, RecordingDownloadOptions(), listener).ack is
                 RecordingAckResult.Acknowledged

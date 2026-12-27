@@ -1,5 +1,6 @@
 package com.seeknirvana.vyana_svara
 
+import com.jy.ring.RingCapabilities
 import com.jy.ring.RingDevice
 
 /** A health feature and its place in the feature list a ring sends. */
@@ -35,6 +36,8 @@ internal class KnownRing(
     val countsSteps: Boolean,
     /** Whether its history is read with [SlotHistory]. */
     val hasSlotHistory: Boolean,
+    /** Whether it makes recordings by itself and gives them out. */
+    val keepsRecordings: Boolean,
 ) {
     /** The ring's feature list with the health features set right. The rest stays. */
     fun correct(list: ByteArray): ByteArray {
@@ -47,6 +50,13 @@ internal class KnownRing(
         return corrected
     }
 
+    /** The same for the list as the SDK holds it, with the recordings. */
+    fun correct(list: RingCapabilities): RingCapabilities = list.copy(
+        localOfflineRecording = list.localOfflineRecording || keepsRecordings,
+        offlineUpload = list.offlineUpload || keepsRecordings,
+        raw = correct(list.raw),
+    )
+
     /** The corrected list with one more feature, for a single command. */
     fun correctAnd(feature: RingFeature, list: ByteArray): ByteArray = correct(list).also {
         it[feature.byte] = (it[feature.byte].toInt() or feature.bit).toByte()
@@ -57,7 +67,8 @@ internal class KnownRing(
             // Advertises customer 58, product 72. Heart rate, blood
             // oxygen and the step total work; stress and temperature give no
             // value. It does not know the SDK's command for history, but has
-            // its own, with sleep and HRV.
+            // its own, with sleep and HRV. It lists no recordings, but four taps
+            // start one, and it gives them out.
             KnownRing(
                 customerId = 42458,
                 productId = 40961,
@@ -66,6 +77,7 @@ internal class KnownRing(
                 works = setOf(RingFeature.HEART_RATE, RingFeature.BLOOD_OXYGEN),
                 countsSteps = true,
                 hasSlotHistory = true,
+                keepsRecordings = true,
             ),
         )
 

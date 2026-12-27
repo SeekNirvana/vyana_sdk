@@ -47,6 +47,11 @@ enum RingLinkError: Error {
     case unsupported
     /// An answer that makes no sense.
     case malformed
+    /// The ring keeps no recording.
+    case nothing
+    /// Another transfer is still going on.
+    case busy
+    case cancelled
 }
 
 /// The messages of some commands, in the order they came.
@@ -206,6 +211,131 @@ struct SlotHistory {
         } while packets.count < expected
         return packets.sorted { $0.key < $1.key }.flatMap(\.value)
     }
+}
+
+/// Receives the oldest recording of a ring whose feature list keeps the ring SDK
+/// from asking for it. The ring deletes it only when it is told to at the end.
+@MainActor
+final class RecordingTransfer {
+    /// 20 ms of sound: 16 kHz, mono, Opus.
+    static let audioBytes = 40
+    static let samples = 320
+    private static let timeBytes = 6
+
+    struct Received: Equatable {
+        var frames = 0
+        // The ring's clock.
+        var firstSeconds = 0
+        var lastSeconds = 0
+
+        /// Tells one recording on the ring from another. The same on Android.
+        var id: String { "\(firstSeconds)-\(lastSeconds)-\(frames)" }
+    }
+
+    private enum Command {
+        static let audio = 0x34, nothing = 0x35, complete = 0x36, stop = 0x40
+    }
+
+    private let link: RingLink
+    private let timeoutMillis: Int
+    private let inbox = RingInbox([Command.audio, Command.nothing, Command.complete])
+    private var isCancelled = false
+
+    init(link: RingLink, timeoutMillis: Int = 30_000) {
+        self.link = link
+        self.timeoutMillis = timeoutMillis
+    }
+
+    func cancel() {
+        isCancelled = true
+        inbox.close()
+    }
+
+    /// `audio` gets every packet of sound in order. `mayDelete` is asked once all
+    /// of it is there. Returns whether the ring confirmed that it deleted its copy.
+    func run(
+        progress: (_ received: Int, _ total: Int) -> Void = { _, _ in },
+        audio: ([UInt8]) throws -> Void,
+        mayDelete: (Received) throws -> Bool
+    ) async throws -> Bool {
+        link.open(inbox)
+        defer { link.close(inbox) }
+        do {
+            let (received, end) = try await receive(progress: progress, audio: audio)
+            guard try mayDelete(received) else {
+                await stop()
+                return false
+            }
+            let isDeleted = (try? await link.ask(Command.complete, end)) == end
+            await stop()
+            return isDeleted
+        } catch RingLinkError.nothing {
+            throw RingLinkError.nothing
+        } catch RingLinkError.unsupported {
+            throw RingLinkError.unsupported
+        } catch {
+            await stop()
+            throw isCancelled ? RingLinkError.cancelled : error
+        }
+    }
+
+    /// The ring then sends no more of it. It keeps what it was not told to delete.
+    private func stop() async { _ = try? await link.ask(Command.stop) }
+
+    private func receive(
+        progress: (Int, Int) -> Void, audio: ([UInt8]) throws -> Void
+    ) async throws -> (Received, end: [UInt8]) {
+        var received = Received()
+        var packets = 0
+        var total = 0
+        if isCancelled { throw RingLinkError.cancelled }
+        try await link.write(RingFrame(command: Command.audio))
+        while true {
+            let frame = try await inbox.next(millis: timeoutMillis)
+            if isCancelled { throw RingLinkError.cancelled }
+            switch frame.command {
+            case Command.nothing: throw RingLinkError.nothing
+            case Command.complete:
+                guard total > 0, packets == total, frame.payload.count == 2 else {
+                    throw RingLinkError.malformed
+                }
+                return (received, frame.payload)
+            default:
+                // What a ring does with a command it does not know.
+                if total == 0, frame.payload.isEmpty { throw RingLinkError.unsupported }
+                if total == 0 { total = frame.packets }
+                let sound = frame.payload.dropFirst(Self.timeBytes)
+                guard frame.packets == total, frame.packet == packets + 1, packets < total,
+                      !sound.isEmpty, sound.count % Self.audioBytes == 0
+                else { throw RingLinkError.malformed }
+                packets += 1
+                received.lastSeconds = frame.payload.number(0, Self.timeBytes)
+                if packets == 1 { received.firstSeconds = received.lastSeconds }
+                for start in stride(from: sound.startIndex, to: sound.endIndex, by: Self.audioBytes) {
+                    try audio(Array(sound[start..<start + Self.audioBytes]))
+                    received.frames += 1
+                }
+                progress(packets, total)
+            }
+        }
+    }
+}
+
+/// How many recordings the ring keeps, and whether it is making one.
+@MainActor
+func readRecordings(_ link: RingLink) async throws -> (count: Int, isRecording: Bool) {
+    let state = try await link.ask(0x2f)
+    let count = try await link.ask(0x3d)
+    guard state.count == 2, count.count == 2 else { throw RingLinkError.malformed }
+    return (count.number(0, 2), state[0] & 0x10 != 0)
+}
+
+/// Ends the recording the ring is making. False if it makes none.
+@MainActor
+func endRecording(_ link: RingLink) async throws -> Bool {
+    guard try await readRecordings(link).isRecording else { return false }
+    _ = try await link.ask(0x3f)
+    return true
 }
 
 /// The commands for readings and the schedule, for rings whose feature list keeps

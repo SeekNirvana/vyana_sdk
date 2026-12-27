@@ -128,6 +128,7 @@ public final class VyanaSvaraPlugin: NSObject, FlutterPlugin, FlutterStreamHandl
         case "disarmHoldToTalk": client.disarm()
         case "voiceHandled": try await client.voiceHandled(destination: text("destination"))
         case "recordings": return try await client.recordings()
+        case "stopRecording": return try await client.stopRecording()
         case "downloadOldest":
             return try await client.downloadOldest(directory: text("directory"), delete: flag("delete"))
         case "deleteOldest": return try await client.deleteOldest(id: text("id"))

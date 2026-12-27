@@ -117,9 +117,8 @@ final class SvaraClient {
             if devices.updateValue(device, forKey: device.id) == nil {
                 ringLog("found a ring, connected to the phone: \(device.isSystemConnected)")
             }
-        case .recordingFileCountChanged(let count):
-            emit(["type": "recordingCount", "count": count])
         // Not twice, if they also come through the channel.
+        case .recordingFileCountChanged(let count): if channel?.isReady != true { report(recordings: count) }
         case .liveHealthReading(let reading): if channel?.isReady != true { handle(reading) }
         case .liveMeasurementStateChanged(let state): if channel?.isReady != true { handle(state) }
         case .liveMeasurementFinished(let kind): if channel?.isReady != true { report(kind, "completed") }
@@ -312,7 +311,7 @@ final class SvaraClient {
                     "history": can.healthData || isCorrected,
                     "steps": can.healthData || isCorrected,
                     "holdToTalk": can.longPressRingMicrophone,
-                    "ringRecordings": can.localOfflineRecording && can.offlineRecordingUpload,
+                    "ringRecordings": can.localOfflineRecording && can.offlineRecordingUpload || isCorrected,
                     "factoryReset": can.supportsMaintenance(.factoryResetAndReboot),
                 ],
             ]
@@ -332,7 +331,8 @@ final class SvaraClient {
         let can = summary.capabilities
         let info = summary.deviceInfo
         // This ring lists stress only, and gives no value for it. Heart rate,
-        // blood oxygen, steps and a history of its own do work, but the ring SDK
+        // blood oxygen, steps, a history of its own and recordings do work, but
+        // the ring SDK
         // refuses them. Android corrects the list; here the commands go through
         // RingChannel. Only rings that were tried belong here, with the firmware
         // they were tried with: KnownRings.kt has the same one.
@@ -389,12 +389,7 @@ final class SvaraClient {
                 guard let channel = try await openChannel() else { return try await otherwise(client) }
                 return try await own(channel)
             } catch let error as RingLinkError {
-                ringLog("command failed: \(error)")
-                switch error {
-                case .lost: throw RingError(.connectionLost, "The ring did not answer")
-                case .unsupported: throw RingError(.unsupportedOperation, "The ring does not know this command")
-                case .malformed: throw RingError(.protocolViolation, "Unexpected answer from the ring")
-                }
+                throw ringError(error)
             }
         }
     }
@@ -435,7 +430,11 @@ final class SvaraClient {
             end(kind, "completed")
         case nil: break
         }
+        // The answer to a question for it has the same form.
+        if frame.command == 0x3d, frame.payload.count == 2 { report(recordings: frame.payload.number(0, 2)) }
     }
+
+    private func report(recordings count: Int) { emit(["type": "recordingCount", "count": count]) }
 
     func factoryReset() async throws {
         try await command { [client] in
@@ -601,10 +600,56 @@ final class SvaraClient {
     // MARK: Recordings on the ring
 
     func recordings() async throws -> Values {
-        try await command { [client] in
+        try await command(channel: { channel in
+            let recordings = try await readRecordings(channel)
+            return ["count": recordings.count, "recording": recordings.isRecording]
+        }, otherwise: { client in
             let state = try await client.queryRecordingState()
             let count = try await client.queryOfflineRecordingFileCount()
             return ["count": count, "recording": state.recording]
+        })
+    }
+
+    /// Ends the recording the ring is making and keeps it. False if it makes none.
+    func stopRecording() async throws -> Bool {
+        try await command(channel: { try await endRecording($0) }, otherwise: { client in
+            let isRecording = try await client.queryRecordingState().recording
+            if isRecording { try await client.stopLocalRecording() }
+            return isRecording
+        })
+    }
+
+    // The transfer through the channel that is going on.
+    private var transferring: RecordingTransfer?
+
+    /// The channel for a transfer. Only opening it waits for other commands: the
+    /// transfer itself can take minutes.
+    private func transferChannel() async throws -> RingChannel? {
+        try await command { [self] in
+            do { return try await openChannel() } catch let error as RingLinkError { throw ringError(error) }
+        }
+    }
+
+    private func transfer(
+        _ channel: RingChannel,
+        audio: ([UInt8]) throws -> Void,
+        mayDelete: (RecordingTransfer.Received) throws -> Bool
+    ) async throws -> Bool {
+        if transferring != nil { throw ringError(.busy) }
+        let transfer = RecordingTransfer(link: channel)
+        transferring = transfer
+        defer { transferring = nil }
+        var lastProgress = Date.distantPast
+        do {
+            return try await transfer.run(progress: { received, total in
+                // Often enough for a progress bar.
+                let now = Date()
+                if now.timeIntervalSince(lastProgress) < 0.1 { return }
+                lastProgress = now
+                emit(["type": "download", "received": received, "total": total])
+            }, audio: audio, mayDelete: mayDelete)
+        } catch let error as RingLinkError {
+            throw ringError(error)
         }
     }
 
@@ -624,18 +669,30 @@ final class SvaraClient {
         }
         var isDeleted = false
         do {
-            isDeleted = try await transfer { event in
-                switch event {
-                case .started(let descriptor):
-                    try wav.start(runUp: descriptor.initialPlaybackTrimSamples48k / 3)
-                case .packet(let packet): try wav.append(packet.bytes)
-                case .completed(let completion):
+            if let channel = try await transferChannel() {
+                // As the ring recorded it: the ring SDK also reduces noise.
+                try wav.start(runUp: 0)
+                isDeleted = try await transfer(channel, audio: { try wav.append(Data($0)) }, mayDelete: {
                     saved.value = try wav.finish(
-                        samples: completion.totalSamplesPerChannel,
-                        deviceSeconds: Int(completion.firstDeviceTimestamp ?? 0),
-                        id: completion.recordingID)
-                    if !delete { throw KeepOnRing() }
-                default: break
+                        samples: $0.frames * RecordingTransfer.samples,
+                        deviceSeconds: $0.firstSeconds,
+                        id: $0.id)
+                    return delete
+                })
+            } else {
+                isDeleted = try await transfer { event in
+                    switch event {
+                    case .started(let descriptor):
+                        try wav.start(runUp: descriptor.initialPlaybackTrimSamples48k / 3)
+                    case .packet(let packet): try wav.append(packet.bytes)
+                    case .completed(let completion):
+                        saved.value = try wav.finish(
+                            samples: completion.totalSamplesPerChannel,
+                            deviceSeconds: Int(completion.firstDeviceTimestamp ?? 0),
+                            id: completion.recordingID)
+                        if !delete { throw KeepOnRing() }
+                    default: break
+                    }
                 }
             }
         } catch {
@@ -657,6 +714,9 @@ final class SvaraClient {
     /// Deletes the ring's oldest recording if it is the one called `id`. The ring
     /// can only delete at the end of a transfer, so it is received once more.
     func deleteOldest(id: String) async throws -> Bool {
+        if let channel = try await transferChannel() {
+            return try await transfer(channel, audio: { _ in }, mayDelete: { $0.id == id })
+        }
         let isOther = Box(false)
         do {
             return try await transfer { event in
@@ -695,7 +755,23 @@ final class SvaraClient {
         return false
     }
 
-    func cancelDownload() async throws { try await client.cancelOfflineRecordingUpload() }
+    func cancelDownload() async throws {
+        if let transferring { return transferring.cancel() }
+        try await client.cancelOfflineRecordingUpload()
+    }
+}
+
+/// The ring SDK's name for what went wrong on the channel.
+private func ringError(_ error: RingLinkError) -> RingError {
+    ringLog("command failed: \(error)")
+    switch error {
+    case .lost: return RingError(.connectionLost, "The ring did not answer")
+    case .unsupported: return RingError(.unsupportedOperation, "The ring does not know this command")
+    case .malformed: return RingError(.protocolViolation, "Unexpected answer from the ring")
+    case .nothing: return RingError(.noRecordingFile, "The ring keeps no recording")
+    case .busy: return RingError(.busy, "Another transfer is going on")
+    case .cancelled: return RingError(.cancelled, "The transfer was cancelled")
+    }
 }
 
 /// Thrown to the SDK so that it does not delete the recording from the ring.

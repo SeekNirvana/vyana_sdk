@@ -36,7 +36,7 @@ dependencies:
   vyana_sdk:
     git:
       url: https://github.com/SeekNirvana/vyana_sdk.git
-      ref: v3.1.0
+      ref: v3.2.0
 ```
 
 | | Minimum |
@@ -136,6 +136,8 @@ Future<void> fetchOldestRecording(String folder) async {
   print('${file.duration} recorded at ${file.recordedAt}');
 }
 ```
+
+The user starts and ends recordings on the ring; how depends on the model, for example four taps. An app cannot start one, but `voice.stopRecording()` ends one, for example if it was started by accident.
 
 ## One Ring at a Time
 

@@ -9,7 +9,7 @@ dependencies:
   vyana_sdk:
     git:
       url: https://github.com/SeekNirvana/vyana_sdk.git
-      ref: v3.1.0
+      ref: v3.2.0
 ```
 
 Import `package:vyana_sdk/vyana_sdk.dart`. The package `vyana_svara` inside this repository is added by itself; do not import it.
@@ -66,11 +66,14 @@ It arrives in the types PRANA's data already has.
 
 ## Voice
 
-See the README for the code. Three things matter:
+See the README for the code. These things matter:
 
+- `capabilities.holdToTalk` and `capabilities.ringRecordings` are independent. A ring can keep recordings and still send no sound while its button is held. Use `holdToTalk` alone to decide whether a hold gets its sound from the ring.
 - Call `armHoldToTalk` as soon as the ring connects, after every reconnect, and when the destination changes. The ring waits only 350 ms after a press.
 - Only the `completed` event means the file is saved.
 - Files are WAV: 16 kHz, mono, 16-bit.
+- Fetching a recording took about a sixth of its length on Android: five minutes for half an hour. Show the progress and let the user cancel.
+- If fetching fails, the recording stays on the ring. Try again.
 
 ## Native names
 

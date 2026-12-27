@@ -67,8 +67,106 @@ struct RingFramesTests {
         try await historyErrors()
         try await inbox()
         try await readings()
+        try await recordings()
+        try await recordingErrors()
         print(failures == 0 ? "All tests passed" : "\(failures) failed")
         exit(failures == 0 ? 0 : 1)
+    }
+
+    /// Sound of `frames` times 20 ms, with the ring's time.
+    static func sound(_ packet: Int, of packets: Int, at seconds: Int, frames: Int = 2) -> RingFrame {
+        RingFrame(
+            command: 0x34, packets: packets, packet: packet,
+            payload: number(seconds, 6) + (0..<frames * 40).map { UInt8($0 / 40 + packet) })
+    }
+
+    static let done = RingFrame(command: 0x36, payload: [2, 0])
+
+    static func recordings() async throws {
+        let ring = FakeRing()
+        ring.answer(0x34, with: [sound(1, of: 2, at: slot), sound(2, of: 2, at: slot + 1, frames: 1), done])
+        var heard: [[UInt8]] = []
+        var steps: [Int] = []
+        var received = RecordingTransfer.Received()
+        let kept = try await RecordingTransfer(link: ring).run(
+            progress: { steps += [$0, $1] }, audio: { heard.append($0) },
+            mayDelete: { received = $0; return false })
+        expect(!kept, "says it deleted a recording that was to stay")
+        expect(heard.map(\.count) == [40, 40, 40] && heard.map { $0[0] } == [1, 2, 2], "sound in the wrong order")
+        expect(steps == [1, 2, 2, 2], "progress")
+        expect(received.id == "\(slot)-\(slot + 1)-3", "the recording's id")
+        expect(ring.asked.map(\.command) == [0x34, 0x40], "keeping it must send no confirmation")
+        expect(ring.inboxes.isEmpty, "inbox left open")
+
+        ring.asked = []
+        let deleted = try await RecordingTransfer(link: ring).run(audio: { _ in }, mayDelete: { _ in true })
+        expect(deleted, "the ring's confirmation was not seen")
+        expect(ring.asked.map(\.command) == [0x34, 0x36, 0x40] && ring.asked[1].payload == [2, 0], "confirmation")
+
+        ring.answer(0x36, [2, 0], with: [RingFrame(command: 0x36, payload: [0, 0])])
+        let unsure = try await RecordingTransfer(link: ring).run(audio: { _ in }, mayDelete: { _ in true })
+        expect(!unsure, "another answer is no confirmation")
+
+        ring.answer(0x2f, with: [RingFrame(command: 0x2f, payload: [0x50, 0])])
+        ring.answer(0x3d, with: [RingFrame(command: 0x3d, payload: [3, 1])])
+        let state = try await readRecordings(ring)
+        expect(state.count == 259 && state.isRecording, "count and state")
+        let ended = try await endRecording(ring)
+        expect(ended && ring.asked.last?.command == 0x3f, "the recording was not ended")
+        ring.asked = []
+        ring.answer(0x2f, with: [RingFrame(command: 0x2f, payload: [0x40, 0])])
+        let endedNothing = try await endRecording(ring)
+        expect(!endedNothing && !ring.asked.contains { $0.command == 0x3f }, "stop sent without a recording")
+    }
+
+    static func recordingErrors() async throws {
+        struct Full: Error {}
+        let ring = FakeRing()
+        func run(_ frames: [RingFrame]) async -> RingLinkError? {
+            ring.asked = []
+            ring.answer(0x34, with: frames)
+            return await error {
+                _ = try await RecordingTransfer(link: ring, timeoutMillis: 50)
+                    .run(audio: { _ in }, mayDelete: { _ in true })
+            }
+        }
+        let wrong: [(String, [RingFrame])] = [
+            ("a missing packet", [sound(1, of: 3, at: slot), sound(3, of: 3, at: slot), done]),
+            ("an early end", [sound(1, of: 2, at: slot), done]),
+            ("a repeated packet", [sound(1, of: 2, at: slot), sound(1, of: 2, at: slot), done]),
+            ("another length", [sound(1, of: 2, at: slot), sound(2, of: 3, at: slot), done]),
+            ("half a frame", [RingFrame(command: 0x34, payload: number(slot, 6) + [1, 2, 3])]),
+            ("only an end", [done]),
+        ]
+        for (name, frames) in wrong {
+            let failure = await run(frames)
+            expect(failure == .malformed, name)
+            expect(!ring.asked.contains { $0.command == 0x36 }, "\(name): would delete the recording")
+            expect(ring.asked.last?.command == 0x40, "\(name): transfer not stopped")
+        }
+        let silence = await run([sound(1, of: 2, at: slot)])
+        expect(silence == .lost && !ring.asked.contains { $0.command == 0x36 }, "the ring fell silent")
+        let nothing = await run([RingFrame(command: 0x35)])
+        expect(nothing == .nothing && ring.asked.count == 1, "no recording")
+        let unknown = await run([RingFrame(command: 0x34)])
+        expect(unknown == .unsupported, "an echo is no recording")
+
+        // A file that could not be saved: the ring must keep its copy.
+        ring.asked = []
+        ring.answer(0x34, with: [sound(1, of: 1, at: slot), done])
+        do {
+            _ = try await RecordingTransfer(link: ring).run(audio: { _ in }, mayDelete: { _ in throw Full() })
+            expect(false, "the error got lost")
+        } catch { expect(error is Full, "another error") }
+        expect(ring.asked.map(\.command) == [0x34, 0x40], "not saved, but confirmed")
+
+        ring.asked = []
+        ring.answer(0x34, with: [sound(1, of: 9, at: slot)])
+        let transfer = RecordingTransfer(link: ring)
+        let cancelled = await error {
+            _ = try await transfer.run(audio: { _ in transfer.cancel() }, mayDelete: { _ in true })
+        }
+        expect(cancelled == .cancelled && ring.asked.map(\.command) == [0x34, 0x40], "cancelling")
     }
 
     static func frames() async throws {

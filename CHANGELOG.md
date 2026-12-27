@@ -1,3 +1,20 @@
+## 3.2.0
+
+- Android and iOS: recordings that the ring makes by itself, on the SVARA ring
+  described under 3.0.1. Four taps start one and four more end it. The ring does
+  not list them, so `capabilities.ringRecordings` was false; it is now true, and
+  counting, fetching and deleting recordings work as on other SVARA rings.
+- iOS: the SDK fetches the recordings of that ring itself, because the vendor's
+  library refuses to. They are saved as the ring recorded them. On Android the
+  vendor's library also reduces noise.
+- Recordings of that ring are tested with the ring on Android. On iOS they are
+  not yet: listen to a copy before you let your app delete one from the ring.
+- `RingVoice.stopRecording()` ends a recording that the ring is making.
+- **Check your app:** `capabilities.ringRecordings` can now be true while
+  `capabilities.holdToTalk` is false. Do not take recordings as a sign that the
+  ring sends sound while its button is held: that ring does not, so an app that
+  waits for it gets nothing.
+
 ## 3.1.0
 
 - Android and iOS: sleep stages, HRV, heart rate, blood oxygen, steps, distance and

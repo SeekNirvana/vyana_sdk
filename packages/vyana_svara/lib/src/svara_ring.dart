@@ -159,6 +159,10 @@ class SvaraRing {
         isRecording: map['recording'] == true);
   }
 
+  /// Ends the recording the ring is making; false when it makes none.
+  Future<bool> stopRecording() async =>
+      await _call<bool>('stopRecording') ?? false;
+
   /// Saves the oldest recording to [directory] as a WAV file. The ring keeps
   /// its copy unless [deleteFromRing] is true; then it is deleted once the file
   /// is safely saved. See [SvaraAudioFile.deletedFromRing].

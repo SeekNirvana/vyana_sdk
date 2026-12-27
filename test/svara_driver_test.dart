@@ -380,6 +380,11 @@ void main() {
     expect(await voice.deleteFromRing(file), isFalse);
     expect(native.calls.last.arguments, {'id': '1-2-3'});
 
+    native.answers['stopRecording'] = true;
+    expect(await voice.stopRecording(), isTrue);
+    native.answers['stopRecording'] = null;
+    expect(await voice.stopRecording(), isFalse);
+
     native.errors['recordings'] = PlatformException(code: 'NOT_CONNECTED');
     expect(
         voice.recordings(),
