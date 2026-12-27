@@ -8,12 +8,15 @@ final class FakeRing: RingLink {
     var answers: [[UInt8]: [RingFrame]] = [:]
     var asked: [RingFrame] = []
     private(set) var inboxes: [RingInbox] = []
+    /// Called before each answer, to change it.
+    var beforeAnswer: (RingFrame) -> Void = { _ in }
 
     func open(_ inbox: RingInbox) { inboxes.append(inbox) }
     func close(_ inbox: RingInbox) { inboxes.removeAll { $0 === inbox } }
 
     func write(_ frame: RingFrame) async throws {
         asked.append(frame)
+        beforeAnswer(frame)
         // A ring sends back what it does not know.
         for answer in answers[key(frame.command, frame.payload)] ?? [frame] {
             for inbox in inboxes { inbox.receive(answer) }
@@ -98,14 +101,34 @@ struct RingFramesTests {
         expect(ring.asked.map(\.command) == [0x34, 0x40], "keeping it must send no confirmation")
         expect(ring.inboxes.isEmpty, "inbox left open")
 
-        ring.asked = []
-        let deleted = try await RecordingTransfer(link: ring).run(audio: { _ in }, mayDelete: { _ in true })
-        expect(deleted, "the ring's confirmation was not seen")
-        expect(ring.asked.map(\.command) == [0x34, 0x36, 0x40] && ring.asked[1].payload == [2, 0], "confirmation")
+        // The ring deletes without an answer. Its count tells.
+        func delete() async throws -> Bool {
+            ring.asked = []
+            return try await RecordingTransfer(link: ring, pauseMillis: 1)
+                .run(audio: { _ in }, mayDelete: { _ in true })
+        }
+        ring.answer(0x36, [2, 0], with: [])
+        ring.answer(0x3d, with: [RingFrame(command: 0x3d, payload: [1, 0])])
+        let deleted = try await delete()
+        expect(deleted, "a deleted recording was not noticed")
+        expect(ring.asked.map(\.command) == [0x34, 0x36, 0x40, 0x3d] && ring.asked[1].payload == [2, 0], "deleting")
 
-        ring.answer(0x36, [2, 0], with: [RingFrame(command: 0x36, payload: [0, 0])])
-        let unsure = try await RecordingTransfer(link: ring).run(audio: { _ in }, mayDelete: { _ in true })
-        expect(!unsure, "another answer is no confirmation")
+        ring.answer(0x3d, with: [RingFrame(command: 0x3d, payload: [2, 0])])
+        let stayed = try await delete()
+        expect(!stayed && ring.asked.filter { $0.command == 0x3d }.count == 4, "the count did not go down")
+
+        ring.beforeAnswer = { [unowned ring] _ in
+            if ring.asked.filter({ $0.command == 0x3d }).count == 3 {
+                ring.answer(0x3d, with: [RingFrame(command: 0x3d, payload: [1, 0])])
+            }
+        }
+        let late = try await delete()
+        expect(late, "the count went down a moment later")
+        ring.beforeAnswer = { _ in }
+
+        ring.answer(0x3d, with: [RingFrame(command: 0x3d)])
+        let unsure = try await delete()
+        expect(!unsure, "no count, so nothing is known")
 
         ring.answer(0x2f, with: [RingFrame(command: 0x2f, payload: [0x50, 0])])
         ring.answer(0x3d, with: [RingFrame(command: 0x3d, payload: [3, 1])])

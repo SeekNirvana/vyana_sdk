@@ -72,7 +72,7 @@ See the README for the code. These things matter:
 - Call `armHoldToTalk` as soon as the ring connects, after every reconnect, and when the destination changes. The ring waits only 350 ms after a press.
 - Only the `completed` event means the file is saved.
 - Files are WAV: 16 kHz, mono, 16-bit.
-- Fetching a recording took about a sixth of its length on Android: five minutes for half an hour. Show the progress and let the user cancel.
+- Fetching a recording took about a sixth of its length: five minutes for half an hour. Show the progress and let the user cancel.
 - If fetching fails, the recording stays on the ring. Try again.
 
 ## Native names

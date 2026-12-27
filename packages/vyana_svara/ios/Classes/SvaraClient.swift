@@ -332,10 +332,9 @@ final class SvaraClient {
         let info = summary.deviceInfo
         // This ring lists stress only, and gives no value for it. Heart rate,
         // blood oxygen, steps, a history of its own and recordings do work, but
-        // the ring SDK
-        // refuses them. Android corrects the list; here the commands go through
-        // RingChannel. Only rings that were tried belong here, with the firmware
-        // they were tried with: KnownRings.kt has the same one.
+        // the ring SDK refuses them. Android corrects the list; here the commands
+        // go through RingChannel. Only rings that were tried belong here, with
+        // the firmware they were tried with: KnownRings.kt has the same one.
         // It advertises other ids than it answers with, so either pair counts.
         let isThatRing = info.firmwareVersionCode == 152
             && ((info.vendorId == 42458 && info.productId == 40961)

@@ -53,8 +53,8 @@ class RingVoice {
   ///
   /// The ring keeps its copy unless [deleteFromRing] is true. Then it is deleted
   /// after the file is completely saved, never before. Check
-  /// [SvaraAudioFile.deletedFromRing]: if the ring did not confirm, its oldest
-  /// recording is still this one.
+  /// [SvaraAudioFile.deletedFromRing]: if it is false, the ring's oldest
+  /// recording can still be this one.
   Future<SvaraAudioFile> downloadOldest(
           {required String directory, bool deleteFromRing = false}) =>
       _ring.downloadOldestRecording(

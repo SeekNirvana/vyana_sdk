@@ -7,8 +7,7 @@
 - iOS: the SDK fetches the recordings of that ring itself, because the vendor's
   library refuses to. They are saved as the ring recorded them. On Android the
   vendor's library also reduces noise.
-- Recordings of that ring are tested with the ring on Android. On iOS they are
-  not yet: listen to a copy before you let your app delete one from the ring.
+- Recordings of that ring are tested with the ring on Android and iOS.
 - `RingVoice.stopRecording()` ends a recording that the ring is making.
 - **Check your app:** `capabilities.ringRecordings` can now be true while
   `capabilities.holdToTalk` is false. Do not take recordings as a sign that the

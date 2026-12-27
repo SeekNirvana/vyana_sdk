@@ -224,7 +224,8 @@ final class RecordingTransfer {
 
     struct Received: Equatable {
         var frames = 0
-        // The ring's clock.
+        // The times in the first and the last packet. The first is the start by
+        // the ring's clock; from there it counts packets, not seconds.
         var firstSeconds = 0
         var lastSeconds = 0
 
@@ -238,12 +239,14 @@ final class RecordingTransfer {
 
     private let link: RingLink
     private let timeoutMillis: Int
+    private let pauseMillis: Int
     private let inbox = RingInbox([Command.audio, Command.nothing, Command.complete])
     private var isCancelled = false
 
-    init(link: RingLink, timeoutMillis: Int = 30_000) {
+    init(link: RingLink, timeoutMillis: Int = 30_000, pauseMillis: Int = 500) {
         self.link = link
         self.timeoutMillis = timeoutMillis
+        self.pauseMillis = pauseMillis
     }
 
     func cancel() {
@@ -252,7 +255,7 @@ final class RecordingTransfer {
     }
 
     /// `audio` gets every packet of sound in order. `mayDelete` is asked once all
-    /// of it is there. Returns whether the ring confirmed that it deleted its copy.
+    /// of it is there. Returns whether the ring deleted its copy.
     func run(
         progress: (_ received: Int, _ total: Int) -> Void = { _, _ in },
         audio: ([UInt8]) throws -> Void,
@@ -266,9 +269,9 @@ final class RecordingTransfer {
                 await stop()
                 return false
             }
-            let isDeleted = (try? await link.ask(Command.complete, end)) == end
+            _ = try? await link.write(RingFrame(command: Command.complete, payload: end))
             await stop()
-            return isDeleted
+            return await hasFewer(than: end.number(0, 2))
         } catch RingLinkError.nothing {
             throw RingLinkError.nothing
         } catch RingLinkError.unsupported {
@@ -277,6 +280,17 @@ final class RecordingTransfer {
             await stop()
             throw isCancelled ? RingLinkError.cancelled : error
         }
+    }
+
+    /// The ring does not answer when it is told to delete, but it then counts one
+    /// recording less than at the end of the transfer.
+    private func hasFewer(than count: Int) async -> Bool {
+        for attempt in 0..<4 {
+            if attempt > 0 { try? await Task.sleep(nanoseconds: UInt64(pauseMillis) * 1_000_000) }
+            guard let left = try? await countRecordings(link) else { return false }
+            if left < count { return true }
+        }
+        return false
     }
 
     /// The ring then sends no more of it. It keeps what it was not told to delete.
@@ -325,9 +339,15 @@ final class RecordingTransfer {
 @MainActor
 func readRecordings(_ link: RingLink) async throws -> (count: Int, isRecording: Bool) {
     let state = try await link.ask(0x2f)
+    guard state.count == 2 else { throw RingLinkError.malformed }
+    return (try await countRecordings(link), state[0] & 0x10 != 0)
+}
+
+@MainActor
+private func countRecordings(_ link: RingLink) async throws -> Int {
     let count = try await link.ask(0x3d)
-    guard state.count == 2, count.count == 2 else { throw RingLinkError.malformed }
-    return (count.number(0, 2), state[0] & 0x10 != 0)
+    guard count.count == 2 else { throw RingLinkError.malformed }
+    return count.number(0, 2)
 }
 
 /// Ends the recording the ring is making. False if it makes none.
